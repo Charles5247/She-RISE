@@ -18,5 +18,6 @@ export interface CourseMaterial {
   size_bytes: number;
   mime_type: string;
   status: "pending" | "ready";
+  published: boolean;
   created_at: string;
 }

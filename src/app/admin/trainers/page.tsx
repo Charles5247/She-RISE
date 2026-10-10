@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { AdminShell } from "@/components/AdminShell";
 import { PortalCard, ParticipantIdentity } from "@/components/StaffPortal";
@@ -200,41 +201,48 @@ function Assignments({
               </div>
             </div>
           ))}
-          <form
-            className="sr-portal-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void change(
-                String(new FormData(e.currentTarget).get("participantId")),
-              );
-            }}
-          >
-            <label>
-              Add participant
-              <select
-                name="participantId"
-                required
-                defaultValue=""
-                disabled={busy || !available.length}
-              >
-                <option value="" disabled>
-                  Select a participant
-                </option>
-                {available.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.first_name} / {p.lga ?? "LGA not set"} /{" "}
-                    {p.skill_category ?? "Skill not set"} / {p.id}
+          {role === "trainer" ? (
+            <form
+              className="sr-portal-form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void change(
+                  String(new FormData(e.currentTarget).get("participantId")),
+                );
+              }}
+            >
+              <label>
+                Add participant
+                <select
+                  name="participantId"
+                  required
+                  defaultValue=""
+                  disabled={busy || !available.length}
+                >
+                  <option value="" disabled>
+                    Select a participant
                   </option>
-                ))}
-              </select>
-            </label>
-            <PButton
-              type="submit"
-              label={busy ? "Saving..." : "Add participant"}
-              disabled={busy || !available.length}
-              full={false}
-            />
-          </form>
+                  {available.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.first_name} / {p.lga ?? "LGA not set"} /{" "}
+                      {p.skill_category ?? "Skill not set"} / {p.id}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <PButton
+                type="submit"
+                label={busy ? "Saving..." : "Add participant"}
+                disabled={busy || !available.length}
+                full={false}
+              />
+            </form>
+          ) : (
+            <p>
+              New sponsorships require participant acceptance.{" "}
+              <Link href="/admin/programme">Review sponsorship requests</Link>.
+            </p>
+          )}
         </>
       )}
     </section>

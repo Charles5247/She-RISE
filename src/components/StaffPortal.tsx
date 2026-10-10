@@ -52,6 +52,11 @@ export function StaffPortal({
             SheRISE<span> / {role} portal</span>
           </strong>
           <p>Welcome, {name}</p>
+          <nav className="sr-programme-actions">
+            <Link href={base + "/dashboard"}>Dashboard</Link>
+            <Link href={base + "/programme"}>Participants & programme</Link>
+            <Link href="/inbox">Inbox</Link>
+          </nav>
         </div>
         <PButton
           className="sr-portal-logout"
@@ -70,9 +75,23 @@ export function StaffPortal({
         />
       </header>
       <nav className="sr-portal-nav" aria-label={`${role} navigation`}>
-        <Link href={`${base}/dashboard`} aria-current={pathname === `${base}/dashboard` ? "page" : undefined}>Overview</Link>
+        <Link
+          href={`${base}/dashboard`}
+          aria-current={pathname === `${base}/dashboard` ? "page" : undefined}
+        >
+          Overview
+        </Link>
         <Link href={`${base}/dashboard#participants`}>Participants</Link>
-        {role === "Trainer" && <Link href="/trainer/materials" aria-current={pathname === "/trainer/materials" ? "page" : undefined}>Course materials</Link>}
+        {role === "Trainer" && (
+          <Link
+            href="/trainer/materials"
+            aria-current={
+              pathname === "/trainer/materials" ? "page" : undefined
+            }
+          >
+            Course materials
+          </Link>
+        )}
       </nav>
       <div className="sr-portal-content">
         {logoutError && (

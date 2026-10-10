@@ -1,6 +1,9 @@
 import { getDb } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
-import { canAccessEnumeratorMonitoring, canAccessSurveyResponses } from "@/lib/access";
+import {
+  canAccessEnumeratorMonitoring,
+  canAccessSurveyResponses,
+} from "@/lib/access";
 
 interface Answers {
   community_acceptance?: string;
@@ -20,27 +23,55 @@ interface Answers {
 // named as eligible for this internal fieldwork-QA view).
 export async function GET(req: Request) {
   const user = await getSessionUser();
-  if (!user) return Response.json({ code: "UNAUTHORIZED", message: "Sign in required." }, { status: 401 });
+  if (!user)
+    return Response.json(
+      { code: "UNAUTHORIZED", message: "Sign in required." },
+      { status: 401 },
+    );
   if (!["admin", "trainer", "sponsor"].includes(user.role)) {
-    return Response.json({ code: "FORBIDDEN", message: "Admin access required." }, { status: 403 });
+    return Response.json(
+      { code: "FORBIDDEN", message: "Admin access required." },
+      { status: 403 },
+    );
   }
-  if (!canAccessSurveyResponses(user) && user.role !== "trainer" && user.role !== "sponsor") {
-    return Response.json({ code: "FORBIDDEN", message: "Not permitted." }, { status: 403 });
+  if (
+    !canAccessSurveyResponses(user) &&
+    user.role !== "trainer" &&
+    user.role !== "sponsor"
+  ) {
+    return Response.json(
+      { code: "FORBIDDEN", message: "Not permitted." },
+      { status: 403 },
+    );
   }
 
   const { searchParams } = new URL(req.url);
   const wave = searchParams.get("wave") || "baseline";
   const lga = searchParams.get("lga");
+  const respondentType = searchParams.get("respondentType") || "community";
 
   const db = getDb();
   let query = `SELECT * FROM survey_responses WHERE survey_wave = ?`;
   const params: string[] = [wave];
+  if (respondentType !== "all") {
+    query += " AND respondent_type = ?";
+    params.push(respondentType);
+  }
   if (lga) {
     query += " AND lga = ?";
     params.push(lga);
   }
-  const rows = (await db.prepare(query).all(...params)) as Record<string, unknown>[];
-  const parsed = rows.map((r) => ({ ...r, lga: r.lga as string, answers: JSON.parse(r.answers as string) as Answers }));
+  const rows = (await db.prepare(query).all(...params)) as Record<
+    string,
+    unknown
+  >[];
+  const parsed = rows.map((r) => ({
+    ...r,
+    lga: r.lga as string,
+    answers: (typeof r.answers === "string"
+      ? JSON.parse(r.answers)
+      : r.answers) as Answers,
+  }));
 
   const total = parsed.length;
   const byLga: Record<string, number> = {};
@@ -55,30 +86,50 @@ export async function GET(req: Request) {
       counts[k] = (counts[k] || 0) + 1;
     }
     return Object.entries(counts)
-      .map(([label, count]) => ({ label, count, percent: total ? Math.round((count / total) * 100) : 0 }))
+      .map(([label, count]) => ({
+        label,
+        count,
+        percent: total ? Math.round((count / total) * 100) : 0,
+      }))
       .sort((a, b) => b.count - a.count);
   };
 
-  const stigmaReportedCount = parsed.filter((r) => r.answers.reports_stigma).length;
-  const wantsCounsellingCount = parsed.filter((r) => r.answers.wants_counselling).length;
-  const willingToSupportCount = parsed.filter((r) => r.answers.willing_to_support).length;
-  const willingToReferCount = parsed.filter((r) => r.answers.willing_to_refer).length;
+  const stigmaReportedCount = parsed.filter(
+    (r) => r.answers.reports_stigma,
+  ).length;
+  const wantsCounsellingCount = parsed.filter(
+    (r) => r.answers.wants_counselling,
+  ).length;
+  const willingToSupportCount = parsed.filter(
+    (r) => r.answers.willing_to_support,
+  ).length;
+  const willingToReferCount = parsed.filter(
+    (r) => r.answers.willing_to_refer,
+  ).length;
 
   const payload: Record<string, unknown> = {
     geographicCoverage: { totalRespondents: total, byLga, targetLgas: 6 },
     communityPerceptionStigma: {
       acceptanceLevels: tally("community_acceptance"),
-      stigmaReportedPercent: total ? Math.round((stigmaReportedCount / total) * 100) : 0,
+      stigmaReportedPercent: total
+        ? Math.round((stigmaReportedCount / total) * 100)
+        : 0,
       discriminationTypes: tally("discrimination_types"),
     },
     challenges: tally("main_challenge"),
     digitalSkillsDemand: tally("digital_skill_demand"),
     psychosocial: {
-      wantsCounsellingPercent: total ? Math.round((wantsCounsellingCount / total) * 100) : 0,
+      wantsCounsellingPercent: total
+        ? Math.round((wantsCounsellingCount / total) * 100)
+        : 0,
     },
     communityReadiness: {
-      willingToSupportPercent: total ? Math.round((willingToSupportCount / total) * 100) : 0,
-      willingToReferPercent: total ? Math.round((willingToReferCount / total) * 100) : 0,
+      willingToSupportPercent: total
+        ? Math.round((willingToSupportCount / total) * 100)
+        : 0,
+      willingToReferPercent: total
+        ? Math.round((willingToReferCount / total) * 100)
+        : 0,
     },
     wave,
   };
@@ -94,7 +145,9 @@ export async function GET(req: Request) {
       totalDuration += (r.duration_seconds as number) || 0;
     }
     payload.dataQuality = {
-      interviewsPerEnumerator: Object.entries(enumeratorCounts).map(([enumeratorId, count]) => ({ enumeratorId, count })),
+      interviewsPerEnumerator: Object.entries(enumeratorCounts).map(
+        ([enumeratorId, count]) => ({ enumeratorId, count }),
+      ),
       duplicateSubmissions: duplicates,
       avgDurationSeconds: total ? Math.round(totalDuration / total) : 0,
     };

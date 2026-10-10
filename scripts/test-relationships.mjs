@@ -53,10 +53,19 @@ try {
   const participant = await fixture("participant");
   const a = await session(admin);
   const p = await session(participant);
-  const course = await request("/api/admin/courses",a,"POST",{title:"QA temporary course",skillCategory:"QA"},201);
+  const course = await request(
+    "/api/admin/courses",
+    a,
+    "POST",
+    { title: "QA temporary course", skillCategory: "QA" },
+    201,
+  );
   courseId = course.id;
-  await request("/api/admin/courses?id="+courseId,a,"PATCH",{title:"QA updated course",skillCategory:"QA"});
-  const lesson = {id:prefix+"_lesson"};
+  await request("/api/admin/courses?id=" + courseId, a, "PATCH", {
+    title: "QA updated course",
+    skillCategory: "QA",
+  });
+  const lesson = { id: prefix + "_lesson" };
   await sql`INSERT INTO lessons(id,pathway_id,title) VALUES (${lesson.id},${courseId},'QA temporary lesson')`;
   await sql`INSERT INTO lesson_progress(user_id,lesson_id,status,completed_at) VALUES (${participant},${lesson.id},'done',NOW())`;
   const accounts = {};
@@ -90,12 +99,41 @@ try {
     await request(path, null, "GET", null, 401);
     await request(path, p, "POST", { participantId: participant }, 403);
     await request(path, token, "POST", { participantId: participant }, 403);
-    await request(path, a, "POST", { participantId: admin }, 404);
-    await request(path, a, "POST", {}, 400);
-    await Promise.all([
-      request(path, a, "POST", { participantId: participant }),
-      request(path, a, "POST", { participantId: participant }),
-    ]);
+    async function attach() {
+      if (role === "trainer")
+        return request(path, a, "POST", { participantId: participant });
+      const offer = await request(
+        "/api/sponsorships",
+        token,
+        "POST",
+        {
+          participantId: participant,
+          supportType: "mentorship",
+          amount: null,
+          frequency: "monthly",
+          durationMonths: 3,
+          details: "QA sponsorship support",
+        },
+        201,
+      );
+      await request("/api/sponsorships", a, "PATCH", {
+        id: offer.id,
+        action: "invite",
+        note: "QA consent review",
+      });
+      await request("/api/sponsorships", p, "PATCH", {
+        id: offer.id,
+        action: "accept",
+      });
+    }
+    if (role === "trainer") {
+      await request(path, a, "POST", { participantId: admin }, 404);
+      await request(path, a, "POST", {}, 400);
+      await Promise.all([attach(), attach()]);
+    } else {
+      await request(path, a, "POST", { participantId: participant }, 409);
+      await attach();
+    }
     assert.equal((await request(path, a)).participants.length, 1);
     const d = await request("/api/" + role + "/dashboard", token);
     assert.equal(d.participants.length, 1);
@@ -141,7 +179,9 @@ try {
     } else {
       assert.ok(!("recent_notes" in d.participants[0]));
       assert.equal(Number(d.participants[0].lessons_completed), 1);
-      results.push("Sponsor completed-lesson count matches real lesson_progress");
+      results.push(
+        "Sponsor completed-lesson count matches real lesson_progress",
+      );
       await request("/api/trainer/dashboard", token, "GET", null, 403);
     }
     await request(path + "?participantId=" + participant, a, "DELETE");
@@ -157,7 +197,7 @@ try {
         { body: "Denied after removal" },
         403,
       );
-    await request(path, a, "POST", { participantId: participant });
+    await attach();
     const table =
       role === "trainer" ? "trainer_assignments" : "sponsor_sponsorships";
     const owner = role === "trainer" ? "trainer_id" : "sponsor_id";
@@ -193,7 +233,7 @@ try {
   results.push(
     "Existing account DELETE remains functional with relationship history",
   );
-  await request("/api/admin/courses?id="+courseId,a,"DELETE");
+  await request("/api/admin/courses?id=" + courseId, a, "DELETE");
   results.push("Existing course POST, PATCH, content GET and DELETE passed");
   const rls =
     await sql`SELECT relname,relrowsecurity FROM pg_class WHERE oid IN ('trainer_assignments'::regclass,'sponsor_sponsorships'::regclass)`;
@@ -212,6 +252,6 @@ try {
   await sql`DELETE FROM trainer_assignments WHERE assigned_by = ${prefix + "_admin"}`;
   await sql`DELETE FROM sponsor_sponsorships WHERE participant_id = ${prefix + "_participant"}`;
   await sql`DELETE FROM users WHERE id = ANY(${ids})`;
-  if(courseId) await sql`DELETE FROM pathways WHERE id = ${courseId}`;
+  if (courseId) await sql`DELETE FROM pathways WHERE id = ${courseId}`;
   await sql.end();
 }

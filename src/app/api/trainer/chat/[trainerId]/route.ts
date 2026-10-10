@@ -1,3 +1,4 @@
+import { trainerCanAccess } from "@/lib/programme";
 import { getDb, newId } from "@/lib/db";
 import { requireRole } from "@/lib/auth";
 import { withErrorHandling } from "@/lib/apiError";
@@ -34,14 +35,13 @@ const handle = withErrorHandling(
         { status: 403 },
       );
     const db = getDb();
-    const assignment = await db
-      .prepare(
-        "SELECT r.id FROM trainer_assignments r JOIN users t ON t.id = r.trainer_id AND t.role = 'trainer' JOIN users p ON p.id = r.participant_id AND p.role = 'participant' WHERE r.trainer_id = ? AND r.participant_id = ? AND r.unassigned_at IS NULL",
-      )
-      .get(trainerId, participantId);
+    const assignment = await trainerCanAccess(trainerId, participantId, db);
     if (!assignment)
       return Response.json(
-        { message: "No active trainer assignment for this conversation." },
+        {
+          message:
+            "No matching training track or assignment for this conversation.",
+        },
         { status: 403 },
       );
     if (req.method === "GET") {

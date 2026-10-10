@@ -11,6 +11,9 @@ import { postJson } from "@/lib/apiClient";
 import { useState } from "react";
 
 const NAV = [
+  { k: "programme", l: "Programme", href: "/admin/programme" },
+  { k: "intake", l: "Referral intake", href: "/admin/intake" },
+  { k: "inbox", l: "Inbox", href: "/inbox" },
   { k: "overview", l: "Overview", href: "/admin/overview" },
   { k: "participants", l: "Participants", href: "/admin/participants" },
   { k: "users", l: "Accounts", href: "/admin/users" },
@@ -130,7 +133,13 @@ export function AdminShell({
                 </div>
               </div>
             </div>
-            <button type="button" className="sr-admin-menu" aria-expanded={menuOpen} aria-controls="admin-navigation" onClick={() => setMenuOpen(!menuOpen)}>
+            <button
+              type="button"
+              className="sr-admin-menu"
+              aria-expanded={menuOpen}
+              aria-controls="admin-navigation"
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
               {menuOpen ? "Close menu" : "Menu"}
             </button>

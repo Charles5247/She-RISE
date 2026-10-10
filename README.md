@@ -1,5 +1,8 @@
 # SheRISE
 
+The October programme upgrades and verification steps are documented in
+[`docs/programme-upgrades.md`](./docs/programme-upgrades.md).
+
 A two-sided platform for a nonprofit skill-training and reintegration
 program for women returning from correctional and rehabilitation centres in
 Nigeria: a participant community + training app, and an admin/M&E dashboard
@@ -205,6 +208,10 @@ ownership, progress totals, and repeat completion handling. Live upload/download
 also needs a smoke test with configured Supabase Storage.
 
 ## Production build command
+
+`npm run dev` also uses Webpack. This avoids the Next.js 16.3.5 Turbopack
+Google font resolver error (`next/font/google queries have exactly one entry`).
+Restart an existing development server after pulling this change.
 
 `npm run build` runs `next build --webpack` — see the Turbopack note in
 `BUILD_STATUS.md`.

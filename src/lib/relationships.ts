@@ -54,11 +54,19 @@ export async function manageRelationship(
       { status: 404 },
     );
   if (req.method === "DELETE") {
-    await db
-      .prepare(
-        `UPDATE ${c.table} SET ${c.ended} = NOW() WHERE ${c.owner} = ? AND participant_id = ? AND ${c.ended} IS NULL`,
-      )
-      .run(ownerId, participantId);
+    await db.transaction(async (tx) => {
+      await tx
+        .prepare(
+          `UPDATE ${c.table} SET ${c.ended} = NOW() WHERE ${c.owner} = ? AND participant_id = ? AND ${c.ended} IS NULL`,
+        )
+        .run(ownerId, participantId);
+      if (role === "sponsor")
+        await tx
+          .prepare(
+            "UPDATE sponsorship_requests SET status='withdrawn',updated_at=NOW() WHERE sponsor_id=? AND participant_id=? AND status='accepted'",
+          )
+          .run(ownerId, participantId);
+    })();
   } else {
     await db
       .prepare(

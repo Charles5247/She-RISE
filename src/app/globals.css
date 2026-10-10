@@ -917,3 +917,53 @@ body {
 .sr-simple-page header a { min-height: 44px; display: inline-flex; align-items: center; }
 .sr-setting-row { display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 48px; font-size: 15px; }
 .sr-setting-row input { width: 24px; height: 24px; accent-color: var(--c-magenta); }
+
+/* Programme workflows: shared, responsive forms and role workspaces. */
+.sr-programme-page {max-width:1000px;margin:0 auto;padding:40px 24px 100px;}
+.sr-programme {color:var(--c-ink);line-height:1.6;}
+.sr-programme h1,.sr-programme-page h1 {font-family:var(--font-display);font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.15;margin:20px 0;}
+.sr-programme h2 {font-family:var(--font-display);font-size:24px;font-weight:750;margin:20px 0 10px;}
+.sr-programme h3 {font-size:18px;font-weight:750;}
+.sr-programme p {margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;}
+.sr-programme-card {padding:24px;border:1px solid var(--c-line);border-radius:14px;background:var(--c-off);margin:18px 0;}
+.sr-programme form,.sr-programme label {display:grid;gap:8px;}
+.sr-programme form {gap:16px;}
+.sr-programme label {font-size:14px;font-weight:650;margin:8px 0;}
+.sr-programme input,.sr-programme select,.sr-programme textarea {width:100%;padding:11px 13px;border:1px solid var(--c-line);border-radius:7px;background:var(--c-off);color:var(--c-ink);font:inherit;}
+.sr-programme textarea {min-height:100px;}
+.sr-programme button,.sr-programme-actions a,.sr-programme-actions button {padding:10px 16px;border-radius:7px;background:var(--c-plum);color:#fff;cursor:pointer;font-weight:650;}
+.sr-programme button:disabled {opacity:.5;cursor:default;}
+.sr-programme button[aria-pressed=true] {background:var(--c-magenta);}
+.sr-programme a {text-decoration:underline;text-underline-offset:3px;}
+.sr-programme-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;}
+.sr-programme-grid dt {font-weight:700;font-size:12px;text-transform:uppercase;color:var(--c-ink-soft);}
+.sr-programme-grid dd {overflow-wrap:anywhere;}
+.sr-programme-actions {display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0;}
+.sr-programme .sr-programme-person {display:grid;gap:8px;text-align:left;border:1px solid var(--c-line);background:var(--c-off);color:var(--c-ink);padding:20px;}
+.sr-programme-person span {font-size:13px;}
+.sr-programme-person:hover {border-color:var(--c-magenta);}
+.sr-programme progress {width:100%;accent-color:var(--c-magenta);}
+.sr-programme .sr-programme-check,.sr-programme-choices label {display:flex;gap:12px;align-items:center;}
+.sr-programme input[type=checkbox] {width:20px;height:20px;flex-shrink:0;}
+.sr-programme-choices {max-height:280px;overflow:auto;}
+.sr-programme-dashboard-links {padding:12px 24px;margin:0;background:var(--c-off);}
+.sr-landing {background:var(--c-off);color:var(--c-ink);line-height:1.7;}
+.sr-landing nav {padding:24px 6%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.sr-landing nav>a {font-size:30px;font-weight:850;letter-spacing:-1px;}
+.sr-landing nav>a span {color:var(--c-magenta);}
+.sr-landing nav div {display:flex;gap:24px;align-items:center;}
+.sr-landing-hero {padding:100px 8%;background:var(--c-plum);color:#fff;}
+.sr-landing-hero h1 {font-family:var(--font-display);font-size:clamp(40px,6.5vw,90px);line-height:1.05;font-weight:850;letter-spacing:-2px;margin:24px 0;}
+.sr-landing-hero em {font-style:normal;color:var(--c-gold);}
+.sr-landing-hero>p:not(.sr-label) {max-width:560px;font-size:20px;margin:26px 0;}
+.sr-landing-hero .sr-programme-actions a {background:var(--c-gold);color:var(--c-plum);}
+.sr-landing-steps,.sr-landing-community {padding:70px 8%;}
+.sr-landing h2 {font-size:clamp(28px,3vw,42px);line-height:1.2;font-weight:800;max-width:730px;margin-bottom:34px;}
+.sr-landing-steps article {padding:24px;border:1px solid var(--c-line);border-radius:12px;}
+.sr-landing-steps article span {color:var(--c-magenta);font-size:28px;font-weight:800;}
+.sr-landing h3 {font-weight:800;font-size:22px;margin:16px 0;}
+.sr-landing-community {background:var(--c-cream);}
+.sr-landing-community p {max-width:660px;margin-bottom:22px;}
+.sr-landing-community a {font-weight:750;text-decoration:underline;}
+.sr-landing footer {padding:30px 8%;border-top:1px solid var(--c-line);}
+@media(max-width:600px){.sr-programme-card{padding:16px;}.sr-programme-page{padding:24px 16px 80px;}.sr-landing-hero{padding:60px 7%;}.sr-landing nav div{font-size:13px;gap:14px;}}

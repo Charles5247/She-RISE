@@ -1,4 +1,6 @@
 "use client";
+import { LocationFields } from "@/components/LocationFields";
+
 // Screen 26 — Participants list. Filter chips (status/lga/skill) + 8-col
 // table (name, LGA, cohort/skill, skill, progress bar, medals, streak, status).
 // Wired to GET /api/admin/participants?lga=&skill=&status=
@@ -10,7 +12,6 @@ import { FlameIcon } from "@/components/Icon";
 import { LoadingState, ErrorState } from "@/components/States";
 import { useSessionUser } from "@/lib/useSessionUser";
 import { getJson } from "@/lib/apiClient";
-import { ALL_LGAS } from "@/lib/nigeria-locations";
 
 interface Participant {
   id: string;
@@ -54,12 +55,16 @@ export default function AdminParticipantsPage() {
   const [rows, setRows] = useState<Participant[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState("");
+  const [state, setState] = useState("");
+  const [search, setSearch] = useState("");
   const [lga, setLga] = useState("");
   const [skill, setSkill] = useState("");
 
   const load = useCallback(async () => {
     setError(null);
     const params = new URLSearchParams();
+    if (state) params.set("state", state);
+    if (search) params.set("q", search);
     if (lga) params.set("lga", lga);
     if (skill) params.set("skill", skill);
     if (status) params.set("status", status);
@@ -72,7 +77,7 @@ export default function AdminParticipantsPage() {
       return;
     }
     setRows(res.data.participants);
-  }, [lga, skill, status]);
+  }, [lga, skill, status, state, search]);
 
   useEffect(() => {
     if (!user) return;
@@ -96,26 +101,20 @@ export default function AdminParticipantsPage() {
           className="sr-admin-filter-row"
           style={{ display: "flex", gap: 8 }}
         >
-          <select
-            value={lga}
-            onChange={(e) => setLga(e.target.value)}
-            style={{
-              padding: "8px 10px",
-              borderRadius: 6,
-              border: "1px solid var(--c-line)",
-              fontSize: 12,
+          <input
+            aria-label="Search participants"
+            placeholder="Search name"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <LocationFields
+            state={state}
+            lga={lga}
+            onChange={(s, l) => {
+              setState(s);
+              setLga(l);
             }}
-          >
-            <option value="">All LGAs</option>
-            {ALL_LGAS.map((l, i) => (
-              // Index included in the key: a handful of LGA names legitimately
-              // repeat across different states (e.g. "Nasarawa", "Obi"), so the
-              // name alone isn't a unique React key here.
-              <option key={`${l}-${i}`} value={l}>
-                {l}
-              </option>
-            ))}
-          </select>
+          />
           <select
             value={skill}
             onChange={(e) => setSkill(e.target.value)}

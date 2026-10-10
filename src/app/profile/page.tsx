@@ -1,14 +1,25 @@
 "use client";
+
+import { ParticipantProfileCard } from "@/components/ParticipantProfileCard";
 import { T } from "@/i18n/LanguageProvider";
 // Screen 19 — My profile. Plum hero card with avatar+gold ring, medals/
 // streak/earned triad, FB (on) + LinkedIn (off) rows, links to edit/settings.
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Avatar, ChevronRightIcon, FacebookIcon, LinkedInIcon, FlameIcon, MedalIcon, TabBar } from "@/components";
+import {
+  Avatar,
+  ChevronRightIcon,
+  FacebookIcon,
+  LinkedInIcon,
+  FlameIcon,
+  MedalIcon,
+  TabBar,
+} from "@/components";
 import { LoadingState, ErrorState } from "@/components/States";
 import { getJson } from "@/lib/apiClient";
 
 interface Profile {
+  id: string;
   firstName: string;
   lastName: string | null;
   bio: string | null;
@@ -44,7 +55,13 @@ export default function ProfilePage() {
   if (!profile) return <LoadingState label="Loading profile…" />;
 
   return (
-    <main style={{ minHeight: "100vh", background: "var(--c-cream)", paddingBottom: 100 }}>
+    <main
+      style={{
+        minHeight: "100vh",
+        background: "var(--c-cream)",
+        paddingBottom: 100,
+      }}
+    >
       <div
         style={{
           margin: 16,
@@ -57,24 +74,88 @@ export default function ProfilePage() {
         }}
       >
         <div style={{ display: "flex", justifyContent: "center" }}>
-          <Avatar name={profile.firstName} size={84} palette="bold" ring="var(--c-gold)" imageUrl={profile.avatarUrl} />
+          <Avatar
+            name={profile.firstName}
+            size={84}
+            palette="bold"
+            ring="var(--c-gold)"
+            imageUrl={profile.avatarUrl}
+          />
         </div>
-        <div style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 800, marginTop: 12 }}>{profile.firstName}</div>
-        {profile.lga && <div style={{ fontSize: 12, color: "var(--c-dark-text-soft)", marginTop: 2 }}>{profile.lga}</div>}
-        {profile.bio && <div style={{ fontSize: 13, marginTop: 10, color: "var(--c-dark-text-soft)" }}>{profile.bio}</div>}
+        <div
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: 22,
+            fontWeight: 800,
+            marginTop: 12,
+          }}
+        >
+          {profile.firstName}
+        </div>
+        {profile.lga && (
+          <div
+            style={{
+              fontSize: 12,
+              color: "var(--c-dark-text-soft)",
+              marginTop: 2,
+            }}
+          >
+            {profile.lga}
+          </div>
+        )}
+        {profile.bio && (
+          <div
+            style={{
+              fontSize: 13,
+              marginTop: 10,
+              color: "var(--c-dark-text-soft)",
+            }}
+          >
+            {profile.bio}
+          </div>
+        )}
 
         <div style={{ display: "flex", gap: 10, marginTop: 18 }}>
           {[
-            { icon: <FlameIcon size={16} style={{ color: "var(--c-gold)" }} />, label: "Streak", value: `${profile.streakCount}d` },
+            {
+              icon: <FlameIcon size={16} style={{ color: "var(--c-gold)" }} />,
+              label: "Streak",
+              value: `${profile.streakCount}d`,
+            },
             { icon: null, label: "XP earned", value: profile.xpTotal },
-            { icon: <MedalIcon size={16} style={{ color: "var(--c-gold)" }} />, label: "Medals", value: profile.medalsEarned },
+            {
+              icon: <MedalIcon size={16} style={{ color: "var(--c-gold)" }} />,
+              label: "Medals",
+              value: profile.medalsEarned,
+            },
           ].map((s) => (
-            <div key={s.label} style={{ flex: 1, background: "rgba(255,255,255,0.06)", borderRadius: "var(--r-lg)", padding: "12px 8px" }}>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 4, fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 800 }}>
+            <div
+              key={s.label}
+              style={{
+                flex: 1,
+                background: "rgba(255,255,255,0.06)",
+                borderRadius: "var(--r-lg)",
+                padding: "12px 8px",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 4,
+                  fontFamily: "var(--font-display)",
+                  fontSize: 18,
+                  fontWeight: 800,
+                }}
+              >
                 {s.icon}
                 {s.value}
               </div>
-              <div className="sr-label" style={{ fontSize: 9, marginTop: 4, opacity: 0.75 }}>
+              <div
+                className="sr-label"
+                style={{ fontSize: 9, marginTop: 4, opacity: 0.75 }}
+              >
                 <T text={s.label} />
               </div>
             </div>
@@ -84,11 +165,26 @@ export default function ProfilePage() {
         <Link
           href="/profile/edit"
           className="sr-label"
-          style={{ display: "inline-block", marginTop: 16, fontSize: 10, fontWeight: 800, color: "var(--c-gold)" }}
-        ><T text={"Edit profile"} />{" "}</Link>
+          style={{
+            display: "inline-block",
+            marginTop: 16,
+            fontSize: 10,
+            fontWeight: 800,
+            color: "var(--c-gold)",
+          }}
+        >
+          <T text={"Edit profile"} />{" "}
+        </Link>
       </div>
 
-      <div style={{ padding: "0 16px", display: "flex", flexDirection: "column", gap: 10 }}>
+      <div
+        style={{
+          padding: "0 16px",
+          display: "flex",
+          flexDirection: "column",
+          gap: 10,
+        }}
+      >
         <div
           style={{
             display: "flex",
@@ -102,7 +198,16 @@ export default function ProfilePage() {
         >
           <FacebookIcon size={20} style={{ color: "var(--c-facebook)" }} />
           <div style={{ flex: 1, fontSize: 13, fontWeight: 600 }}>Facebook</div>
-          <div className="sr-label" style={{ fontSize: 10, fontWeight: 800, color: profile.fbConnected ? "var(--c-success)" : "var(--c-ink-soft)" }}>
+          <div
+            className="sr-label"
+            style={{
+              fontSize: 10,
+              fontWeight: 800,
+              color: profile.fbConnected
+                ? "var(--c-success)"
+                : "var(--c-ink-soft)",
+            }}
+          >
             {profile.fbConnected ? "Connected" : "Not connected"}
           </div>
         </div>
@@ -119,7 +224,16 @@ export default function ProfilePage() {
         >
           <LinkedInIcon size={20} style={{ color: "var(--c-linkedin)" }} />
           <div style={{ flex: 1, fontSize: 13, fontWeight: 600 }}>LinkedIn</div>
-          <div className="sr-label" style={{ fontSize: 10, fontWeight: 800, color: profile.liConnected ? "var(--c-success)" : "var(--c-ink-soft)" }}>
+          <div
+            className="sr-label"
+            style={{
+              fontSize: 10,
+              fontWeight: 800,
+              color: profile.liConnected
+                ? "var(--c-success)"
+                : "var(--c-ink-soft)",
+            }}
+          >
             {profile.liConnected ? "Connected" : "Not connected"}
           </div>
         </div>
@@ -137,7 +251,9 @@ export default function ProfilePage() {
             marginTop: 6,
           }}
         >
-          <div style={{ flex: 1, fontSize: 13, fontWeight: 600 }}><T text={"Settings"} /></div>
+          <div style={{ flex: 1, fontSize: 13, fontWeight: 600 }}>
+            <T text={"Settings"} />
+          </div>
           <ChevronRightIcon size={16} style={{ color: "var(--c-ink-soft)" }} />
         </Link>
         <Link
@@ -152,9 +268,15 @@ export default function ProfilePage() {
             borderRadius: "var(--r-lg)",
           }}
         >
-          <div style={{ flex: 1, fontSize: 13, fontWeight: 600 }}><T text={"Help & safety"} /></div>
+          <div style={{ flex: 1, fontSize: 13, fontWeight: 600 }}>
+            <T text={"Help & safety"} />
+          </div>
           <ChevronRightIcon size={16} style={{ color: "var(--c-ink-soft)" }} />
         </Link>
+      </div>
+      <div className="sr-programme" style={{ padding: 16 }}>
+        <Link href="/programme">Sponsorships, assignments and graduation</Link>
+        <ParticipantProfileCard id={profile.id} />
       </div>
       <TabBar />
     </main>

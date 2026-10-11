@@ -1,5 +1,5 @@
 "use client";
-import { T } from "@/i18n/LanguageProvider";
+import { useLanguage, T } from "@/i18n/LanguageProvider";
 // Screen 22 — 1:1 trainer DM. Message bubbles (magenta for me, white for
 // them), typing composer. Trainer notes stay separate/private — never
 // surfaced here (see API comment on the route).
@@ -28,6 +28,7 @@ function TrainerChatPage({
 }: {
   params: Promise<{ trainerId: string }>;
 }) {
+  const { tr } = useLanguage();
   const { trainerId } = use(params);
   const router = useRouter();
   const participantId = useSearchParams().get("participantId");
@@ -81,7 +82,7 @@ function TrainerChatPage({
   }
 
   if (error && !messages) return <ErrorState message={error} onRetry={load} />;
-  if (!messages) return <LoadingState label="Loading conversation…" />;
+  if (!messages) return <LoadingState label={tr("Loading conversation…")} />;
 
   return (
     <main
@@ -103,7 +104,7 @@ function TrainerChatPage({
       >
         <button
           onClick={() => router.back()}
-          aria-label="Back"
+          aria-label={tr("Back")}
           style={{ color: "var(--c-ink)", width: 44, height: 44 }}
         >
           <ChevronLeftIcon size={22} />
@@ -125,8 +126,8 @@ function TrainerChatPage({
             }}
           >
             {user?.role === "trainer"
-              ? "Participant conversation"
-              : "Trainer / Verified"}
+              ? tr("Participant conversation")
+              : tr("Trainer / Verified")}
           </div>
         </div>
       </header>
@@ -149,7 +150,9 @@ function TrainerChatPage({
               fontSize: 12,
               marginTop: 40,
             }}
-          ><T text={"Say hello to start your conversation."} />{" "}</div>
+          >
+            <T text={"Say hello to start your conversation."} />{" "}
+          </div>
         )}
         {messages.map((m) => {
           const mine = m.sender_id === user?.id;
@@ -193,7 +196,7 @@ function TrainerChatPage({
           <FormField
             value={draft}
             onChange={setDraft}
-            placeholder="Write a message…"
+            placeholder={tr("Write a message…")}
           />
         </div>
         <div style={{ width: 84 }}>
@@ -210,7 +213,7 @@ function TrainerChatPage({
           className="text-xs text-center pb-2"
           style={{ color: "var(--c-danger)" }}
         >
-          {error}
+          {tr(error)}
         </p>
       )}
     </main>
@@ -222,8 +225,9 @@ export default function Page({
 }: {
   params: Promise<{ trainerId: string }>;
 }) {
+  const { tr } = useLanguage();
   return (
-    <Suspense fallback={<LoadingState label="Loading conversation?" />}>
+    <Suspense fallback={<LoadingState label={tr("Loading conversation…")} />}>
       <TrainerChatPage params={params} />
     </Suspense>
   );

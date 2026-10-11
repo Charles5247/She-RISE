@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useSessionUser, type SessionUserView } from "@/lib/useSessionUser";
@@ -53,6 +55,7 @@ interface Person {
   total_lessons: number;
 }
 export function ParticipantDirectory({ role }: { role: Role }) {
+  const { tr } = useLanguage();
   const [filters, setFilters] = useState({
       q: "",
       state: "",
@@ -92,23 +95,23 @@ export function ParticipantDirectory({ role }: { role: Role }) {
     <section>
       <h2>
         {role === "trainer"
-          ? "Participants in your track"
-          : "Participant directory"}
+          ? tr("Participants in your track")
+          : tr("Participant directory")}
       </h2>
       <p>
-        {rows.length} participants ·{" "}
-        {total ? Math.round((100 * done) / total) : 0}% collective lesson
-        completion ·{" "}
+        {rows.length} {tr(" participants ·")}{" "}
+        {total ? Math.round((100 * done) / total) : 0}
+        {tr("% collective lesson completion ·")}{" "}
         {rows.filter((p) => p.graduation_status === "graduated").length}{" "}
-        graduates
+        {tr("graduates")}
       </p>
       <div className="sr-programme-card">
         <label>
-          Search participants
+          {tr("Search participants")}
           <input
             value={filters.q}
             onChange={(e) => setFilters({ ...filters, q: e.target.value })}
-            placeholder="First name or business"
+            placeholder={tr("First name or business")}
           />
         </label>
         <LocationFields
@@ -117,26 +120,28 @@ export function ParticipantDirectory({ role }: { role: Role }) {
           onChange={(state, lga) => setFilters({ ...filters, state, lga })}
         />
         <label>
-          Skill / track
+          {tr("Skill / track")}
           <select
             value={filters.skill}
             onChange={(e) => setFilters({ ...filters, skill: e.target.value })}
           >
-            <option value="">All tracks</option>
+            <option value="">{tr("All tracks")}</option>
             {[
               ...new Set(rows.map((p) => p.skill_category).filter(Boolean)),
               filters.skill,
             ]
               .filter((v, i, a) => v && a.indexOf(v) === i)
               .map((s) => (
-                <option key={s}>{s}</option>
+                <option key={s} value={s}>
+                  {tr(s)}
+                </option>
               ))}
           </select>
         </label>
       </div>
-      {error && <p role="alert">{error}</p>}
-      {loading && <p>Loading participants...</p>}
-      {!loading && !rows.length && <p>No matching participants.</p>}
+      {error && <p role="alert">{tr(error)}</p>}
+      {loading && <p>{tr("Loading participants...")}</p>}
+      {!loading && !rows.length && <p>{tr("No matching participants.")}</p>}
       <div className="sr-programme-grid">
         {rows.map((p) => (
           <button
@@ -150,56 +155,59 @@ export function ParticipantDirectory({ role }: { role: Role }) {
             <Avatar name={p.first_name} imageUrl={p.avatar_url} size={48} />
             <strong>{p.first_name}</strong>
             <span>
-              {p.business || p.skill_category || "Track not selected"}
+              {p.business || p.skill_category || tr("Track not selected")}
             </span>
             <span>
-              {p.lga}, {p.state || "State not provided"}
+              {p.lga}, {p.state || tr("State not provided")}
             </span>
             <span>
               {p.total_lessons
                 ? Math.round((100 * p.done_lessons) / p.total_lessons)
                 : 0}
-              % complete · {p.graduation_status}
+              {tr("% complete · ")}
+              {tr(p.graduation_status)}
             </span>
           </button>
         ))}
       </div>
       {selected && (
         <div className="sr-programme-card">
-          <button onClick={() => setSelected("")}>Close profile</button>
+          <button onClick={() => setSelected("")}>{tr("Close profile")}</button>
           <ParticipantProfileCard key={selected} id={selected} />
           <form onSubmit={nominate}>
             <h3>
               {role === "sponsor"
-                ? "Nominate for sponsorship"
-                : "Nominate for graduation"}
+                ? tr("Nominate for sponsorship")
+                : tr("Nominate for graduation")}
             </h3>
             {role === "sponsor" ? (
               <>
                 <label>
-                  Support type
+                  {tr("Support type")}
                   <select name="supportType">
-                    <option value="fees">Training fees</option>
-                    <option value="equipment">Equipment</option>
-                    <option value="mentorship">Mentorship</option>
-                    <option value="business_grant">Business grant</option>
-                    <option value="other">Other support</option>
+                    <option value="fees">{tr("Training fees")}</option>
+                    <option value="equipment">{tr("Equipment")}</option>
+                    <option value="mentorship">{tr("Mentorship")}</option>
+                    <option value="business_grant">
+                      {tr("Business grant")}
+                    </option>
+                    <option value="other">{tr("Other support")}</option>
                   </select>
                 </label>
                 <label>
-                  Amount in NGN (optional)
+                  {tr("Amount in NGN (optional)")}
                   <input name="amount" type="number" min="0.01" step="0.01" />
                 </label>
                 <label>
-                  Frequency
+                  {tr("Frequency")}
                   <select name="frequency">
-                    <option value="once">One time</option>
-                    <option value="monthly">Monthly</option>
-                    <option value="quarterly">Quarterly</option>
+                    <option value="once">{tr("One time")}</option>
+                    <option value="monthly">{tr("Monthly")}</option>
+                    <option value="quarterly">{tr("Quarterly")}</option>
                   </select>
                 </label>
                 <label>
-                  Duration (months)
+                  {tr("Duration (months)")}
                   <input
                     name="durationMonths"
                     type="number"
@@ -210,21 +218,22 @@ export function ParticipantDirectory({ role }: { role: Role }) {
                   />
                 </label>
                 <label>
-                  Support details and expectations
+                  {tr("Support details and expectations")}
                   <textarea name="details" required maxLength={3000} />
                 </label>
                 <p>
-                  No payment is collected here. The administrator reviews the
-                  proposal before the participant receives it.
+                  {tr(
+                    "No payment is collected here. The administrator reviews the proposal before the participant receives it.",
+                  )}
                 </p>
               </>
             ) : (
               <label>
-                Assessment evidence / readiness for graduation
+                {tr("Assessment evidence / readiness for graduation")}
                 <textarea name="reason" required maxLength={3000} />
               </label>
             )}
-            <button disabled={busy}>Send nomination</button>
+            <button disabled={busy}>{tr("Send nomination")}</button>
           </form>
           {role !== "sponsor" && (
             <AssignmentForm
@@ -234,7 +243,7 @@ export function ParticipantDirectory({ role }: { role: Role }) {
               }
             />
           )}
-          {message && <p role="status">{message}</p>}
+          {message && <p role="status">{tr(message)}</p>}
         </div>
       )}
     </section>
@@ -254,6 +263,7 @@ interface Sponsorship {
   review_note: string | null;
 }
 function Sponsorships({ role }: { role: Role }) {
+  const { tr } = useLanguage();
   const { rows, error, load } = useRows<Sponsorship>(
       "/api/sponsorships",
       "requests",
@@ -271,30 +281,35 @@ function Sponsorships({ role }: { role: Role }) {
     <section>
       <h2>
         {role === "participant"
-          ? "Your sponsorship offers"
-          : "Sponsorship requests"}
+          ? tr("Your sponsorship offers")
+          : tr("Sponsorship requests")}
       </h2>
       <p>
-        {rows.filter((r) => r.status === "accepted").length} accepted
-        sponsorships
+        {rows.filter((r) => r.status === "accepted").length}{" "}
+        {tr(" accepted sponsorships")}
       </p>
-      {error && <p role="alert">{error}</p>}
-      {!rows.length && <p>No sponsorship requests yet.</p>}
+      {error && <p role="alert">{tr(error)}</p>}
+      {!rows.length && <p>{tr("No sponsorship requests yet.")}</p>}
       {rows.map((r) => (
         <article className="sr-programme-card" key={r.id}>
           <h3>
             {r.participant_name} · {r.sponsor_name}
           </h3>
           <p>
-            <strong>{r.status}</strong> · {r.support_type.replaceAll("_", " ")}{" "}
-            ·{" "}
+            <strong>{tr(r.status)}</strong> ·{" "}
+            {tr(r.support_type.replaceAll("_", " "))} ·{" "}
             {r.amount
               ? `${r.currency} ${Number(r.amount).toLocaleString()}`
-              : "Non-cash / amount not specified"}{" "}
-            · {r.frequency} · {r.duration_months} months
+              : tr("Non-cash / amount not specified")}{" "}
+            · {tr(r.frequency)} · {r.duration_months} {tr(" months")}
           </p>
           <p>{r.details}</p>
-          {r.review_note && <p>Administrator: {r.review_note}</p>}
+          {r.review_note && (
+            <p>
+              {tr("Administrator: ")}
+              {r.review_note}
+            </p>
+          )}
           {role === "admin" && r.status === "nominated" && (
             <form
               onSubmit={(e) => {
@@ -303,38 +318,40 @@ function Sponsorships({ role }: { role: Role }) {
               }}
             >
               <label>
-                Review note
+                {tr("Review note")}
                 <textarea name="note" required maxLength={1000} />
               </label>
               <label>
-                Decision
+                {tr("Decision")}
                 <select name="action">
-                  <option value="invite">Approve and notify participant</option>
-                  <option value="reject">Reject nomination</option>
+                  <option value="invite">
+                    {tr("Approve and notify participant")}
+                  </option>
+                  <option value="reject">{tr("Reject nomination")}</option>
                 </select>
               </label>
-              <button disabled={busy}>Save decision</button>
+              <button disabled={busy}>{tr("Save decision")}</button>
             </form>
           )}
           {role === "participant" && r.status === "invited" && (
             <div className="sr-programme-actions">
               <button disabled={busy} onClick={() => act(r.id, "accept")}>
-                Accept this sponsorship
+                {tr("Accept this sponsorship")}
               </button>
               <button disabled={busy} onClick={() => act(r.id, "decline")}>
-                Decline
+                {tr("Decline")}
               </button>
             </div>
           )}
           {role === "sponsor" &&
             ["nominated", "invited"].includes(r.status) && (
               <button disabled={busy} onClick={() => act(r.id, "withdraw")}>
-                Withdraw request
+                {tr("Withdraw request")}
               </button>
             )}
         </article>
       ))}
-      {message && <p role="status">{message}</p>}
+      {message && <p role="status">{tr(message)}</p>}
     </section>
   );
 }
@@ -348,6 +365,7 @@ interface Graduation {
   total_lessons: number;
 }
 function Graduations({ role }: { role: Role }) {
+  const { tr } = useLanguage();
   const { rows, error, load } = useRows<Graduation>(
       "/api/graduations",
       "nominations",
@@ -364,42 +382,50 @@ function Graduations({ role }: { role: Role }) {
   }
   return (
     <section>
-      <h2>Graduation reviews</h2>
+      <h2>{tr("Graduation reviews")}</h2>
       <p>
-        Course completion is evidence. Graduation requires a trainer nomination
-        and administrator approval.
+        {tr(
+          "Course completion is evidence. Graduation requires a trainer nomination and administrator approval.",
+        )}
       </p>
-      {error && <p role="alert">{error}</p>}
-      {!rows.length && <p>No graduation nominations yet.</p>}
+      {error && <p role="alert">{tr(error)}</p>}
+      {!rows.length && <p>{tr("No graduation nominations yet.")}</p>}
       {rows.map((n) => (
         <article className="sr-programme-card" key={n.id}>
           <h3>
-            {n.first_name} · {n.status}
+            {n.first_name} · {tr(n.status)}
           </h3>
           <p>
-            {n.done_lessons} / {n.total_lessons} track lessons complete
+            {n.done_lessons} / {n.total_lessons} {tr(" track lessons complete")}
           </p>
           <p>{n.reason}</p>
-          {n.review_note && <p>Review: {n.review_note}</p>}
+          {n.review_note && (
+            <p>
+              {tr("Review: ")}
+              {n.review_note}
+            </p>
+          )}
           {role === "admin" && n.status === "pending" && (
             <form onSubmit={(e) => review(e, n.id)}>
               <label>
-                Review note
+                {tr("Review note")}
                 <textarea name="note" required maxLength={1000} />
               </label>
               <label>
-                Decision
+                {tr("Decision")}
                 <select name="action">
-                  <option value="approve">Approve graduation</option>
-                  <option value="reject">Return for further work</option>
+                  <option value="approve">{tr("Approve graduation")}</option>
+                  <option value="reject">
+                    {tr("Return for further work")}
+                  </option>
                 </select>
               </label>
-              <button disabled={busy}>Save graduation decision</button>
+              <button disabled={busy}>{tr("Save graduation decision")}</button>
             </form>
           )}
         </article>
       ))}
-      {message && <p role="status">{message}</p>}
+      {message && <p role="status">{tr(message)}</p>}
     </section>
   );
 }
@@ -417,6 +443,7 @@ interface Task {
   feedback: string | null;
 }
 function Assignments({ role }: { role: Role }) {
+  const { tr } = useLanguage();
   const { rows, error, load } = useRows<Task>(
       "/api/assignments",
       "assignments",
@@ -437,32 +464,42 @@ function Assignments({ role }: { role: Role }) {
   }
   return (
     <section>
-      <h2>Exercises and tests</h2>
-      {error && <p role="alert">{error}</p>}
-      {!rows.length && <p>No assignments yet.</p>}
+      <h2>{tr("Exercises and tests")}</h2>
+      {error && <p role="alert">{tr(error)}</p>}
+      {!rows.length && <p>{tr("No assignments yet.")}</p>}
       {rows.map((a) => (
         <article className="sr-programme-card" key={a.id}>
           <h3>
-            {a.title} · {a.kind}
+            {a.title} · {tr(a.kind)}
           </h3>
           <p>
-            {a.participant_name} · From {a.trainer_name || "Programme team"}
+            {a.participant_name} {tr(" · From ")}
+            {a.trainer_name || tr("Programme team")}
             {a.due_date
-              ? " · Due " + new Date(a.due_date).toLocaleDateString()
+              ? " · " +
+                tr("Due") +
+                " " +
+                new Date(a.due_date).toLocaleDateString()
               : ""}
           </p>
           <p>{a.instructions}</p>
-          {a.submission && <p>Submission: {a.submission}</p>}
+          {a.submission && (
+            <p>
+              {tr("Submission: ")}
+              {a.submission}
+            </p>
+          )}
           {a.score !== null && (
             <p>
-              Score: {a.score}/100 · {a.feedback}
+              {tr("Score: ")}
+              {a.score}/100 · {a.feedback}
             </p>
           )}
           {(role === "participant" || a.submitted_at) && (
             <form onSubmit={(e) => save(e, a.id)}>
               {role === "participant" ? (
                 <label>
-                  Your answer / practical work description
+                  {tr("Your answer / practical work description")}
                   <textarea
                     name="submission"
                     required
@@ -473,7 +510,7 @@ function Assignments({ role }: { role: Role }) {
               ) : (
                 <>
                   <label>
-                    Score / 100
+                    {tr("Score / 100")}
                     <input
                       name="score"
                       type="number"
@@ -484,7 +521,7 @@ function Assignments({ role }: { role: Role }) {
                     />
                   </label>
                   <label>
-                    Feedback
+                    {tr("Feedback")}
                     <textarea
                       name="feedback"
                       required
@@ -495,17 +532,20 @@ function Assignments({ role }: { role: Role }) {
                 </>
               )}
               <button disabled={busy}>
-                {role === "participant" ? "Submit work" : "Save assessment"}
+                {role === "participant"
+                  ? tr("Submit work")
+                  : tr("Save assessment")}
               </button>
             </form>
           )}
         </article>
       ))}
-      {message && <p role="status">{message}</p>}
+      {message && <p role="status">{tr(message)}</p>}
     </section>
   );
 }
 export function ProgrammePage({ role }: { role: Role }) {
+  const { tr } = useLanguage();
   const { user, loading } = useSessionUser({
     expectedRole: role,
     loginPath: role === "participant" ? "/login" : "/admin/login",
@@ -513,7 +553,7 @@ export function ProgrammePage({ role }: { role: Role }) {
   const [tab, setTab] = useState(
     role === "participant" ? "profile" : "directory",
   );
-  if (loading || !user) return <p>Loading programme...</p>;
+  if (loading || !user) return <p>{tr("Loading programme...")}</p>;
   const tabs =
     role === "sponsor"
       ? ["directory", "sponsorships"]
@@ -524,23 +564,28 @@ export function ProgrammePage({ role }: { role: Role }) {
           : ["directory", "sponsorships", "assignments", "graduations"];
   const content = (
     <div className="sr-programme">
-      <nav className="sr-programme-actions" aria-label="Programme sections">
+      <nav
+        className="sr-programme-actions"
+        aria-label={tr("Programme sections")}
+      >
         {tabs.map((t) => (
           <button aria-pressed={tab === t} key={t} onClick={() => setTab(t)}>
-            {t}
+            {tr(t)}
           </button>
         ))}
-        <Link href="/inbox">Inbox</Link>
+        <Link href="/inbox">{tr("Inbox")}</Link>
         {role === "participant" && (
           <>
-            <Link href="/profile/edit">Complete / edit profile</Link>
-            <Link href="/community-survey">Community experience survey</Link>
-            <Link href="/learning-materials">Course materials</Link>
-            <Link href="/dashboard">Dashboard</Link>
+            <Link href="/profile/edit">{tr("Complete / edit profile")}</Link>
+            <Link href="/community-survey">
+              {tr("Community experience survey")}
+            </Link>
+            <Link href="/learning-materials">{tr("Course materials")}</Link>
+            <Link href="/dashboard">{tr("Dashboard")}</Link>
           </>
         )}
         {role === "trainer" && (
-          <Link href="/trainer/materials">Manage course materials</Link>
+          <Link href="/trainer/materials">{tr("Manage course materials")}</Link>
         )}
       </nav>
       {tab === "directory" && <ParticipantDirectory role={role} />}
@@ -553,21 +598,21 @@ export function ProgrammePage({ role }: { role: Role }) {
   return role === "admin" ? (
     <AdminShell
       activeNav="programme"
-      title="Programme management"
+      title={tr("Programme management")}
       userName={user.first_name}
     >
       {content}
     </AdminShell>
   ) : role === "participant" ? (
     <main className="sr-programme-page">
-      <h1>Your programme</h1>
+      <h1>{tr("Your programme")}</h1>
       {content}
     </main>
   ) : (
     <StaffPortal
       role={role === "trainer" ? "Trainer" : "Sponsor"}
       name={user.first_name}
-      title="Your programme workspace"
+      title={tr("Your programme workspace")}
     >
       {content}
     </StaffPortal>

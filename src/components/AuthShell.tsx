@@ -1,5 +1,5 @@
 "use client";
-import { T } from "@/i18n/LanguageProvider";
+import { useLanguage, T } from "@/i18n/LanguageProvider";
 // AuthShell — participant auth-page shell (screens 01-08, "C2AuthShell" in
 // the design reference): back-chevron + "SHE." wordmark header, title/
 // subtitle, then children. Shared by participant sign-in and onboarding.
@@ -21,23 +21,26 @@ export function AuthShell({
   onBack,
   showBack = true,
 }: AuthShellProps) {
+  const { tr } = useLanguage();
   const router = useRouter();
   return (
     <main className="sr-auth-stage">
-      <aside className="sr-auth-aside" aria-label="About SheRISE">
+      <aside className="sr-auth-aside" aria-label={tr("About SheRISE")}>
         <div className="sr-auth-aside-brand">
           <span>SR</span>
           <strong>SheRISE.</strong>
         </div>
         <div className="sr-auth-aside-copy">
-          <p>ONE STEP AT A TIME</p>
-          <h2>Your next chapter starts here.</h2>
+          <p>{tr("ONE STEP AT A TIME")}</p>
+          <h2>{tr("Your next chapter starts here.")}</h2>
           <div>
-            Build skills, find community, and move forward at your own pace.
+            {tr(
+              "Build skills, find community, and move forward at your own pace.",
+            )}
           </div>
         </div>
         <p className="sr-auth-aside-foot">
-          PRIVATE BY DESIGN · YOUR STORY IS YOURS
+          {tr("PRIVATE BY DESIGN · YOUR STORY IS YOURS")}
         </p>
       </aside>
       <div className="sr-auth-panel">
@@ -45,7 +48,7 @@ export function AuthShell({
           {showBack ? (
             <button
               type="button"
-              aria-label="Back"
+              aria-label={tr("Back")}
               onClick={onBack ?? (() => router.back())}
               style={{
                 color: "var(--c-ink-soft)",

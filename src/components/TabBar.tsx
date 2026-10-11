@@ -1,11 +1,10 @@
 "use client";
+import { useLanguage, T } from "@/i18n/LanguageProvider";
 // TabBar — bottom nav for the participant app: home/learn/plus(FAB)/progress/me.
 // Real navigation via next/link, active state derived from usePathname().
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HomeIcon, BookIcon, ChartIcon, UserIcon } from "./Icon";
-import { T } from "@/i18n/LanguageProvider";
-
 const TABS = [
   { id: "home", href: "/dashboard", icon: HomeIcon, label: "Home" },
   { id: "learn", href: "/pathways", icon: BookIcon, label: "Learn" },
@@ -15,12 +14,13 @@ const TABS = [
 ] as const;
 
 export function TabBar() {
+  const { tr } = useLanguage();
   const pathname = usePathname();
 
   return (
     <nav
       className="sr-participant-nav"
-      aria-label="Main navigation"
+      aria-label={tr("Main navigation")}
       style={{
         position: "fixed",
         left: 0,
@@ -40,7 +40,8 @@ export function TabBar() {
       }}
     >
       {TABS.map((t) => {
-        const isActive = pathname === t.href || (t.id === "home" && pathname === "/");
+        const isActive =
+          pathname === t.href || (t.id === "home" && pathname === "/");
         const Icon = t.icon;
         return (
           <Link
@@ -59,7 +60,9 @@ export function TabBar() {
             }}
           >
             <Icon size={22} filled={isActive} />
-            <div style={{ fontSize: 10, fontWeight: isActive ? 700 : 500 }}><T text={t.label} /></div>
+            <div style={{ fontSize: 10, fontWeight: isActive ? 700 : 500 }}>
+              <T text={t.label} />
+            </div>
           </Link>
         );
       })}

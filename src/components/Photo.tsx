@@ -1,3 +1,4 @@
+import { T } from "@/i18n/LanguageProvider";
 // Photo placeholder — per BUILD_PROMPT / BUILD_STATUS, real photography
 // hasn't been commissioned yet, so every image slot renders a labeled
 // placeholder rather than shipping stock/stand-in art. Uses the
@@ -13,7 +14,16 @@ export interface PhotoProps {
   style?: React.CSSProperties;
 }
 
-export function Photo({ label, tone = "var(--c-cream-deep)", height, aspectRatio, dark = false, hint, className, style }: PhotoProps) {
+export function Photo({
+  label,
+  tone = "var(--c-cream-deep)",
+  height,
+  aspectRatio,
+  dark = false,
+  hint,
+  className,
+  style,
+}: PhotoProps) {
   return (
     <div
       className={`sr-photo-ph${dark ? " dark" : ""}${className ? ` ${className}` : ""}`}
@@ -27,8 +37,15 @@ export function Photo({ label, tone = "var(--c-cream-deep)", height, aspectRatio
       }
     >
       <div>
-        {hint && <div style={{ marginBottom: 4, opacity: 0.7 }}>{hint}</div>}
-        <div>[ photo: {label} ]</div>
+        {hint && (
+          <div style={{ marginBottom: 4, opacity: 0.7 }}>
+            <T text={hint} />
+          </div>
+        )}
+        <div>
+          <T text="[ photo: " />
+          <T text={label} /> ]
+        </div>
       </div>
     </div>
   );

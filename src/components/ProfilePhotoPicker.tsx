@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 import { useRef, useState } from "react";
 import { Avatar } from "./Avatar";
@@ -40,11 +41,26 @@ async function fileToAvatarDataUrl(file: File): Promise<string> {
   canvas.height = AVATAR_SIZE;
   const context = canvas.getContext("2d");
   if (!context) throw new Error("Could not prepare that image.");
-  context.drawImage(image, sourceX, sourceY, side, side, 0, 0, AVATAR_SIZE, AVATAR_SIZE);
+  context.drawImage(
+    image,
+    sourceX,
+    sourceY,
+    side,
+    side,
+    0,
+    0,
+    AVATAR_SIZE,
+    AVATAR_SIZE,
+  );
   return canvas.toDataURL("image/jpeg", 0.86);
 }
 
-export function ProfilePhotoPicker({ name, value, onChange }: ProfilePhotoPickerProps) {
+export function ProfilePhotoPicker({
+  name,
+  value,
+  onChange,
+}: ProfilePhotoPickerProps) {
+  const { tr } = useLanguage();
   const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -72,10 +88,15 @@ export function ProfilePhotoPicker({ name, value, onChange }: ProfilePhotoPicker
   return (
     <div className="flex flex-col items-center gap-2 py-2">
       <div style={{ position: "relative" }}>
-        <Avatar name={name || "You"} size={84} palette="bold" imageUrl={value} />
+        <Avatar
+          name={name || "You"}
+          size={84}
+          palette="bold"
+          imageUrl={value}
+        />
         <button
           type="button"
-          aria-label="Choose profile photo"
+          aria-label={tr("Choose profile photo")}
           onClick={() => inputRef.current?.click()}
           style={{
             position: "absolute",
@@ -103,11 +124,18 @@ export function ProfilePhotoPicker({ name, value, onChange }: ProfilePhotoPicker
         style={{ display: "none" }}
       />
       {value && (
-        <button type="button" onClick={() => onChange(null)} className="sr-label" style={{ fontSize: 10, color: "var(--c-magenta)", fontWeight: 800 }}>
-          Remove photo
+        <button
+          type="button"
+          onClick={() => onChange(null)}
+          className="sr-label"
+          style={{ fontSize: 10, color: "var(--c-magenta)", fontWeight: 800 }}
+        >
+          {tr("Remove photo")}
         </button>
       )}
-      {error && <p style={{ color: "var(--c-danger)", fontSize: 11 }}>{error}</p>}
+      {error && (
+        <p style={{ color: "var(--c-danger)", fontSize: 11 }}>{tr(error)}</p>
+      )}
     </div>
   );
 }

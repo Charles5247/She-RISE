@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 import { LocationFields } from "@/components/LocationFields";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
@@ -29,6 +31,7 @@ const fieldStyle = {
 };
 
 export default function AdminUsersPage() {
+  const { tr } = useLanguage();
   const { user, loading: userLoading } = useSessionUser({
     loginPath: "/admin/login",
     expectedRole: "admin",
@@ -116,7 +119,9 @@ export default function AdminUsersPage() {
   async function removeAccount(target: ManagedUser) {
     if (
       !window.confirm(
-        `Remove ${target.first_name} ${target.last_name ?? ""} and their account data? This cannot be undone.`,
+        tr("Remove {name} and their account data? This cannot be undone.", {
+          name: `${target.first_name} ${target.last_name ?? ""}`.trim(),
+        }),
       )
     )
       return;
@@ -131,12 +136,12 @@ export default function AdminUsersPage() {
     await load();
   }
 
-  if (userLoading) return <LoadingState label="Loading…" />;
+  if (userLoading) return <LoadingState label={tr("Loading…")} />;
   return (
     <AdminShell
       activeNav="users"
-      title="User accounts"
-      subtitle="CREATE, EDIT AND REMOVE ACCOUNTS"
+      title={tr("User accounts")}
+      subtitle={tr("CREATE, EDIT AND REMOVE ACCOUNTS")}
       userName={user?.first_name ?? "Admin"}
     >
       <ParticipantImport onImported={load} />
@@ -160,28 +165,32 @@ export default function AdminUsersPage() {
           }}
         >
           <h2 style={{ fontWeight: 800, fontSize: 18, marginBottom: 4 }}>
-            Create account
+            {tr("Create account")}
           </h2>
           <input
             name="firstName"
-            placeholder="First name"
+            placeholder={tr("First name")}
             required
             style={fieldStyle}
           />
-          <input name="lastName" placeholder="Last name" style={fieldStyle} />
+          <input
+            name="lastName"
+            placeholder={tr("Last name")}
+            style={fieldStyle}
+          />
           <select
             name="role"
-            aria-label="Account role"
+            aria-label={tr("Account role")}
             style={fieldStyle}
             defaultValue="participant"
           >
-            <option value="participant">Participant</option>
-            <option value="trainer">Trainer</option>
-            <option value="sponsor">Sponsor</option>
-            <option value="admin">Administrator</option>
+            <option value="participant">{tr("Participant")}</option>
+            <option value="trainer">{tr("Trainer")}</option>
+            <option value="sponsor">{tr("Sponsor")}</option>
+            <option value="admin">{tr("Administrator")}</option>
           </select>
           <label>
-            Preferred language
+            {tr("Preferred language")}
             <select name="language" defaultValue="ha" style={fieldStyle}>
               <option value="ha">Hausa</option>
               <option value="yo">Yorùbá</option>
@@ -191,25 +200,30 @@ export default function AdminUsersPage() {
             </select>
           </label>
           <p style={{ fontSize: 13 }}>
-            Participants can sign in immediately with the password you set. No
-            OTP or self-registration needed.
+            {tr(
+              "Participants can sign in immediately with the password you set. No OTP or self-registration needed.",
+            )}
           </p>
           <input
             name="email"
             type="email"
-            placeholder="Email address"
+            placeholder={tr("Email address")}
             style={fieldStyle}
           />
-          <input name="phone" placeholder="Phone number" style={fieldStyle} />
+          <input
+            name="phone"
+            placeholder={tr("Phone number")}
+            style={fieldStyle}
+          />
           <input
             name="specialty"
-            placeholder="Trainer specialty (if applicable)"
+            placeholder={tr("Trainer specialty (if applicable)")}
             style={fieldStyle}
           />
           <input
             name="password"
             type="password"
-            placeholder="Temporary password (8+ characters)"
+            placeholder={tr("Temporary password (8+ characters)")}
             minLength={8}
             required
             style={fieldStyle}
@@ -226,7 +240,7 @@ export default function AdminUsersPage() {
               cursor: "pointer",
             }}
           >
-            Create account
+            {tr("Create account")}
           </button>
         </form>
 
@@ -239,28 +253,30 @@ export default function AdminUsersPage() {
           }}
         >
           <h2 style={{ fontWeight: 800, fontSize: 18, marginBottom: 12 }}>
-            All accounts
+            {tr("All accounts")}
           </h2>
           <div className="sr-programme">
             <label>
-              Search users
+              {tr("Search users")}
               <input
                 value={filters.q}
                 onChange={(e) => setFilters({ ...filters, q: e.target.value })}
-                placeholder="Name, email or phone"
+                placeholder={tr("Name, email or phone")}
               />
             </label>
             <label>
-              Role
+              {tr("Role")}
               <select
                 value={filters.role}
                 onChange={(e) =>
                   setFilters({ ...filters, role: e.target.value })
                 }
               >
-                <option value="">All roles</option>
+                <option value="">{tr("All roles")}</option>
                 {["participant", "trainer", "sponsor", "admin"].map((r) => (
-                  <option key={r}>{r}</option>
+                  <option key={r} value={r}>
+                    {tr(r)}
+                  </option>
                 ))}
               </select>
             </label>
@@ -275,7 +291,7 @@ export default function AdminUsersPage() {
               role="alert"
               style={{ color: "var(--c-danger)", marginBottom: 12 }}
             >
-              {error}
+              {tr(error)}
             </div>
           )}
           {notice && (
@@ -283,12 +299,14 @@ export default function AdminUsersPage() {
               role="status"
               style={{ color: "var(--c-success)", marginBottom: 12 }}
             >
-              {notice}
+              {tr(notice)}
             </div>
           )}
-          {loading && <LoadingState label="Loading accounts…" />}
+          {loading && <LoadingState label={tr("Loading accounts…")} />}
           {!loading && users.length === 0 && (
-            <p style={{ color: "var(--c-ink-soft)" }}>No accounts found.</p>
+            <p style={{ color: "var(--c-ink-soft)" }}>
+              {tr("No accounts found.")}
+            </p>
           )}
           <div style={{ display: "grid", gap: 10 }}>
             {users.map((account) => (
@@ -319,7 +337,9 @@ export default function AdminUsersPage() {
                         fontSize: 12,
                       }}
                     >
-                      {account.email || account.phone || "No login identifier"}
+                      {account.email ||
+                        account.phone ||
+                        tr("No login identifier")}
                     </span>
                   </span>
                   <span
@@ -330,7 +350,7 @@ export default function AdminUsersPage() {
                       fontWeight: 800,
                     }}
                   >
-                    {account.role}
+                    {tr(account.role)}
                   </span>
                 </summary>
                 <form
@@ -344,33 +364,33 @@ export default function AdminUsersPage() {
                 >
                   <input
                     name="firstName"
-                    aria-label="First name"
+                    aria-label={tr("First name")}
                     defaultValue={account.first_name}
                     required
                     style={fieldStyle}
                   />
                   <input
                     name="lastName"
-                    aria-label="Last name"
+                    aria-label={tr("Last name")}
                     defaultValue={account.last_name ?? ""}
                     style={fieldStyle}
                   />
                   <input
                     name="email"
-                    aria-label="Email"
+                    aria-label={tr("Email")}
                     type="email"
                     defaultValue={account.email ?? ""}
                     style={fieldStyle}
                   />
                   <input
                     name="phone"
-                    aria-label="Phone"
+                    aria-label={tr("Phone")}
                     defaultValue={account.phone ?? ""}
                     style={fieldStyle}
                   />
                   <select
                     name="language"
-                    aria-label="Preferred language"
+                    aria-label={tr("Preferred language")}
                     defaultValue={account.language}
                     style={fieldStyle}
                   >
@@ -386,9 +406,9 @@ export default function AdminUsersPage() {
                   />
                   <input
                     name="password"
-                    aria-label="New password (optional)"
+                    aria-label={tr("New password (optional)")}
                     type="password"
-                    placeholder="New password (optional)"
+                    placeholder={tr("New password (optional)")}
                     minLength={8}
                     style={fieldStyle}
                   />
@@ -403,7 +423,7 @@ export default function AdminUsersPage() {
                         cursor: "pointer",
                       }}
                     >
-                      Save
+                      {tr("Save")}
                     </button>
                     <button
                       type="button"
@@ -415,7 +435,7 @@ export default function AdminUsersPage() {
                         cursor: "pointer",
                       }}
                     >
-                      Remove
+                      {tr("Remove")}
                     </button>
                   </div>
                 </form>

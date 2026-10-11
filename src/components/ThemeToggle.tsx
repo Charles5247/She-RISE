@@ -26,7 +26,11 @@ function applyTheme(theme: Theme) {
 
 export function ThemeToggle() {
   const { tr } = useLanguage();
-  const theme = useSyncExternalStore(subscribe, getTheme, () => "light" as Theme);
+  const theme = useSyncExternalStore(
+    subscribe,
+    getTheme,
+    () => "light" as Theme,
+  );
 
   useEffect(() => {
     applyTheme(theme);
@@ -45,8 +49,8 @@ export function ThemeToggle() {
       type="button"
       className="sr-theme-toggle"
       onClick={toggleTheme}
-      aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-      title={`Switch to ${isDark ? "light" : "dark"} mode`}
+      aria-label={tr(isDark ? "Switch to light mode" : "Switch to dark mode")}
+      title={tr(isDark ? "Switch to light mode" : "Switch to dark mode")}
     >
       {isDark ? (
         <Sun size={17} strokeWidth={2} />

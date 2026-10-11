@@ -1,5 +1,5 @@
 "use client";
-import { T } from "@/i18n/LanguageProvider";
+import { useLanguage, T } from "@/i18n/LanguageProvider";
 // Shared loading/error/offline states used across participant screens
 // (design-handoff "States" section: #/no-wifi, #/error). Not standalone
 // routes — composed into any screen that fetches data.
@@ -10,9 +10,21 @@ import { Spinner } from "./Primitives";
 
 export function LoadingState({ label = "Loading…" }: { label?: string }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, padding: "64px 24px", color: "var(--c-ink-soft)" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 12,
+        padding: "64px 24px",
+        color: "var(--c-ink-soft)",
+      }}
+    >
       <Spinner size={28} />
-      <div style={{ fontSize: 13 }}>{typeof label === "string" ? <T text={label} /> : label}</div>
+      <div style={{ fontSize: 13 }}>
+        {typeof label === "string" ? <T text={label} /> : label}
+      </div>
     </div>
   );
 }
@@ -24,6 +36,7 @@ export function ErrorState({
   message?: string;
   onRetry?: () => void;
 }) {
+  const { tr } = useLanguage();
   return (
     <div
       style={{
@@ -50,13 +63,33 @@ export function ErrorState({
         <AlertIcon size={26} />
       </div>
       <div>
-        <div style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 800, color: "var(--c-ink)" }}><T text={"Couldn't load this"} />{" "}</div>
-        <div style={{ marginTop: 4, fontSize: 13, color: "var(--c-ink-soft)", maxWidth: 280 }}>{typeof message === "string" ? <T text={message} /> : message}</div>
-        <div style={{ marginTop: 4, fontSize: 11, color: "var(--c-ink-soft)" }}><T text={"Your unsent posts and drafts stay safe on this device."} /></div>
+        <div
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: 18,
+            fontWeight: 800,
+            color: "var(--c-ink)",
+          }}
+        >
+          <T text={"Couldn't load this"} />{" "}
+        </div>
+        <div
+          style={{
+            marginTop: 4,
+            fontSize: 13,
+            color: "var(--c-ink-soft)",
+            maxWidth: 280,
+          }}
+        >
+          {typeof message === "string" ? <T text={message} /> : message}
+        </div>
+        <div style={{ marginTop: 4, fontSize: 11, color: "var(--c-ink-soft)" }}>
+          <T text={"Your unsent posts and drafts stay safe on this device."} />
+        </div>
       </div>
       {onRetry && (
         <div style={{ width: 160 }}>
-          <PButton label="Try again" onClick={onRetry} size="sm" />
+          <PButton label={tr("Try again")} onClick={onRetry} size="sm" />
         </div>
       )}
     </div>
@@ -66,7 +99,9 @@ export function ErrorState({
 // Hook: tracks navigator.onLine, used to show the offline banner per
 // Design Principle 03 (offline-first, low-data).
 export function useOnlineStatus() {
-  const [online, setOnline] = useState(() => (typeof navigator !== "undefined" ? navigator.onLine : true));
+  const [online, setOnline] = useState(() =>
+    typeof navigator !== "undefined" ? navigator.onLine : true,
+  );
   useEffect(() => {
     const onOnline = () => setOnline(true);
     const onOffline = () => setOnline(false);
@@ -81,6 +116,7 @@ export function useOnlineStatus() {
 }
 
 export function OfflineBanner() {
+  const { tr } = useLanguage();
   const online = useOnlineStatus();
   if (online) return null;
   return (
@@ -97,7 +133,9 @@ export function OfflineBanner() {
       }}
     >
       <WifiOffIcon size={16} />
-      You&apos;re offline. Showing downloaded lessons and cached content only.
+      {tr(
+        "You're offline. Showing downloaded lessons and cached content only.",
+      )}
     </div>
   );
 }

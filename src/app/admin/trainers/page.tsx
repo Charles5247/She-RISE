@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { AdminShell } from "@/components/AdminShell";
@@ -42,6 +44,7 @@ function AccountForm({
   onSaved: () => Promise<void>;
   onCancel: () => void;
 }) {
+  const { tr } = useLanguage();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function save(e: FormEvent<HTMLFormElement>) {
@@ -64,35 +67,35 @@ function AccountForm({
   return (
     <form className="sr-portal-form" onSubmit={save}>
       <h2>
-        {account ? "Edit" : "Create"} {role}
+        {account ? tr("Edit") : tr("Create")} {tr(role)}
       </h2>
       <label>
-        First name
+        {tr("First name")}
         <input name="firstName" required defaultValue={account?.first_name} />
       </label>
       <label>
-        Last name
+        {tr("Last name")}
         <input name="lastName" defaultValue={account?.last_name ?? ""} />
       </label>
       <label>
-        Email
+        {tr("Email")}
         <input name="email" type="email" defaultValue={account?.email ?? ""} />
       </label>
       <label>
-        Phone
+        {tr("Phone")}
         <input name="phone" defaultValue={account?.phone ?? ""} />
       </label>
-      <p>Provide an email address or phone number for sign-in.</p>
+      <p>{tr("Provide an email address or phone number for sign-in.")}</p>
       {!account && role === "trainer" && (
         <label>
-          Specialty
+          {tr("Specialty")}
           <input name="specialty" />
         </label>
       )}
       <label>
         {account
-          ? "New password (leave blank to keep current)"
-          : "Temporary password"}
+          ? tr("New password (leave blank to keep current)")
+          : tr("Temporary password")}
         <input
           name="password"
           type="password"
@@ -103,7 +106,7 @@ function AccountForm({
       </label>
       {error && (
         <p role="alert" className="sr-portal-error">
-          {error}
+          {tr(error)}
         </p>
       )}
       <div className="sr-portal-actions">
@@ -114,7 +117,7 @@ function AccountForm({
           full={false}
         />
         <PButton
-          label="Cancel"
+          label={tr("Cancel")}
           variant="ghost"
           onClick={onCancel}
           disabled={busy}
@@ -135,6 +138,7 @@ function Assignments({
   options: Participant[];
   onChanged: () => Promise<void>;
 }) {
+  const { tr } = useLanguage();
   const [participants, setParticipants] = useState<Participant[] | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -175,15 +179,17 @@ function Assignments({
   return (
     <section>
       <h3>
-        {role === "trainer" ? "Assigned participants" : "Active sponsorships"}
+        {role === "trainer"
+          ? tr("Assigned participants")
+          : tr("Active sponsorships")}
       </h3>
       {error && <ErrorState message={error} onRetry={load} />}{" "}
       {!participants && !error && (
-        <LoadingState label="Loading assignments..." />
+        <LoadingState label={tr("Loading assignments...")} />
       )}
       {participants && (
         <>
-          {participants.length === 0 && <p>No active participants.</p>}
+          {participants.length === 0 && <p>{tr("No active participants.")}</p>}
           {participants.map((p) => (
             <div className="sr-portal-row" key={p.id}>
               <ParticipantIdentity
@@ -212,7 +218,7 @@ function Assignments({
               }}
             >
               <label>
-                Add participant
+                {tr("Add participant")}
                 <select
                   name="participantId"
                   required
@@ -220,12 +226,12 @@ function Assignments({
                   disabled={busy || !available.length}
                 >
                   <option value="" disabled>
-                    Select a participant
+                    {tr("Select a participant")}
                   </option>
                   {available.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.first_name} / {p.lga ?? "LGA not set"} /{" "}
-                      {p.skill_category ?? "Skill not set"} / {p.id}
+                      {p.first_name} / {p.lga ?? tr("LGA not set")} /{" "}
+                      {p.skill_category ?? tr("Skill not set")} / {p.id}
                     </option>
                   ))}
                 </select>
@@ -239,8 +245,11 @@ function Assignments({
             </form>
           ) : (
             <p>
-              New sponsorships require participant acceptance.{" "}
-              <Link href="/admin/programme">Review sponsorship requests</Link>.
+              {tr("New sponsorships require participant acceptance.")}{" "}
+              <Link href="/admin/programme">
+                {tr("Review sponsorship requests")}
+              </Link>
+              .
             </p>
           )}
         </>
@@ -249,6 +258,7 @@ function Assignments({
   );
 }
 export default function AdminTrainersPage() {
+  const { tr } = useLanguage();
   const { user, loading } = useSessionUser({
     loginPath: "/admin/login",
     expectedRole: "admin",
@@ -282,9 +292,9 @@ export default function AdminTrainersPage() {
   async function remove(a: Account) {
     if (
       !window.confirm(
-        "Remove " +
-          a.first_name +
-          " and their account data? This cannot be undone.",
+        tr("Remove {name} and their account data? This cannot be undone.", {
+          name: a.first_name,
+        }),
       )
     )
       return;
@@ -300,24 +310,24 @@ export default function AdminTrainersPage() {
     } else setError(r.message);
     setBusy(false);
   }
-  if (loading || !user) return <LoadingState label="Loading..." />;
+  if (loading || !user) return <LoadingState label={tr("Loading...")} />;
   return (
     <AdminShell
       activeNav="trainers"
-      title="Trainers & sponsors"
+      title={tr("Trainers & sponsors")}
       userName={user.first_name}
     >
       {error && <ErrorState message={error} onRetry={load} />}{" "}
-      {notice && <p role="status">{notice}</p>}
-      {!data && !error && <LoadingState label="Loading accounts..." />}
+      {notice && <p role="status">{tr(notice)}</p>}
+      {!data && !error && <LoadingState label={tr("Loading accounts...")} />}
       <div className="sr-portal-actions">
         <PButton
-          label="Create trainer"
+          label={tr("Create trainer")}
           full={false}
           onClick={() => setForm({ role: "trainer" })}
         />
         <PButton
-          label="Create sponsor"
+          label={tr("Create sponsor")}
           full={false}
           onClick={() => setForm({ role: "sponsor" })}
         />
@@ -341,9 +351,14 @@ export default function AdminTrainersPage() {
         {data &&
           (["trainer", "sponsor"] as const).map((role) => (
             <PortalCard key={role}>
-              <h2>{role === "trainer" ? "Trainers" : "Sponsors"}</h2>
+              <h2>{role === "trainer" ? tr("Trainers") : tr("Sponsors")}</h2>
               {data[role === "trainer" ? "trainers" : "sponsors"].length ===
-                0 && <p>No {role} accounts yet.</p>}
+                0 && (
+                <p>
+                  {tr("No ")}
+                  {tr(role)} {tr(" accounts yet.")}
+                </p>
+              )}
               {data[role === "trainer" ? "trainers" : "sponsors"].map((a) => (
                 <article key={a.id} className="sr-portal-row">
                   <ParticipantIdentity
@@ -364,25 +379,25 @@ export default function AdminTrainersPage() {
                     }
                   />
                   <p>
-                    {a.participant_count} active participants
+                    {a.participant_count} {tr(" active participants")}
                     {role === "trainer"
-                      ? " / " + a.notes_written + " notes"
+                      ? " / " + a.notes_written + " " + tr("notes")
                       : ""}
                   </p>
                   <div className="sr-portal-actions">
                     <PButton
-                      label="Manage participants"
+                      label={tr("Manage participants")}
                       full={false}
                       onClick={() => setSelected({ role, account: a })}
                     />
                     <PButton
-                      label="Edit"
+                      label={tr("Edit")}
                       variant="ghost"
                       full={false}
                       onClick={() => setForm({ role, account: a })}
                     />
                     <PButton
-                      label="Remove account"
+                      label={tr("Remove account")}
                       variant="ghost"
                       full={false}
                       disabled={busy}
@@ -396,7 +411,10 @@ export default function AdminTrainersPage() {
       </div>
       {selected && data && (
         <PortalCard>
-          <h2>Participants / {selected.account.first_name}</h2>
+          <h2>
+            {tr("Participants / ")}
+            {selected.account.first_name}
+          </h2>
           <Assignments
             key={selected.account.id}
             {...selected}
@@ -405,7 +423,7 @@ export default function AdminTrainersPage() {
           />
           <div className="sr-portal-actions">
             <PButton
-              label="Close participants"
+              label={tr("Close participants")}
               variant="ghost"
               full={false}
               onClick={() => setSelected(null)}

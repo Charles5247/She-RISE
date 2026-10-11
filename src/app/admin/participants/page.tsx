@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 import { LocationFields } from "@/components/LocationFields";
 
 // Screen 26 — Participants list. Filter chips (status/lga/skill) + 8-col
@@ -48,6 +50,7 @@ const SKILLS = [
 ];
 
 export default function AdminParticipantsPage() {
+  const { tr } = useLanguage();
   const router = useRouter();
   const { user, loading: userLoading } = useSessionUser({
     loginPath: "/admin/login",
@@ -85,15 +88,15 @@ export default function AdminParticipantsPage() {
     load();
   }, [user, load]);
 
-  if (userLoading) return <LoadingState label="Loading…" />;
+  if (userLoading) return <LoadingState label={tr("Loading…")} />;
 
   const cols = "2fr 1.4fr 1fr 1.4fr 1.4fr 90px 80px 100px";
 
   return (
     <AdminShell
       activeNav="participants"
-      title="Participants"
-      subtitle={`${rows?.length ?? "…"} shown`}
+      title={tr("Participants")}
+      subtitle={`${rows?.length ?? "…"} ${tr("shown")}`}
       userName={user?.first_name ?? "Admin"}
       onExport={() => window.print()}
       right={
@@ -102,8 +105,8 @@ export default function AdminParticipantsPage() {
           style={{ display: "flex", gap: 8 }}
         >
           <input
-            aria-label="Search participants"
-            placeholder="Search name"
+            aria-label={tr("Search participants")}
+            placeholder={tr("Search name")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -125,10 +128,10 @@ export default function AdminParticipantsPage() {
               fontSize: 12,
             }}
           >
-            <option value="">All skills</option>
+            <option value="">{tr("All skills")}</option>
             {SKILLS.map((s) => (
               <option key={s} value={s}>
-                {s}
+                {tr(s)}
               </option>
             ))}
           </select>
@@ -173,14 +176,14 @@ export default function AdminParticipantsPage() {
                 cursor: "pointer",
               }}
             >
-              {t.label}
+              {tr(t.label)}
             </button>
           ))}
         </div>
       </div>
 
       {error && !rows && <ErrorState message={error} onRetry={load} />}
-      {!rows && !error && <LoadingState label="Loading participants…" />}
+      {!rows && !error && <LoadingState label={tr("Loading participants…")} />}
 
       {rows && (
         <div
@@ -205,14 +208,14 @@ export default function AdminParticipantsPage() {
               fontWeight: 700,
             }}
           >
-            <div>NAME</div>
-            <div>LGA</div>
-            <div>COHORT</div>
-            <div>SKILL</div>
-            <div>PROGRESS</div>
-            <div>MEDALS</div>
-            <div>STREAK</div>
-            <div>STATUS</div>
+            <div>{tr("NAME")}</div>
+            <div>{tr("LGA")}</div>
+            <div>{tr("COHORT")}</div>
+            <div>{tr("SKILL")}</div>
+            <div>{tr("PROGRESS")}</div>
+            <div>{tr("MEDALS")}</div>
+            <div>{tr("STREAK")}</div>
+            <div>{tr("STATUS")}</div>
           </div>
           {rows.map((r) => {
             const tone = STATUS_TONE[r.status] ?? STATUS_TONE.active;
@@ -327,7 +330,7 @@ export default function AdminParticipantsPage() {
                       letterSpacing: "0.08em",
                     }}
                   >
-                    {tone.label}
+                    {tr(tone.label)}
                   </span>
                 </div>
               </button>
@@ -342,7 +345,7 @@ export default function AdminParticipantsPage() {
                 fontSize: 13,
               }}
             >
-              No participants match these filters.
+              {tr("No participants match these filters.")}
             </div>
           )}
         </div>

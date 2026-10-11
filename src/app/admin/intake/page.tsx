@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { AdminShell } from "@/components/AdminShell";
@@ -18,6 +20,7 @@ interface Referral {
   participant_id: string | null;
 }
 export default function Page() {
+  const { tr } = useLanguage();
   const { user, loading } = useSessionUser({
     expectedRole: "admin",
     loginPath: "/admin/login",
@@ -51,48 +54,50 @@ export default function Page() {
     if (r.ok) await load();
     setBusy(false);
   }
-  if (loading || !user) return <p>Loading…</p>;
+  if (loading || !user) return <p>{tr("Loading…")}</p>;
   return (
     <AdminShell
       activeNav="intake"
-      title="Referral intake"
+      title={tr("Referral intake")}
       userName={user.first_name}
     >
       <div className="sr-programme">
         <p>
-          <Link href="/refer">Public referral form</Link> ·{" "}
-          <Link href="/admin/users">Create participant account</Link> ·{" "}
-          <Link href="/admin/referrals">Pipeline report</Link>
+          <Link href="/refer">{tr("Public referral form")}</Link> ·{" "}
+          <Link href="/admin/users">{tr("Create participant account")}</Link> ·{" "}
+          <Link href="/admin/referrals">{tr("Pipeline report")}</Link>
         </p>
-        <p role="status">{message}</p>
-        {!rows.length && <p>No referrals yet.</p>}
+        <p role="status">{tr(message)}</p>
+        {!rows.length && <p>{tr("No referrals yet.")}</p>}
         {rows.map((r) => (
           <article className="sr-programme-card" key={r.id}>
             <h2>
-              {r.full_name || "Legacy referral"} · {r.stage}
+              {r.full_name || tr("Legacy referral")} · {tr(r.stage)}
             </h2>
             <p>
               {r.phone} · {r.email} · {r.lga}, {r.state}
             </p>
             <p>
-              {r.source} · {r.interest}
+              {tr(r.source)} · {r.interest}
             </p>
             <form onSubmit={(e) => save(e, r.id)}>
               <label>
-                Stage
+                {tr("Stage")}
                 <select name="stage" defaultValue={r.stage}>
                   {["referred", "screened", "eligible", "enrolled"].map((s) => (
-                    <option key={s}>{s}</option>
+                    <option key={s} value={s}>
+                      {tr(s)}
+                    </option>
                   ))}
                 </select>
               </label>
               <label>
-                Participant account (required to enrol)
+                {tr("Participant account (required to enrol)")}
                 <select
                   name="participantId"
                   defaultValue={r.participant_id || ""}
                 >
-                  <option value="">Select account</option>
+                  <option value="">{tr("Select account")}</option>
                   {people.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.first_name} {p.last_name}
@@ -101,14 +106,14 @@ export default function Page() {
                 </select>
               </label>
               <label>
-                Screening / drop-off note
+                {tr("Screening / drop-off note")}
                 <textarea
                   name="note"
                   defaultValue={r.drop_off_reason || ""}
                   maxLength={1000}
                 />
               </label>
-              <button disabled={busy}>Save screening decision</button>
+              <button disabled={busy}>{tr("Save screening decision")}</button>
             </form>
           </article>
         ))}

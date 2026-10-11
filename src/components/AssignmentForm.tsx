@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 import { useState, type FormEvent } from "react";
 import { postJson } from "@/lib/apiClient";
 import { PButton } from "./PButton";
@@ -10,6 +12,7 @@ export function AssignmentForm({
   participantId: string;
   participantName: string;
 }) {
+  const { tr } = useLanguage();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
@@ -37,46 +40,57 @@ export function AssignmentForm({
   }
   return (
     <details className="sr-assignment-composer">
-      <summary>Send an assignment to {participantName}</summary>
+      <summary>
+        {tr("Send an assignment to ")}
+        {participantName}
+      </summary>
       <form className="sr-portal-form" onSubmit={submit} aria-busy={busy}>
         <label>
-          Activity type
+          {tr("Activity type")}
           <select name="kind">
-            <option value="exercise">Exercise</option>
-            <option value="test">Test</option>
+            <option value="exercise">{tr("Exercise")}</option>
+            <option value="test">{tr("Test")}</option>
           </select>
         </label>
         <label>
-          Assignment title
+          {tr("Assignment title")}
           <input
             name="title"
             required
             maxLength={150}
-            placeholder="e.g. Practise your first stitch"
+            placeholder={tr("e.g. Practise your first stitch")}
             disabled={busy}
           />
         </label>
         <label>
-          Instructions
+          {tr("Instructions")}
           <textarea
             name="instructions"
             required
             maxLength={5000}
-            placeholder="Explain the activity and what the participant should prepare."
+            placeholder={tr(
+              "Explain the activity and what the participant should prepare.",
+            )}
             disabled={busy}
           />
         </label>
         <label>
-          Due date (optional)
+          {tr("Due date (optional)")}
           <input type="date" name="dueDate" disabled={busy} />
         </label>
-        <p>The participant will receive a notification on their dashboard.</p>
+        <p>
+          {tr(
+            "The participant will receive a notification on their dashboard.",
+          )}
+        </p>
         {error && (
           <p className="sr-portal-error" role="alert">
-            {error}
+            {tr(error)}
           </p>
         )}
-        {sent && <p role="status">Assignment sent and notification created.</p>}
+        {sent && (
+          <p role="status">{tr("Assignment sent and notification created.")}</p>
+        )}
         <PButton
           type="submit"
           label={busy ? "Sending..." : "Send assignment"}

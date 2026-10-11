@@ -1,8 +1,11 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 import { useEffect, useState, type FormEvent } from "react";
 import { getJson, postJson } from "@/lib/apiClient";
 import { LocationFields } from "./LocationFields";
 export function BroadcastComposer() {
+  const { tr } = useLanguage();
   const [filters, setFilters] = useState({
       role: "participant",
       state: "",
@@ -74,9 +77,9 @@ export function BroadcastComposer() {
   return (
     <div className="sr-programme">
       <form className="sr-programme-card" onSubmit={send}>
-        <h2>Compose a broadcast</h2>
+        <h2>{tr("Compose a broadcast")}</h2>
         <label>
-          Role
+          {tr("Role")}
           <select
             value={filters.role}
             onChange={(e) => change({ ...filters, role: e.target.value })}
@@ -84,8 +87,8 @@ export function BroadcastComposer() {
             {["participant", "trainer", "sponsor", "all"].map((r) => (
               <option key={r} value={r}>
                 {r === "all"
-                  ? "All participants, trainers and sponsors"
-                  : r + "s"}
+                  ? tr("All participants, trainers and sponsors")
+                  : tr(r + "s")}
               </option>
             ))}
           </select>
@@ -96,7 +99,7 @@ export function BroadcastComposer() {
           onChange={(state, lga) => change({ ...filters, state, lga })}
         />
         <label>
-          Recipients
+          {tr("Recipients")}
           <select
             value={mode}
             onChange={(e) => {
@@ -105,15 +108,15 @@ export function BroadcastComposer() {
             }}
           >
             <option value="filtered">
-              Everyone matching role and location
+              {tr("Everyone matching role and location")}
             </option>
-            <option value="selected">Select individual people</option>
+            <option value="selected">{tr("Select individual people")}</option>
           </select>
         </label>
         {mode === "selected" && (
           <>
             <label>
-              Find people
+              {tr("Find people")}
               <input
                 value={filters.q}
                 onChange={(e) => change({ ...filters, q: e.target.value })}
@@ -133,7 +136,7 @@ export function BroadcastComposer() {
                       )
                     }
                   />
-                  {p.first_name} · {p.role}
+                  {p.first_name} · {tr(p.role)}
                 </label>
               ))}
             </div>
@@ -142,26 +145,28 @@ export function BroadcastComposer() {
         <p>
           {mode === "selected"
             ? `${selected.length} selected`
-            : "Everyone in the selected role and location will receive this message."}
+            : tr(
+                "Everyone in the selected role and location will receive this message.",
+              )}
         </p>
         <label>
-          Title
+          {tr("Title")}
           <input name="title" required maxLength={150} />
         </label>
         <label>
-          Message
+          {tr("Message")}
           <textarea name="body" required maxLength={3000} />
         </label>
         <button disabled={busy || (mode === "selected" && !selected.length)}>
-          {busy ? "Sending…" : "Send broadcast"}
+          {busy ? tr("Sending…") : tr("Send broadcast")}
         </button>
-        <p role="status">{message}</p>
+        <p role="status">{tr(message)}</p>
       </form>
       <section className="sr-programme-card">
-        <h2>Recent broadcasts</h2>
+        <h2>{tr("Recent broadcasts")}</h2>
         {history.map((b) => (
           <p key={b.id}>
-            {b.title} · {b.reach_count} recipients
+            {b.title} · {b.reach_count} {tr(" recipients")}
           </p>
         ))}
       </section>

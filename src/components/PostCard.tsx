@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 // PostCard — feed post rendering, shared between /feed and /posts/[id].
 // Milestone posts get the bold plum hero treatment with a gold pill;
 // ordinary posts render as a compact card. Reactions are named
@@ -51,7 +53,9 @@ function reactionSummary(post: PostData): string {
   const names = post.namedReactors.map((r) => r.first_name);
   if (names.length === 0) return `${post.reactionTotal} reacted`;
   const rest = post.reactionTotal - names.length;
-  const label = names.join(", ") + (rest > 0 ? ` and ${rest} other${rest > 1 ? "s" : ""}` : "");
+  const label =
+    names.join(", ") +
+    (rest > 0 ? ` and ${rest} other${rest > 1 ? "s" : ""}` : "");
   return label;
 }
 
@@ -64,7 +68,10 @@ export function PostCard({
   onReact?: (kind: "cheer" | "hold" | "celebrate") => void;
   linkToDetail?: boolean;
 }) {
-  const isMilestone = Boolean(post.milestoneType && post.milestoneType !== "none");
+  const { tr } = useLanguage();
+  const isMilestone = Boolean(
+    post.milestoneType && post.milestoneType !== "none",
+  );
   const CardInner = (
     <div
       style={{
@@ -76,7 +83,14 @@ export function PostCard({
         boxShadow: isMilestone ? "var(--shadow-card-magenta)" : "none",
       }}
     >
-      <div style={{ padding: "16px 16px 8px", display: "flex", alignItems: "center", gap: 10 }}>
+      <div
+        style={{
+          padding: "16px 16px 8px",
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+        }}
+      >
         <Avatar
           name={post.author.firstName}
           size={38}
@@ -86,8 +100,12 @@ export function PostCard({
           imageUrl={post.author.avatarUrl}
         />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 13, fontWeight: 700 }}>{post.author.firstName}</div>
-          <div style={{ fontSize: 11, opacity: 0.65 }}>{timeAgo(post.createdAt)} ago</div>
+          <div style={{ fontSize: 13, fontWeight: 700 }}>
+            {post.author.firstName}
+          </div>
+          <div style={{ fontSize: 11, opacity: 0.65 }}>
+            {timeAgo(post.createdAt)} {tr(" ago")}
+          </div>
         </div>
         {isMilestone && (
           <div
@@ -101,15 +119,22 @@ export function PostCard({
               fontWeight: 800,
             }}
           >
-            {MILESTONE_LABELS[post.milestoneType] || post.milestoneType}
+            {tr(MILESTONE_LABELS[post.milestoneType] || post.milestoneType)}
           </div>
         )}
       </div>
 
-      <div style={{ padding: "0 16px 12px", fontSize: 14, lineHeight: 1.5 }}>{post.body}</div>
+      <div style={{ padding: "0 16px 12px", fontSize: 14, lineHeight: 1.5 }}>
+        {post.body}
+      </div>
 
       {post.photoUrl !== null && (
-        <Photo label="post image" tone={isMilestone ? "var(--c-plum-mid)" : undefined} dark={isMilestone} aspectRatio="16/10" />
+        <Photo
+          label={tr("post image")}
+          tone={isMilestone ? "var(--c-plum-mid)" : undefined}
+          dark={isMilestone}
+          aspectRatio="16/10"
+        />
       )}
 
       <div
@@ -118,7 +143,9 @@ export function PostCard({
           display: "flex",
           alignItems: "center",
           gap: 18,
-          borderTop: isMilestone ? "1px solid var(--c-dark-border)" : "1px solid var(--c-line-soft)",
+          borderTop: isMilestone
+            ? "1px solid var(--c-dark-border)"
+            : "1px solid var(--c-line-soft)",
         }}
       >
         <button
@@ -136,17 +163,44 @@ export function PostCard({
           }}
         >
           <HeartIcon size={18} filled={Boolean(post.myReaction)} />
-          <span style={{ fontSize: 12, fontWeight: 600 }}>{post.reactionTotal}</span>
+          <span style={{ fontSize: 12, fontWeight: 600 }}>
+            {post.reactionTotal}
+          </span>
         </button>
-        <div style={{ display: "flex", alignItems: "center", gap: 6, opacity: 0.85 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 6,
+            opacity: 0.85,
+          }}
+        >
           <CommentIcon size={17} />
-          <span style={{ fontSize: 12, fontWeight: 600 }}>{post.commentCount}</span>
+          <span style={{ fontSize: 12, fontWeight: 600 }}>
+            {post.commentCount}
+          </span>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 6, opacity: 0.85 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 6,
+            opacity: 0.85,
+          }}
+        >
           <ShareIcon size={17} />
         </div>
         {post.reactionTotal > 0 && (
-          <div style={{ fontSize: 11, opacity: 0.7, marginLeft: "auto", textAlign: "right" }}>{reactionSummary(post)}</div>
+          <div
+            style={{
+              fontSize: 11,
+              opacity: 0.7,
+              marginLeft: "auto",
+              textAlign: "right",
+            }}
+          >
+            {reactionSummary(post)}
+          </div>
         )}
       </div>
     </div>

@@ -1,5 +1,5 @@
 "use client";
-import { T } from "@/i18n/LanguageProvider";
+import { useLanguage, T } from "@/i18n/LanguageProvider";
 // Screen 17 — Progress tracker. Ring (gold on plum) + streak/earned/medals
 // triad, medals grid (4-col, earned = filled), income sparkline, milestone list.
 import { useCallback, useEffect, useState } from "react";
@@ -32,6 +32,7 @@ interface ProgressData {
 }
 
 export default function ProgressPage() {
+  const { tr } = useLanguage();
   const router = useRouter();
   const [data, setData] = useState<ProgressData | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -52,12 +53,26 @@ export default function ProgressPage() {
   }, [load]);
 
   if (error && !data) return <ErrorState message={error} onRetry={load} />;
-  if (!data) return <LoadingState label="Loading progress…" />;
+  if (!data) return <LoadingState label={tr("Loading progress…")} />;
 
   return (
-    <main style={{ minHeight: "100vh", background: "var(--c-cream)", paddingBottom: 100 }}>
+    <main
+      style={{
+        minHeight: "100vh",
+        background: "var(--c-cream)",
+        paddingBottom: 100,
+      }}
+    >
       <header style={{ padding: "20px 16px 8px" }}>
-        <div style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 800 }}><T text={"Progress"} /></div>
+        <div
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: 24,
+            fontWeight: 800,
+          }}
+        >
+          <T text={"Progress"} />
+        </div>
       </header>
 
       <div
@@ -74,19 +89,56 @@ export default function ProgressPage() {
           boxShadow: "var(--shadow-card-magenta)",
         }}
       >
-        <Ring percent={data.progressPercent} size={128} stroke={10} color="var(--c-gold)" label={`${data.progressPercent}%`} sublabel="Complete" />
+        <Ring
+          percent={data.progressPercent}
+          size={128}
+          stroke={10}
+          color="var(--c-gold)"
+          label={`${data.progressPercent}%`}
+          sublabel="Complete"
+        />
         <div style={{ display: "flex", width: "100%", gap: 10 }}>
           {[
-            { icon: <FlameIcon size={16} style={{ color: "var(--c-gold)" }} />, label: "Streak", value: `${data.streakCount}d` },
+            {
+              icon: <FlameIcon size={16} style={{ color: "var(--c-gold)" }} />,
+              label: "Streak",
+              value: `${data.streakCount}d`,
+            },
             { icon: null, label: "XP earned", value: data.xpTotal },
-            { icon: <MedalIcon size={16} style={{ color: "var(--c-gold)" }} />, label: "Medals", value: data.medalsEarned },
+            {
+              icon: <MedalIcon size={16} style={{ color: "var(--c-gold)" }} />,
+              label: "Medals",
+              value: data.medalsEarned,
+            },
           ].map((s) => (
-            <div key={s.label} style={{ flex: 1, background: "rgba(255,255,255,0.06)", borderRadius: "var(--r-lg)", padding: "12px 8px", textAlign: "center" }}>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 4, fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 800 }}>
+            <div
+              key={s.label}
+              style={{
+                flex: 1,
+                background: "rgba(255,255,255,0.06)",
+                borderRadius: "var(--r-lg)",
+                padding: "12px 8px",
+                textAlign: "center",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 4,
+                  fontFamily: "var(--font-display)",
+                  fontSize: 18,
+                  fontWeight: 800,
+                }}
+              >
                 {s.icon}
                 {s.value}
               </div>
-              <div className="sr-label" style={{ fontSize: 9, marginTop: 4, opacity: 0.75 }}>
+              <div
+                className="sr-label"
+                style={{ fontSize: 9, marginTop: 4, opacity: 0.75 }}
+              >
                 <T text={s.label} />
               </div>
             </div>
@@ -95,38 +147,110 @@ export default function ProgressPage() {
       </div>
 
       <div style={{ padding: "0 16px" }}>
-        <div className="sr-label" style={{ fontSize: 10, color: "var(--c-ink-soft)", marginBottom: 10 }}><T text={"Medals"} />{" "}</div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10, marginBottom: 24 }}>
+        <div
+          className="sr-label"
+          style={{ fontSize: 10, color: "var(--c-ink-soft)", marginBottom: 10 }}
+        >
+          <T text={"Medals"} />{" "}
+        </div>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(4, 1fr)",
+            gap: 10,
+            marginBottom: 24,
+          }}
+        >
           {data.medals.map((m) => (
-            <div key={m.code} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, opacity: m.earned ? 1 : 0.35 }}>
+            <div
+              key={m.code}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: 6,
+                opacity: m.earned ? 1 : 0.35,
+              }}
+            >
               <div
                 style={{
                   width: 52,
                   height: 52,
                   borderRadius: "50%",
-                  background: m.earned ? "linear-gradient(135deg, var(--c-gold), var(--c-gold-deep))" : "var(--c-cream-deep)",
+                  background: m.earned
+                    ? "linear-gradient(135deg, var(--c-gold), var(--c-gold-deep))"
+                    : "var(--c-cream-deep)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <MedalIcon size={22} style={{ color: m.earned ? "var(--c-plum)" : "var(--c-ink-soft)" }} />
+                <MedalIcon
+                  size={22}
+                  style={{
+                    color: m.earned ? "var(--c-plum)" : "var(--c-ink-soft)",
+                  }}
+                />
               </div>
-              <div style={{ fontSize: 9, textAlign: "center", color: "var(--c-ink-soft)", lineHeight: 1.2 }}><T text={m.label} /></div>
+              <div
+                style={{
+                  fontSize: 9,
+                  textAlign: "center",
+                  color: "var(--c-ink-soft)",
+                  lineHeight: 1.2,
+                }}
+              >
+                <T text={m.label} />
+              </div>
             </div>
           ))}
         </div>
 
         {data.incomeLog.length > 0 && (
           <>
-            <div className="sr-label" style={{ fontSize: 10, color: "var(--c-ink-soft)", marginBottom: 10 }}><T text={"Income trend"} />{" "}</div>
-            <div style={{ background: "#fff", border: "1px solid var(--c-line)", borderRadius: "var(--r-lg)", padding: 16, marginBottom: 24, display: "flex", alignItems: "center", gap: 16 }}>
-              <Spark data={data.incomeLog.map((i) => i.amount)} width={140} height={44} />
+            <div
+              className="sr-label"
+              style={{
+                fontSize: 10,
+                color: "var(--c-ink-soft)",
+                marginBottom: 10,
+              }}
+            >
+              <T text={"Income trend"} />{" "}
+            </div>
+            <div
+              style={{
+                background: "#fff",
+                border: "1px solid var(--c-line)",
+                borderRadius: "var(--r-lg)",
+                padding: 16,
+                marginBottom: 24,
+                display: "flex",
+                alignItems: "center",
+                gap: 16,
+              }}
+            >
+              <Spark
+                data={data.incomeLog.map((i) => i.amount)}
+                width={140}
+                height={44}
+              />
               <div>
-                <div style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 800 }}>
-                  ₦{data.incomeLog[data.incomeLog.length - 1]?.amount.toLocaleString()}
+                <div
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: 18,
+                    fontWeight: 800,
+                  }}
+                >
+                  ₦
+                  {data.incomeLog[
+                    data.incomeLog.length - 1
+                  ]?.amount.toLocaleString()}
                 </div>
-                <div style={{ fontSize: 11, color: "var(--c-ink-soft)" }}><T text={"Most recent income"} /></div>
+                <div style={{ fontSize: 11, color: "var(--c-ink-soft)" }}>
+                  <T text={"Most recent income"} />
+                </div>
               </div>
             </div>
           </>
@@ -134,7 +258,16 @@ export default function ProgressPage() {
 
         {data.milestones.length > 0 && (
           <>
-            <div className="sr-label" style={{ fontSize: 10, color: "var(--c-ink-soft)", marginBottom: 10 }}><T text={"Milestones"} />{" "}</div>
+            <div
+              className="sr-label"
+              style={{
+                fontSize: 10,
+                color: "var(--c-ink-soft)",
+                marginBottom: 10,
+              }}
+            >
+              <T text={"Milestones"} />{" "}
+            </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {data.milestones.map((m) => (
                 <button
@@ -150,8 +283,26 @@ export default function ProgressPage() {
                     borderRadius: "var(--r-lg)",
                   }}
                 >
-                  <span style={{ fontSize: 13, fontWeight: 600, textTransform: "capitalize" }}>{m.type.replace(/_/g, " ")}</span>
-                  {m.amount ? <span style={{ fontSize: 13, fontWeight: 700, color: "var(--c-gold-deep)" }}>₦{m.amount.toLocaleString()}</span> : null}
+                  <span
+                    style={{
+                      fontSize: 13,
+                      fontWeight: 600,
+                      textTransform: "capitalize",
+                    }}
+                  >
+                    {m.type.replace(/_/g, " ")}
+                  </span>
+                  {m.amount ? (
+                    <span
+                      style={{
+                        fontSize: 13,
+                        fontWeight: 700,
+                        color: "var(--c-gold-deep)",
+                      }}
+                    >
+                      ₦{m.amount.toLocaleString()}
+                    </span>
+                  ) : null}
                 </button>
               ))}
             </div>

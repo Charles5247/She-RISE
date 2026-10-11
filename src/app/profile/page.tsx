@@ -1,7 +1,6 @@
 "use client";
-
+import { useLanguage, T } from "@/i18n/LanguageProvider";
 import { ParticipantProfileCard } from "@/components/ParticipantProfileCard";
-import { T } from "@/i18n/LanguageProvider";
 // Screen 19 — My profile. Plum hero card with avatar+gold ring, medals/
 // streak/earned triad, FB (on) + LinkedIn (off) rows, links to edit/settings.
 import { useCallback, useEffect, useState } from "react";
@@ -33,6 +32,7 @@ interface Profile {
 }
 
 export default function ProfilePage() {
+  const { tr } = useLanguage();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -52,7 +52,7 @@ export default function ProfilePage() {
   }, [load]);
 
   if (error && !profile) return <ErrorState message={error} onRetry={load} />;
-  if (!profile) return <LoadingState label="Loading profile…" />;
+  if (!profile) return <LoadingState label={tr("Loading profile…")} />;
 
   return (
     <main
@@ -208,7 +208,7 @@ export default function ProfilePage() {
                 : "var(--c-ink-soft)",
             }}
           >
-            {profile.fbConnected ? "Connected" : "Not connected"}
+            {profile.fbConnected ? tr("Connected") : tr("Not connected")}
           </div>
         </div>
         <div
@@ -234,7 +234,7 @@ export default function ProfilePage() {
                 : "var(--c-ink-soft)",
             }}
           >
-            {profile.liConnected ? "Connected" : "Not connected"}
+            {profile.liConnected ? tr("Connected") : tr("Not connected")}
           </div>
         </div>
 
@@ -275,7 +275,9 @@ export default function ProfilePage() {
         </Link>
       </div>
       <div className="sr-programme" style={{ padding: 16 }}>
-        <Link href="/programme">Sponsorships, assignments and graduation</Link>
+        <Link href="/programme">
+          {tr("Sponsorships, assignments and graduation")}
+        </Link>
         <ParticipantProfileCard id={profile.id} />
       </div>
       <TabBar />

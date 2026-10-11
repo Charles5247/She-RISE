@@ -1,4 +1,6 @@
 "use client";
+import { T, useLanguage } from "@/i18n/LanguageProvider";
+
 import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
@@ -39,6 +41,7 @@ export function StaffPortal({
   subtitle?: string;
   children: ReactNode;
 }) {
+  const { tr } = useLanguage();
   const router = useRouter();
   const pathname = usePathname();
   const base = role === "Trainer" ? "/trainer" : "/sponsor";
@@ -49,13 +52,22 @@ export function StaffPortal({
       <header className="sr-portal-header">
         <div className="sr-portal-header-copy">
           <strong>
-            SheRISE<span> / {role} portal</span>
+            SheRISE
+            <span>
+              {" "}
+              / {tr(role)} {tr(" portal")}
+            </span>
           </strong>
-          <p>Welcome, {name}</p>
+          <p>
+            {tr("Welcome, ")}
+            {name}
+          </p>
           <nav className="sr-programme-actions">
-            <Link href={base + "/dashboard"}>Dashboard</Link>
-            <Link href={base + "/programme"}>Participants & programme</Link>
-            <Link href="/inbox">Inbox</Link>
+            <Link href={base + "/dashboard"}>{tr("Dashboard")}</Link>
+            <Link href={base + "/programme"}>
+              {tr("Participants & programme")}
+            </Link>
+            <Link href="/inbox">{tr("Inbox")}</Link>
           </nav>
         </div>
         <PButton
@@ -74,14 +86,19 @@ export function StaffPortal({
           }}
         />
       </header>
-      <nav className="sr-portal-nav" aria-label={`${role} navigation`}>
+      <nav
+        className="sr-portal-nav"
+        aria-label={`${tr(role)}: ${tr("Main navigation")}`}
+      >
         <Link
           href={`${base}/dashboard`}
           aria-current={pathname === `${base}/dashboard` ? "page" : undefined}
         >
-          Overview
+          {tr("Overview")}
         </Link>
-        <Link href={`${base}/dashboard#participants`}>Participants</Link>
+        <Link href={`${base}/dashboard#participants`}>
+          {tr("Participants")}
+        </Link>
         {role === "Trainer" && (
           <Link
             href="/trainer/materials"
@@ -89,20 +106,20 @@ export function StaffPortal({
               pathname === "/trainer/materials" ? "page" : undefined
             }
           >
-            Course materials
+            {tr("Course materials")}
           </Link>
         )}
       </nav>
       <div className="sr-portal-content">
         {logoutError && (
           <p className="sr-portal-error" role="alert">
-            {logoutError}
+            {tr(logoutError)}
           </p>
         )}
         <div className="sr-portal-heading">
-          <p className="sr-label">EVERY RISE, ON RECORD</p>
-          <h1>{title}</h1>
-          {subtitle && <p>{subtitle}</p>}
+          <p className="sr-label">{tr("EVERY RISE, ON RECORD")}</p>
+          <h1>{tr(title)}</h1>
+          {subtitle && <p>{tr(subtitle)}</p>}
         </div>
         {children}
       </div>
@@ -118,7 +135,9 @@ export function PortalStat({
 }) {
   return (
     <PortalCard>
-      <p>{label}</p>
+      <p>
+        <T text={label} />
+      </p>
       <div className="sr-portal-stat">{value}</div>
     </PortalCard>
   );

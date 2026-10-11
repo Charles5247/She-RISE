@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { LocationFields } from "./LocationFields";
@@ -8,6 +10,7 @@ export function IntakeForm({
 }: {
   kind: "referral" | "community" | "participant";
 }) {
+  const { tr } = useLanguage();
   const [location, setLocation] = useState({ state: "", lga: "" }),
     [message, setMessage] = useState(""),
     [busy, setBusy] = useState(false),
@@ -46,75 +49,91 @@ export function IntakeForm({
   }
   return (
     <main className="sr-programme-page sr-programme">
-      <Link href={kind === "participant" ? "/programme" : "/"}>? Back</Link>
+      <Link href={kind === "participant" ? "/programme" : "/"}>
+        {tr("Back")}
+      </Link>
       <h1>
         {kind === "referral"
-          ? "Refer someone to SheRISE"
+          ? tr("Refer someone to SheRISE")
           : kind === "participant"
-            ? "Your community experience"
-            : "Community perception survey"}
+            ? tr("Your community experience")
+            : tr("Community perception survey")}
       </h1>
       <p>
         {kind === "referral"
-          ? "With their permission, introduce someone who could benefit from training and business support."
-          : "Tell us about acceptance, opportunities and support in your community. Responses inform programme planning and are reported in aggregate."}
+          ? tr(
+              "With their permission, introduce someone who could benefit from training and business support.",
+            )
+          : tr(
+              "Tell us about acceptance, opportunities and support in your community. Responses inform programme planning and are reported in aggregate.",
+            )}
       </p>
       {!done && (
         <form className="sr-programme-card" onSubmit={submit}>
           {kind === "referral" ? (
             <>
               <label>
-                Participant full name
+                {tr("Participant full name")}
                 <input name="fullName" required maxLength={150} />
               </label>
               <label>
-                Participant phone
+                {tr("Participant phone")}
                 <input name="phone" required type="tel" />
               </label>
               <label>
-                Participant email (optional)
+                {tr("Participant email (optional)")}
                 <input name="email" type="email" />
               </label>
               <label>
-                Referral source
+                {tr("Referral source")}
                 <select name="source">
-                  <option>Self referral</option>
-                  <option>Community leader</option>
-                  <option>Faith organisation</option>
-                  <option>Programme partner</option>
-                  <option>Friend or family</option>
+                  <option value="Self referral">{tr("Self referral")}</option>
+                  <option value="Community leader">
+                    {tr("Community leader")}
+                  </option>
+                  <option value="Faith organisation">
+                    {tr("Faith organisation")}
+                  </option>
+                  <option value="Programme partner">
+                    {tr("Programme partner")}
+                  </option>
+                  <option value="Friend or family">
+                    {tr("Friend or family")}
+                  </option>
                 </select>
               </label>
               <label>
-                Training interests and support needed
+                {tr("Training interests and support needed")}
                 <textarea name="interest" required maxLength={500} />
               </label>
             </>
           ) : (
             <>
               <label>
-                Survey stage
+                {tr("Survey stage")}
                 <select name="wave">
-                  <option value="baseline">Baseline — getting started</option>
+                  <option value="baseline">
+                    {tr("Baseline — getting started")}
+                  </option>
                   <option value="midline">
-                    Midline — during the programme
+                    {tr("Midline — during the programme")}
                   </option>
                   <option value="endline">
-                    Endline — programme completion
+                    {tr("Endline — programme completion")}
                   </option>
                 </select>
               </label>
               <label>
-                Community name
+                {tr("Community name")}
                 <input name="community" maxLength={150} />
               </label>
               <label>
-                How accepted do you feel in your community?
+                {tr("How accepted do you feel in your community?")}
                 <select name="acceptance" required>
-                  <option value="">Select</option>
-                  <option value="high">Highly accepted</option>
-                  <option value="medium">Somewhat accepted</option>
-                  <option value="low">Little acceptance</option>
+                  <option value="">{tr("Select")}</option>
+                  <option value="high">{tr("Highly accepted")}</option>
+                  <option value="medium">{tr("Somewhat accepted")}</option>
+                  <option value="low">{tr("Little acceptance")}</option>
                 </select>
               </label>
               {Object.entries({
@@ -124,24 +143,24 @@ export function IntakeForm({
                 refer: "Would you refer someone to the programme?",
               }).map(([name, label]) => (
                 <label key={name}>
-                  {label}
+                  {tr(label)}
                   <select name={name} required>
-                    <option value="">Select</option>
-                    <option value="yes">Yes</option>
-                    <option value="no">No</option>
+                    <option value="">{tr("Select")}</option>
+                    <option value="yes">{tr("Yes")}</option>
+                    <option value="no">{tr("No")}</option>
                   </select>
                 </label>
               ))}
               <label>
-                Type of discrimination, if any
+                {tr("Type of discrimination, if any")}
                 <input name="discrimination" maxLength={500} />
               </label>
               <label>
-                Main challenge
+                {tr("Main challenge")}
                 <textarea name="challenge" required maxLength={500} />
               </label>
               <label>
-                Skill you most want to learn
+                {tr("Skill you most want to learn")}
                 <input name="skill" required maxLength={150} />
               </label>
             </>
@@ -155,13 +174,19 @@ export function IntakeForm({
           <label className="sr-programme-check">
             <input type="checkbox" name="consent" required />
             {kind === "referral"
-              ? "I have permission to share these details and for the team to contact this participant."
-              : "I consent to this response being used for programme evaluation."}
+              ? tr(
+                  "I have permission to share these details and for the team to contact this participant.",
+                )
+              : tr(
+                  "I consent to this response being used for programme evaluation.",
+                )}
           </label>
-          <button disabled={busy}>{busy ? "Submitting…" : "Submit"}</button>
+          <button disabled={busy}>
+            {busy ? tr("Submitting…") : tr("Submit")}
+          </button>
         </form>
       )}
-      <p role="status">{message}</p>
+      <p role="status">{tr(message)}</p>
     </main>
   );
 }

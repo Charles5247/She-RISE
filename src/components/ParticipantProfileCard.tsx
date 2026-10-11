@@ -1,9 +1,12 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 import { useEffect, useState } from "react";
 import { getJson } from "@/lib/apiClient";
 import type { ParticipantProfile } from "@/lib/programme";
 import { Avatar } from "@/components/Avatar";
 export function ParticipantProfileCard({ id }: { id: string }) {
+  const { tr } = useLanguage();
   const [p, setP] = useState<ParticipantProfile | null>(null),
     [error, setError] = useState(""),
     [purpose, setPurpose] = useState(""),
@@ -50,7 +53,8 @@ export function ParticipantProfileCard({ id }: { id: string }) {
       setBusy(false);
     }
   }
-  if (!p) return <p role="status">{error || "Loading profile…"}</p>;
+  if (!p)
+    return <p role="status">{error ? tr(error) : tr("Loading profile…")}</p>;
   const labels: Record<string, string> = {
     bio: "Bio",
     business: "Business",
@@ -72,8 +76,9 @@ export function ParticipantProfileCard({ id }: { id: string }) {
         {p.first_name} {p.last_name}
       </h2>
       <p>
-        {p.progress_percent}% course completion · {p.done_lessons} /{" "}
-        {p.total_lessons} lessons
+        {p.progress_percent}
+        {tr("% course completion · ")}
+        {p.done_lessons} / {p.total_lessons} {tr(" lessons")}
       </p>
       <progress max={100} value={p.progress_percent} />
       <dl className="sr-programme-grid">
@@ -81,22 +86,24 @@ export function ParticipantProfileCard({ id }: { id: string }) {
           .filter(([key]) => Object.hasOwn(p, key))
           .map(([key, label]) => (
             <div key={key}>
-              <dt>{label}</dt>
+              <dt>{tr(label)}</dt>
               <dd>
-                {String(
-                  p[key as keyof ParticipantProfile] || "Not yet provided",
-                )}
+                {!p[key as keyof ParticipantProfile]
+                  ? tr("Not yet provided")
+                  : key === "graduation_status"
+                    ? tr(String(p.graduation_status))
+                    : String(p[key as keyof ParticipantProfile])}
               </dd>
             </div>
           ))}
       </dl>
       <label>
-        Purpose of download
+        {tr("Purpose of download")}
         <input
           value={purpose}
           maxLength={500}
           onChange={(e) => setPurpose(e.target.value)}
-          placeholder="e.g. Training progress review"
+          placeholder={tr("e.g. Training progress review")}
         />
       </label>
       <div className="sr-programme-actions">
@@ -104,16 +111,16 @@ export function ParticipantProfileCard({ id }: { id: string }) {
           disabled={busy || !purpose.trim()}
           onClick={() => download("pdf")}
         >
-          Download PDF
+          {tr("Download PDF")}
         </button>
         <button
           disabled={busy || !purpose.trim()}
           onClick={() => download("xlsx")}
         >
-          Download Excel
+          {tr("Download Excel")}
         </button>
       </div>
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{tr(error)}</p>}
     </section>
   );
 }

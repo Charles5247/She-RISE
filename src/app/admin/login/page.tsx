@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -8,6 +10,7 @@ import { postJson } from "@/lib/apiClient";
 // with "Every rise, on record" hero + "All access is audited" line, form on
 // cream right half. Posts to the existing /api/admin/login (PR #1).
 export default function AdminLoginPage() {
+  const { tr } = useLanguage();
   const router = useRouter();
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
@@ -77,7 +80,8 @@ export default function AdminLoginPage() {
               letterSpacing: "-0.02em",
             }}
           >
-            SheRISE<span style={{ color: "var(--c-gold)" }}>.</span> Command
+            SheRISE<span style={{ color: "var(--c-gold)" }}>.</span>{" "}
+            {tr(" Command")}
           </div>
         </div>
 
@@ -90,7 +94,7 @@ export default function AdminLoginPage() {
               color: "var(--c-gold)",
             }}
           >
-            Movement mode
+            {tr("Movement mode")}
           </div>
           <div
             className="font-extrabold"
@@ -101,16 +105,17 @@ export default function AdminLoginPage() {
               letterSpacing: "-0.035em",
             }}
           >
-            Every rise,
+            {tr("Every rise,")}
             <br />
-            <span style={{ color: "var(--c-gold)" }}>on record.</span>
+            <span style={{ color: "var(--c-gold)" }}>{tr("on record.")}</span>
           </div>
           <p
             className="mt-6 max-w-sm text-base leading-relaxed"
             style={{ color: "var(--c-dark-text-soft)" }}
           >
-            The window you sign into is the same window funders and committee
-            see.
+            {tr(
+              "The window you sign into is the same window funders and committee see.",
+            )}
           </p>
         </div>
 
@@ -122,7 +127,7 @@ export default function AdminLoginPage() {
             color: "var(--c-gold)",
           }}
         >
-          v.2026.09 · CONSENT-FIRST
+          {tr("v.2026.09 · CONSENT-FIRST")}
         </div>
       </div>
 
@@ -134,7 +139,7 @@ export default function AdminLoginPage() {
         <div className="sr-admin-login-mobile-brand" aria-hidden="true">
           <span>SR</span>
           <strong>
-            SheRISE<span>.</span> Command
+            SheRISE<span>.</span> {tr(" Command")}
           </strong>
         </div>
         <form
@@ -149,7 +154,7 @@ export default function AdminLoginPage() {
               letterSpacing: "-0.03em",
             }}
           >
-            Sign in
+            {tr("Sign in")}
           </h1>
           <div
             className="mt-1 text-xs font-bold uppercase"
@@ -159,15 +164,15 @@ export default function AdminLoginPage() {
               letterSpacing: "0.04em",
             }}
           >
-            Trainer · sponsor · staff
+            {tr("Trainer · sponsor · staff")}
           </div>
 
           <div className="mt-6 flex flex-col gap-3">
             <input
               className="border rounded-lg px-4 py-3 text-sm"
               style={{ borderColor: "var(--c-line)" }}
-              placeholder="Work email"
-              aria-label="Phone or email"
+              placeholder={tr("Work email")}
+              aria-label={tr("Phone or email")}
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
               autoComplete="username"
@@ -177,8 +182,8 @@ export default function AdminLoginPage() {
               type="password"
               className="border rounded-lg px-4 py-3 text-sm"
               style={{ borderColor: "var(--c-line)" }}
-              placeholder="Password"
-              aria-label="Password"
+              placeholder={tr("Password")}
+              aria-label={tr("Password")}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="current-password"
@@ -188,7 +193,7 @@ export default function AdminLoginPage() {
 
           {error && (
             <p className="mt-3 text-xs" style={{ color: "var(--c-danger)" }}>
-              {error}
+              {tr(error)}
             </p>
           )}
 
@@ -200,7 +205,7 @@ export default function AdminLoginPage() {
               fontFamily: "var(--font-display)",
             }}
           >
-            {loading ? "Please wait…" : "Sign in"}
+            {loading ? tr("Please wait…") : tr("Sign in")}
           </button>
 
           <div
@@ -209,11 +214,16 @@ export default function AdminLoginPage() {
           >
             <span style={{ color: "var(--c-gold)" }}>✓</span>
             <div>
-              All access is <b style={{ color: "var(--c-gold)" }}>audited</b>.
-              Downloads require documented purpose.
+              {tr("All access is ")}
+              <b style={{ color: "var(--c-gold)" }}>{tr("audited")}</b>
+              {tr(". Downloads require documented purpose.")}
             </div>
           </div>
-          <p className="mt-5 text-sm">Accounts are provided by your programme administrator. Contact them if you need access or a password reset.</p>
+          <p className="mt-5 text-sm">
+            {tr(
+              "Accounts are provided by your programme administrator. Contact them if you need access or a password reset.",
+            )}
+          </p>
         </form>
       </div>
     </main>

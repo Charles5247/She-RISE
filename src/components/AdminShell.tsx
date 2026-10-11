@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 // AdminShell — top bar (logo, nav links, search, Export PDF, avatar) + title
 // row, wrapping every admin desktop screen. Adapted from the design
 // reference's `AdminShell` to real Next.js navigation + a working logout.
@@ -44,6 +46,7 @@ export function AdminShell({
   onExport,
   right,
 }: AdminShellProps) {
+  const { tr } = useLanguage();
   const router = useRouter();
   const pathname = usePathname();
   const [loggingOut, setLoggingOut] = useState(false);
@@ -129,7 +132,7 @@ export function AdminShell({
                   className="sr-label"
                   style={{ fontSize: 9, color: "var(--c-ink-soft)" }}
                 >
-                  {subtitle || "ADMIN · CONSENT-FIRST"}
+                  {tr(subtitle || "ADMIN · CONSENT-FIRST")}
                 </div>
               </div>
             </div>
@@ -141,11 +144,11 @@ export function AdminShell({
               onClick={() => setMenuOpen(!menuOpen)}
             >
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
-              {menuOpen ? "Close menu" : "Menu"}
+              {menuOpen ? tr("Close menu") : tr("Menu")}
             </button>
             <nav
               id="admin-navigation"
-              aria-label="Administration"
+              aria-label={tr("Administration")}
               data-open={menuOpen}
               className="sr-admin-nav"
               style={{
@@ -174,7 +177,7 @@ export function AdminShell({
                         : "2px solid transparent",
                     }}
                   >
-                    {t.l}
+                    {tr(t.l)}
                   </Link>
                 );
               })}
@@ -201,13 +204,13 @@ export function AdminShell({
                   cursor: "pointer",
                 }}
               >
-                <DownloadIcon size={12} /> Export PDF
+                <DownloadIcon size={12} /> {tr(" Export PDF")}
               </button>
             )}
             <button
               onClick={logout}
               disabled={loggingOut}
-              aria-label="Log out"
+              aria-label={tr("Log out")}
               style={{
                 border: "1px solid var(--c-line)",
                 background: "#fff",
@@ -223,7 +226,7 @@ export function AdminShell({
               }}
             >
               <Avatar name={userName} size={28} palette="clean" />
-              {loggingOut ? "Logging out…" : "Log out"}
+              {loggingOut ? tr("Logging out…") : tr("Log out")}
             </button>
           </div>
         </div>
@@ -237,7 +240,7 @@ export function AdminShell({
               marginTop: 8,
             }}
           >
-            {logoutError}
+            {tr(logoutError)}
           </p>
         )}
         {(title || right) && (
@@ -261,7 +264,7 @@ export function AdminShell({
                   letterSpacing: "-0.02em",
                 }}
               >
-                {title}
+                {typeof title === "string" ? tr(title) : title}
               </div>
             )}
             {right}

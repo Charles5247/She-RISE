@@ -1,0 +1,1318 @@
+[
+  [
+    "Referral updated.",
+    "An sabunta gabatarwa.",
+    "A ti ṣàtúnṣe ìtọ́kasí.",
+    "Referral don update.",
+    "E melitere ịkpọbata."
+  ],
+  [
+    "Legacy referral",
+    "Tsohuwar gabatarwa",
+    "Ìtọ́kasí àtijọ́",
+    "Old referral",
+    "Ịkpọbata ochie"
+  ],
+  [
+    "LGA not set",
+    "Ba a saita ƙaramar hukuma ba",
+    "A kò ṣètò ìjọba ìbílẹ̀",
+    "LGA never set",
+    "Esetịbeghị ọchịchị ime obodo"
+  ],
+  [
+    "Skill not set",
+    "Ba a saita ƙwarewa ba",
+    "A kò ṣètò ọgbọ́n",
+    "Skill never set",
+    "Esetịbeghị nka"
+  ],
+  [
+    "Account removed.",
+    "An cire asusu.",
+    "A ti yọ àkọọ́lẹ̀ kúrò.",
+    "Account don remove.",
+    "E wepụrụ akaụntụ."
+  ],
+  [
+    "Account saved. Share any temporary password securely.",
+    "An ajiye asusu. Raba kalmar sirri ta ɗan lokaci cikin tsaro.",
+    "A fi àkọọ́lẹ̀ pamọ́. Pín ọ̀rọ̀ aṣínà fún ìgbà díẹ̀ láìléwu.",
+    "Account don save. Share temporary password safely.",
+    "E chekwara akaụntụ. Kesaa okwuntughe nwa oge n'enweghị nsogbu."
+  ],
+  [
+    "Account created. Share the sign-in details securely.",
+    "An ƙirƙiri asusu. Raba bayanan shiga cikin tsaro.",
+    "A ṣẹ̀dá àkọọ́lẹ̀. Pín ìwọlé láìléwu.",
+    "Account don create. Share login details safely.",
+    "E mepụtara akaụntụ. Kesaa nkọwa nbanye n'enweghị nsogbu."
+  ],
+  [
+    "Account updated.",
+    "An sabunta asusu.",
+    "A ṣàtúnṣe àkọọ́lẹ̀.",
+    "Account don update.",
+    "E melitere akaụntụ."
+  ],
+  [
+    "No login identifier",
+    "Babu bayanin shiga",
+    "Kò sí ìdánimọ̀ ìwọlé",
+    "No login details",
+    "Enweghị njirimara nbanye"
+  ],
+  [
+    "No circles here yet",
+    "Babu rukunoni a nan tukuna",
+    "Kò sí ẹgbẹ́ níbí síbẹ̀",
+    "No circle here yet",
+    "Enweghị otu ebe a ugbu a"
+  ],
+  [
+    "Demo message from Grace: Great work on your stitching! Bring your tote bag to our next session so we can review the finishing together.",
+    "Saƙon misali daga Grace: Kin yi ɗinki mai kyau! Kawo jakarki a zama na gaba don mu duba kammalawar tare.",
+    "Ìfiránṣẹ́ àpẹẹrẹ láti Grace: O rán aṣọ dáadáa! Mú àpò rẹ wá ní ìpàdé tó kàn kí a lè ṣàyẹ̀wò ìparí rẹ̀.",
+    "Demo message from Grace: Your stitching good! Bring your tote bag next session make we review finishing together.",
+    "Ozi ngosi sitere na Grace: Ị kwara akwa nke ọma! Weta akpa gị na nnọkọ ọzọ ka anyị nyochaa mmecha ya ọnụ."
+  ],
+  [
+    "Demo notification marked as read.",
+    "An yi alamar sanarwar misali an karanta.",
+    "A sàmì sí ìfitónilétí àpẹẹrẹ pé a ti kà á.",
+    "Demo notification don mark as read.",
+    "A kara ọkwa ngosi na agụọla."
+  ],
+  [
+    "All demo notifications marked as read.",
+    "An yi alamar duk sanarwar misali an karanta.",
+    "A sàmì sí gbogbo ìfitónilétí àpẹẹrẹ pé a ti kà wọ́n.",
+    "All demo notifications don mark as read.",
+    "A kara ọkwa ngosi niile na agụọla."
+  ],
+  [
+    "My profile",
+    "Bayanaina",
+    "Àkọọ́lẹ̀ mi",
+    "My profile",
+    "Profaịlụ m"
+  ],
+  [
+    "Long-press the home indicator anytime to instantly hide SheRISE behind a neutral calculator screen. No branding, no trace in your app switcher. Manage this in",
+    "Danna alamar gida na ɗan lokaci don ɓoye SheRISE da shafin kalkuleta. Babu tambari ko alama a mai sauya manhajoji. Saita wannan a",
+    "Tẹ àmì ilé mọ́lẹ̀ láti fi SheRISE pamọ́ lẹ́yìn ojúewé ẹ̀rọ ìṣirò. Kò sí àmì ìdánimọ̀ nínú àtòjọ àwọn ìṣàfilọ́lẹ̀. Ṣètò èyí nínú",
+    "Press and hold home indicator to hide SheRISE behind calculator screen. No branding or trace for app switcher. Manage am for",
+    "Pịa ma jide akara ụlọ iji zoo SheRISE n'azụ ihuenyo kalkuletọ. Enweghị akara na ihe mgbanwe ngwa. Hazie nke a na"
+  ],
+  [
+    "Your program history is never shared outside SheRISE staff and your own trainer. Everything you post publicly is written by you, in your own words.",
+    "Ba a raba tarihin shirinki sai ga ma'aikatan SheRISE da mai koyarwarki. Ke ce ke rubuta duk abin da kika wallafa da kalmominki.",
+    "A kò pín ìtàn ètò rẹ yàtọ̀ sí òṣìṣẹ́ SheRISE àti olùkọ́ rẹ. Ìwọ ló kọ ohun tí o tẹ̀ jáde fún gbogbo ènìyàn ní ọ̀rọ̀ tirẹ.",
+    "Only SheRISE staff and your trainer get your programme history. Anything you post publicly na your own words.",
+    "A naghị ekesa akụkọ mmemme gị n'èzí ndị ọrụ SheRISE na onye nkuzi gị. Ihe niile ị na-ebipụta n'ihu ọha bụ nke ị dere n'okwu gị."
+  ],
+  [
+    "SheRISE home",
+    "Gidan SheRISE",
+    "Ilé SheRISE",
+    "SheRISE home",
+    "Ụlọ SheRISE"
+  ],
+  [
+    "Back to pathway",
+    "Koma hanyar koyo",
+    "Padà sí ọ̀nà ẹ̀kọ́",
+    "Back to learning path",
+    "Laghachi n'ụzọ ọmụmụ"
+  ],
+  [
+    "Mark lesson complete",
+    "Yi alamar an kammala darasi",
+    "Sàmì sí ẹ̀kọ́ pé ó ti parí",
+    "Mark lesson as complete",
+    "Kaa ihe ọmụmụ na e mezuru"
+  ],
+  [
+    "This account uses the staff sign-in page.",
+    "Wannan asusun yana amfani da shafin shigar ma'aikata.",
+    "Àkọọ́lẹ̀ yìí ń lo ojúewé ìwọlé òṣìṣẹ́.",
+    "This account dey use staff sign-in page.",
+    "Akaụntụ a na-eji ibe nbanye ndị ọrụ."
+  ],
+  [
+    "Pick a skill pathway to get started.",
+    "Zaɓi hanyar ƙwarewa don farawa.",
+    "Yan ọ̀nà ọgbọ́n láti bẹ̀rẹ̀.",
+    "Choose skill pathway to start.",
+    "Họrọ ụzọ nka iji malite."
+  ],
+  [
+    "Enter your first name.",
+    "Shigar da sunanki na farko.",
+    "Tẹ orúkọ àkọ́kọ́ rẹ sí i.",
+    "Enter your first name.",
+    "Tinye aha mbụ gị."
+  ],
+  [
+    "Select your state and Local Government Area.",
+    "Zaɓi jiharki da ƙaramar hukuma.",
+    "Yan ìpínlẹ̀ àti ìjọba ìbílẹ̀ rẹ.",
+    "Choose your state and LGA.",
+    "Họrọ steeti na ọchịchị ime obodo gị."
+  ],
+  [
+    "Only your first name is shown publicly. Your family name stays private.",
+    "Sunanki na farko kawai ake nunawa jama'a. Sunan iyalinki na sirri ne.",
+    "Orúkọ àkọ́kọ́ rẹ nìkan ni gbogbo ènìyàn lè rí. Orúkọ ìdílé rẹ wà ní àṣírí.",
+    "Na only first name dey show publicly. Your surname stay private.",
+    "Naanị aha mbụ gị ka a na-egosi ọha. Aha nna gị na-anọ na nzuzo."
+  ],
+  [
+    "First name (public)",
+    "Sunan farko (na jama'a)",
+    "Orúkọ àkọ́kọ́ (gbogbo ènìyàn)",
+    "First name (public)",
+    "Aha mbụ (ọha)"
+  ],
+  [
+    "Family name (private)",
+    "Sunan iyali (na sirri)",
+    "Orúkọ ìdílé (àṣírí)",
+    "Surname (private)",
+    "Aha nna (nzuzo)"
+  ],
+  [
+    "Only trainers and staff can see this.",
+    "Masu koyarwa da ma'aikata kawai za su gani.",
+    "Olùkọ́ àti òṣìṣẹ́ nìkan lè rí èyí.",
+    "Only trainers and staff fit see this.",
+    "Naanị ndị nkuzi na ndị ọrụ ga-ahụ nke a."
+  ],
+  [
+    "Age",
+    "Shekaru",
+    "Ọjọ́ orí",
+    "Age",
+    "Afọ"
+  ],
+  [
+    "Select LGA",
+    "Zaɓi ƙaramar hukuma",
+    "Yan ìjọba ìbílẹ̀",
+    "Choose LGA",
+    "Họrọ ọchịchị ime obodo"
+  ],
+  [
+    "Select a state first",
+    "Zaɓi jiha da farko",
+    "Kọ́kọ́ yan ìpínlẹ̀",
+    "Choose state first",
+    "Buru ụzọ họrọ steeti"
+  ],
+  [
+    "Your pathway",
+    "Hanyar koyonki",
+    "Ọ̀nà ẹ̀kọ́ rẹ",
+    "Your learning path",
+    "Ụzọ ọmụmụ gị"
+  ],
+  [
+    "post image",
+    "hoton saƙo",
+    "àwòrán àtẹ̀jáde",
+    "post image",
+    "foto ozi"
+  ],
+  [
+    "cheers",
+    "goyon baya",
+    "ìyìn",
+    "cheers",
+    "otuto"
+  ],
+  [
+    "comment",
+    "sharhi",
+    "ọ̀rọ̀",
+    "comment",
+    "nkọwa"
+  ],
+  [
+    "comments",
+    "sharhuna",
+    "àwọn ọ̀rọ̀",
+    "comments",
+    "nkọwa"
+  ],
+  [
+    "members",
+    "mambobi",
+    "àwọn ọmọ ẹgbẹ́",
+    "members",
+    "ndị otu"
+  ],
+  [
+    "Write a comment…",
+    "Rubuta sharhi…",
+    "Kọ ọ̀rọ̀ kan…",
+    "Write comment…",
+    "Dee nkọwa…"
+  ],
+  [
+    "A movement.",
+    "Tafiyar ci gaba.",
+    "Ìgbésẹ̀ ìlọsíwájú.",
+    "A movement.",
+    "Otu na-aga n'ihu."
+  ],
+  [
+    "Save changes",
+    "Ajiye canje-canje",
+    "Fi àtúnṣe pamọ́",
+    "Save changes",
+    "Chekwaa mgbanwe"
+  ],
+  [
+    "No active sponsorships yet. Nominate a participant from your programme workspace.",
+    "Babu tallafi mai aiki tukuna. Zaɓi mahalarta daga shafin shirinki.",
+    "Kò sí ìgbọ́wọ́ tó ń lọ lọ́wọ́ síbẹ̀. Dábàá olùkópa láti ojúewé ètò rẹ.",
+    "No active sponsorship yet. Nominate participant from your programme workspace.",
+    "Enweghị nkwado na-aga n'ihu ugbu a. Họpụta onye sonyere site n'ebe ọrụ mmemme gị."
+  ],
+  [
+    "Open conversation with",
+    "Buɗe hira da",
+    "Ṣí ìjíròrò pẹ̀lú",
+    "Open chat with",
+    "Mepee mkparịta ụka na"
+  ],
+  [
+    "Choose an MP4, WebM, MOV, PDF, PPT, or PPTX file between 1 byte and 50 MB.",
+    "Zaɓi fayil MP4, WebM, MOV, PDF, PPT ko PPTX daga byte 1 zuwa 50 MB.",
+    "Yan fáìlì MP4, WebM, MOV, PDF, PPT tàbí PPTX láàárín byte 1 àti 50 MB.",
+    "Choose MP4, WebM, MOV, PDF, PPT or PPTX file between 1 byte and 50 MB.",
+    "Họrọ faịlụ MP4, WebM, MOV, PDF, PPT ma ọ bụ PPTX n'etiti byte 1 na 50 MB."
+  ],
+  [
+    "Material uploaded and saved to your library.",
+    "An ɗora kayan koyo kuma an ajiye a ma'ajiyarki.",
+    "A gbé ohun èlò sókè, a sì fi pamọ́ nínú àkójọpọ̀ rẹ.",
+    "Material don upload and save for your library.",
+    "E bulitere ngwa ọmụmụ ma chekwaa ya n'ọba gị."
+  ],
+  [
+    "Upload failed. Please try again.",
+    "Ɗorawa ta gaza. Sake gwadawa.",
+    "Gbígbé sókè kùnà. Jọ̀wọ́ tún gbìyànjú.",
+    "Upload fail. Abeg try again.",
+    "Ibulite dara. Biko nwaa ọzọ."
+  ],
+  [
+    "Material removed.",
+    "An cire kayan koyo.",
+    "A yọ ohun èlò kúrò.",
+    "Material don remove.",
+    "E wepụrụ ngwa ọmụmụ."
+  ],
+  [
+    "Material saved.",
+    "An ajiye kayan koyo.",
+    "A fi ohun èlò pamọ́.",
+    "Material don save.",
+    "E chekwara ngwa ọmụmụ."
+  ],
+  [
+    "Write a message…",
+    "Rubuta saƙo…",
+    "Kọ ìfiránṣẹ́…",
+    "Write message…",
+    "Dee ozi…"
+  ],
+  [
+    "Admin · consent-first",
+    "Mai kula · yarda da farko",
+    "Alábòójútó · ìyọ̀ǹda lákọ̀ọ́kọ́",
+    "Admin · consent first",
+    "Onye nchịkwa · nkwenye bụ mbụ"
+  ],
+  [
+    "Referral received. The programme team will contact the participant for screening.",
+    "An karɓi gabatarwa. Ƙungiyar shirin za ta tuntuɓi mahalarta don tantancewa.",
+    "A gba ìtọ́kasí. Ẹgbẹ́ ètò yóò kan sí olùkópa fún àyẹ̀wò.",
+    "Referral don reach us. Programme team go contact participant for screening.",
+    "A natara ịkpọbata. Otu mmemme ga-akpọtụrụ onye sonyere maka nyocha."
+  ],
+  [
+    "Thank you. Your response has been recorded.",
+    "Na gode. An rubuta amsarki.",
+    "Ẹ ṣé. A ti kọ ìdáhùn rẹ sílẹ̀.",
+    "Thank you. Your answer don record.",
+    "Daalụ. E dekọrọ azịza gị."
+  ],
+  [
+    "· Unread",
+    "· Ba a karanta ba",
+    "· A kò tíì kà",
+    "· Never read",
+    "· Agụbeghị"
+  ],
+  [
+    "· Read",
+    "· An karanta",
+    "· A ti kà",
+    "· Don read",
+    "· Agụọla"
+  ],
+  [
+    "Maximum file size is 1 MB.",
+    "Girman fayil bai wuce 1 MB ba.",
+    "Ìwọ̀n fáìlì kò gbọdọ̀ kọjá 1 MB.",
+    "File no fit pass 1 MB.",
+    "Oke faịlụ bụ 1 MB."
+  ],
+  [
+    "Could not read this file.",
+    "Ba a iya karanta fayil ɗin ba.",
+    "A kò lè ka fáìlì yìí.",
+    "We no fit read this file.",
+    "Enweghị ike ịgụ faịlụ a."
+  ],
+  [
+    "Choose a JPG, PNG, or WebP image.",
+    "Zaɓi hoton JPG, PNG ko WebP.",
+    "Yan àwòrán JPG, PNG tàbí WebP.",
+    "Choose JPG, PNG or WebP image.",
+    "Họrọ foto JPG, PNG ma ọ bụ WebP."
+  ],
+  [
+    "Choose an image smaller than 5MB.",
+    "Zaɓi hoton da bai kai 5MB ba.",
+    "Yan àwòrán tó kéré ju 5MB lọ.",
+    "Choose image wey small pass 5MB.",
+    "Họrọ foto dị obere karịa 5MB."
+  ],
+  [
+    "We couldn't use that image. Try another photo.",
+    "Ba mu iya amfani da hoton ba. Gwada wani.",
+    "A kò lè lo àwòrán yẹn. Gbìyànjú fọ́tò mìíràn.",
+    "We no fit use that image. Try another photo.",
+    "Anyị enweghị ike iji foto ahụ. Nwaa foto ọzọ."
+  ],
+  [
+    "Track not selected",
+    "Ba a zaɓi fanni ba",
+    "A kò yan ẹ̀ka",
+    "Track never selected",
+    "Ahọrọbeghị ngalaba"
+  ],
+  [
+    "State not provided",
+    "Ba a bayar da jiha ba",
+    "A kò pèsè ìpínlẹ̀",
+    "State never provided",
+    "Enyebeghị steeti"
+  ],
+  [
+    "Sponsorship updated.",
+    "An sabunta tallafi.",
+    "A ṣàtúnṣe ìgbọ́wọ́.",
+    "Sponsorship don update.",
+    "E melitere nkwado."
+  ],
+  [
+    "Graduation review saved.",
+    "An ajiye dubawar kammala horo.",
+    "A fi àyẹ̀wò ìparí ẹ̀kọ́ pamọ́.",
+    "Graduation review don save.",
+    "E chekwara nyocha ngụsị akwụkwọ."
+  ],
+  [
+    "Saved.",
+    "An ajiye.",
+    "A ti fi pamọ́.",
+    "Don save.",
+    "E chekwara."
+  ],
+  [
+    "Programme team",
+    "Ƙungiyar shirin",
+    "Ẹgbẹ́ ètò",
+    "Programme team",
+    "Otu mmemme"
+  ],
+  [
+    "You're offline. Showing downloaded lessons and cached content only.",
+    "Ba ki kan intanet. Ana nuna darussan da aka sauke da bayanan da aka ajiye kawai.",
+    "O kò sí lórí ayélujára. Ẹ̀kọ́ tí a gbà sílẹ̀ àti àkóónú tí a fi pamọ́ nìkan ni a ń fihàn.",
+    "You dey offline. Only downloaded lessons and saved content dey show.",
+    "Ị nọghị n'ịntanetị. A na-egosi naanị ihe ọmụmụ e budatara na ọdịnaya e chekwara."
+  ],
+  [
+    "Have you experienced stigma or discrimination?",
+    "Kin fuskanci ƙyama ko wariya?",
+    "Ṣé o ti ní ìrírí àbùkù tàbí ẹ̀tanú?",
+    "You don experience stigma or discrimination?",
+    "Ị hụla mkparị ma ọ bụ ịkpa ókè?"
+  ],
+  [
+    "Would you like counselling support?",
+    "Kina son tallafin ba da shawara?",
+    "Ṣé o fẹ́ ìrànlọ́wọ́ ìgbaninímọ̀ràn?",
+    "You want counselling support?",
+    "Ị chọrọ nkwado ndụmọdụ?"
+  ],
+  [
+    "Would you support others in the programme?",
+    "Za ki tallafa wa wasu a shirin?",
+    "Ṣé o máa ṣètìlẹ́yìn fún àwọn mìíràn nínú ètò?",
+    "You go support other people for programme?",
+    "Ị ga-akwado ndị ọzọ na mmemme?"
+  ],
+  [
+    "Would you refer someone to the programme?",
+    "Za ki gabatar da wani ga shirin?",
+    "Ṣé o máa tọ́ka ẹnìkan sí ètò?",
+    "You go refer person to programme?",
+    "Ị ga-akpọbata mmadụ na mmemme?"
+  ],
+  [
+    "Home address",
+    "Adireshin gida",
+    "Àdírẹ́sì ilé",
+    "Home address",
+    "Adreesị ụlọ"
+  ],
+  [
+    "Your business / occupation",
+    "Sana'arki / aikinki",
+    "Òwò / iṣẹ́ rẹ",
+    "Your business / occupation",
+    "Azụmahịa / ọrụ gị"
+  ],
+  [
+    "Next of kin — full name",
+    "Makusanci — cikakken suna",
+    "Ẹbí tó sún mọ́ ọ — orúkọ kíkún",
+    "Next of kin — full name",
+    "Onye ikwu — aha zuru ezu"
+  ],
+  [
+    "Next of kin — relationship",
+    "Makusanci — dangantaka",
+    "Ẹbí tó sún mọ́ ọ — ìbátan",
+    "Next of kin — relationship",
+    "Onye ikwu — mmekọrịta"
+  ],
+  [
+    "Next of kin — phone",
+    "Makusanci — waya",
+    "Ẹbí tó sún mọ́ ọ — fóònù",
+    "Next of kin — phone",
+    "Onye ikwu — ekwentị"
+  ],
+  [
+    "Sponsorship is offered with participant consent. Graduation follows a trainer assessment and administrator review.",
+    "Ana ba da tallafi da yardar mahalarta. Kammala horo yana bin tantancewar mai koyarwa da dubawar mai kula.",
+    "A ń fúnni ní ìgbọ́wọ́ pẹ̀lú ìyọ̀ǹda olùkópa. Ìparí ẹ̀kọ́ tẹ̀lé àyẹ̀wò olùkọ́ àti alábòójútó.",
+    "Sponsorship need participant consent. Graduation follow trainer assessment and admin review.",
+    "A na-enye nkwado site na nkwenye onye sonyere. Ngụsị akwụkwọ na-esote nyocha onye nkuzi na onye nchịkwa."
+  ],
+  [
+    "directory",
+    "Jerin mahalarta",
+    "Àtòjọ olùkópa",
+    "Directory",
+    "Ndepụta"
+  ],
+  [
+    "profile",
+    "Bayanai",
+    "Àkọọ́lẹ̀",
+    "Profile",
+    "Profaịlụ"
+  ],
+  [
+    "sponsorships",
+    "Tallafi",
+    "Ìgbọ́wọ́",
+    "Sponsorships",
+    "Nkwado"
+  ],
+  [
+    "assignments",
+    "Ayyuka",
+    "Iṣẹ́ àṣetiléwá",
+    "Assignments",
+    "Ọrụ ụlọ"
+  ],
+  [
+    "graduations",
+    "Kammala horo",
+    "Ìparí ẹ̀kọ́",
+    "Graduations",
+    "Ngụsị akwụkwọ"
+  ],
+  [
+    "one_time",
+    "Sau ɗaya",
+    "Ẹ̀ẹ̀kan",
+    "One time",
+    "Otu ugboro"
+  ],
+  [
+    "in_training",
+    "A cikin horo",
+    "Ń gba ìdánilẹ́kọ̀ọ́",
+    "In training",
+    "Na ọzụzụ"
+  ],
+  [
+    "training",
+    "Horo",
+    "Ìdánilẹ́kọ̀ọ́",
+    "Training",
+    "Ọzụzụ"
+  ],
+  [
+    "pending_review",
+    "Ana jiran dubawa",
+    "Ń dúró de àyẹ̀wò",
+    "Waiting for review",
+    "Na-eche nyocha"
+  ],
+  [
+    "Respondents",
+    "Masu amsa",
+    "Olùdáhùn",
+    "People wey answer",
+    "Ndị zara"
+  ],
+  [
+    "Communities",
+    "Al'ummomi",
+    "Àwọn àwùjọ",
+    "Communities",
+    "Obodo"
+  ],
+  [
+    "LGAs",
+    "Ƙananan hukumomi",
+    "Àwọn ìjọba ìbílẹ̀",
+    "LGAs",
+    "Ọchịchị ime obodo"
+  ],
+  [
+    "Women",
+    "Mata",
+    "Àwọn obìnrin",
+    "Women",
+    "Ụmụ nwanyị"
+  ],
+  [
+    "Men",
+    "Maza",
+    "Àwọn ọkùnrin",
+    "Men",
+    "Ụmụ nwoke"
+  ],
+  [
+    "Active streaks",
+    "Jerin kwanaki masu gudana",
+    "Ọjọ́ tẹ̀léra tó ń lọ",
+    "Active streaks",
+    "Ụbọchị n'usoro na-aga n'ihu"
+  ],
+  [
+    "Avg. streak",
+    "Matsakaicin jerin kwanaki",
+    "Àpapọ̀ ọjọ́ tẹ̀léra",
+    "Average streak",
+    "Ụbọchị n'usoro n'ozuzu"
+  ],
+  [
+    "notes",
+    "bayanai",
+    "àkọsílẹ̀",
+    "notes",
+    "ndetu"
+  ],
+  [
+    "Loading content…",
+    "Ana loda darussa…",
+    "Ń gbé àkóónú wọlé…",
+    "E dey load content…",
+    "Na-ebunye ọdịnaya…"
+  ],
+  [
+    "Loading dashboard…",
+    "Ana loda shafi…",
+    "Ń gbé ojúewé wọlé…",
+    "E dey load dashboard…",
+    "Na-ebunye dashboard…"
+  ],
+  [
+    "Loading participants…",
+    "Ana loda mahalarta…",
+    "Ń gbé olùkópa wọlé…",
+    "E dey load participants…",
+    "Na-ebunye ndị sonyere…"
+  ],
+  [
+    "Loading participant…",
+    "Ana loda mahalarta…",
+    "Ń gbé olùkópa wọlé…",
+    "E dey load participant…",
+    "Na-ebunye onye sonyere…"
+  ],
+  [
+    "Loading survey data…",
+    "Ana loda bayanan bincike…",
+    "Ń gbé dátà ìwádìí wọlé…",
+    "E dey load survey data…",
+    "Na-ebunye data nnyocha…"
+  ],
+  [
+    "Loading referrals…",
+    "Ana loda gabatarwa…",
+    "Ń gbé ìtọ́kasí wọlé…",
+    "E dey load referrals…",
+    "Na-ebunye ndị a kpọbatara…"
+  ],
+  [
+    "Loading reports…",
+    "Ana loda rahotanni…",
+    "Ń gbé ìròyìn wọlé…",
+    "E dey load reports…",
+    "Na-ebunye akụkọ…"
+  ],
+  [
+    "Loading assignments…",
+    "Ana loda ayyuka…",
+    "Ń gbé iṣẹ́ wọlé…",
+    "E dey load assignments…",
+    "Na-ebunye ọrụ ụlọ…"
+  ],
+  [
+    "Loading accounts…",
+    "Ana loda asusu…",
+    "Ń gbé àkọọ́lẹ̀ wọlé…",
+    "E dey load accounts…",
+    "Na-ebunye akaụntụ…"
+  ],
+  [
+    "Loading circles…",
+    "Ana loda rukunoni…",
+    "Ń gbé àwọn ẹgbẹ́ wọlé…",
+    "E dey load circles…",
+    "Na-ebunye otu…"
+  ],
+  [
+    "Loading your feed…",
+    "Ana loda saƙonninki…",
+    "Ń gbé àtẹ̀jáde rẹ wọlé…",
+    "E dey load your feed…",
+    "Na-ebunye ozi gị…"
+  ],
+  [
+    "Loading trainers…",
+    "Ana loda masu koyarwa…",
+    "Ń gbé àwọn olùkọ́ wọlé…",
+    "E dey load trainers…",
+    "Na-ebunye ndị nkuzi…"
+  ],
+  [
+    "Loading lesson…",
+    "Ana loda darasi…",
+    "Ń gbé ẹ̀kọ́ wọlé…",
+    "E dey load lesson…",
+    "Na-ebunye ihe ọmụmụ…"
+  ],
+  [
+    "Loading milestone…",
+    "Ana loda nasara…",
+    "Ń gbé àṣeyọrí wọlé…",
+    "E dey load milestone…",
+    "Na-ebunye ihe a rụzuru…"
+  ],
+  [
+    "Loading pathways…",
+    "Ana loda hanyoyin koyo…",
+    "Ń gbé ọ̀nà ẹ̀kọ́ wọlé…",
+    "E dey load learning paths…",
+    "Na-ebunye ụzọ ọmụmụ…"
+  ],
+  [
+    "Loading pathway…",
+    "Ana loda hanyar koyo…",
+    "Ń gbé ọ̀nà ẹ̀kọ́ wọlé…",
+    "E dey load learning path…",
+    "Na-ebunye ụzọ ọmụmụ…"
+  ],
+  [
+    "Loading post…",
+    "Ana loda saƙo…",
+    "Ń gbé àtẹ̀jáde wọlé…",
+    "E dey load post…",
+    "Na-ebunye ozi…"
+  ],
+  [
+    "Loading your rise…",
+    "Ana loda ci gabanki…",
+    "Ń gbé ìlọsíwájú rẹ wọlé…",
+    "E dey load your progress…",
+    "Na-ebunye ọganihu gị…"
+  ],
+  [
+    "Loading profile…",
+    "Ana loda bayanai…",
+    "Ń gbé àkọọ́lẹ̀ wọlé…",
+    "E dey load profile…",
+    "Na-ebunye profaịlụ…"
+  ],
+  [
+    "Loading progress…",
+    "Ana loda ci gaba…",
+    "Ń gbé ìlọsíwájú wọlé…",
+    "E dey load progress…",
+    "Na-ebunye ọganihu…"
+  ],
+  [
+    "Loading sponsor portal…",
+    "Ana loda shafin mai tallafi…",
+    "Ń gbé ojúewé olùgbọ́wọ́ wọlé…",
+    "E dey load sponsor portal…",
+    "Na-ebunye pòtạlụ onye nkwado…"
+  ],
+  [
+    "Loading your sponsorships…",
+    "Ana loda tallafinki…",
+    "Ń gbé ìgbọ́wọ́ rẹ wọlé…",
+    "E dey load your sponsorships…",
+    "Na-ebunye nkwado gị…"
+  ],
+  [
+    "Loading trainer portal…",
+    "Ana loda shafin mai koyarwa…",
+    "Ń gbé ojúewé olùkọ́ wọlé…",
+    "E dey load trainer portal…",
+    "Na-ebunye pòtạlụ onye nkuzi…"
+  ],
+  [
+    "Loading your participants…",
+    "Ana loda mahalartanki…",
+    "Ń gbé olùkópa rẹ wọlé…",
+    "E dey load your participants…",
+    "Na-ebunye ndị sonyere gị…"
+  ],
+  [
+    "Loading your library…",
+    "Ana loda ma'ajiyarki…",
+    "Ń gbé àkójọpọ̀ rẹ wọlé…",
+    "E dey load your library…",
+    "Na-ebunye ọba gị…"
+  ],
+  [
+    "Loading conversation…",
+    "Ana loda hira…",
+    "Ń gbé ìjíròrò wọlé…",
+    "E dey load conversation…",
+    "Na-ebunye mkparịta ụka…"
+  ],
+  [
+    "Loading programme…",
+    "Ana loda shiri…",
+    "Ń gbé ètò wọlé…",
+    "E dey load programme…",
+    "Na-ebunye mmemme…"
+  ],
+  [
+    "Switch to light mode",
+    "Koma yanayin haske",
+    "Yí padà sí ìpo ìmọ́lẹ̀",
+    "Switch to light mode",
+    "Gbanwee gaa n’ọnọdụ ìhè"
+  ],
+  [
+    "Switch to dark mode",
+    "Koma yanayin duhu",
+    "Yí padà sí ìpo òkùnkùn",
+    "Switch to dark mode",
+    "Gbanwee gaa n’ọnọdụ ọchịchịrị"
+  ],
+  [
+    "Partner since",
+    "Abokin hulɗa tun",
+    "Alábàáṣiṣẹ́ láti",
+    "Partner since",
+    "Onye mmekọ kemgbe"
+  ],
+  [
+    "Support your assigned participants, one step at a time.",
+    "Tallafa wa mahalartanki, mataki ɗaya a lokaci guda.",
+    "Ṣètìlẹ́yìn fún àwọn olùkópa rẹ, ìgbésẹ̀ kan lẹ́ẹ̀kan.",
+    "Support your participants, one step at a time.",
+    "Kwado ndị sonyere e kenyere gị, otu nzọụkwụ n’otu oge."
+  ],
+  [
+    "shown",
+    "da aka nuna",
+    "tí a fihàn",
+    "shown",
+    "egosiri"
+  ],
+  [
+    "XP total",
+    "Jimillar maki",
+    "Àpapọ̀ àmì",
+    "Total points",
+    "Mkpokọta akara"
+  ],
+  [
+    "Total XP",
+    "Jimillar maki",
+    "Àpapọ̀ àmì",
+    "Total points",
+    "Mkpokọta akara"
+  ],
+  [
+    "Streak count",
+    "Yawan kwanaki a jere",
+    "Iye ọjọ́ tẹ̀léra",
+    "Streak count",
+    "Ọnụọgụ ụbọchị n’usoro"
+  ],
+  [
+    "Joined date",
+    "Ranar shiga",
+    "Ọjọ́ ìdarapọ̀",
+    "Date joined",
+    "Ụbọchị esonyere"
+  ],
+  [
+    "DUR",
+    "Tsawon lokaci",
+    "Àkókò",
+    "Duration",
+    "Ogologo oge"
+  ],
+  [
+    "VIEWS",
+    "An kalla",
+    "Àwọn ìwò",
+    "Views",
+    "Nlele"
+  ],
+  [
+    "DONE",
+    "An kammala",
+    "A ti parí",
+    "Done",
+    "E mezuru"
+  ],
+  [
+    "Pathway",
+    "Hanyar koyo",
+    "Ọ̀nà ẹ̀kọ́",
+    "Learning path",
+    "Ụzọ ọmụmụ"
+  ],
+  [
+    "1st income",
+    "Kuɗin shiga na farko",
+    "Owó àkọ́kọ́",
+    "First income",
+    "Ego mbata mbụ"
+  ],
+  [
+    "Stigma reported",
+    "An ruwaito ƙyama",
+    "A ròyìn àbùkù",
+    "Stigma reported",
+    "Mkparị a kọrọ"
+  ],
+  [
+    "Want counselling",
+    "Suna son ba da shawara",
+    "Wọ́n fẹ́ ìgbaninímọ̀ràn",
+    "Want counselling",
+    "Chọrọ ndụmọdụ"
+  ],
+  [
+    "Willing to refer",
+    "Shirye don gabatarwa",
+    "Ṣetán láti tọ́ka sí",
+    "Willing to refer",
+    "Dị njikere ịkpọbata"
+  ],
+  [
+    "30d",
+    "Kwana 30",
+    "Ọjọ́ 30",
+    "30 days",
+    "Ụbọchị 30"
+  ],
+  [
+    "90d",
+    "Kwana 90",
+    "Ọjọ́ 90",
+    "90 days",
+    "Ụbọchị 90"
+  ],
+  [
+    "YTD",
+    "Daga farkon shekara",
+    "Láti ìbẹ̀rẹ̀ ọdún",
+    "This year so far",
+    "Site na mmalite afọ"
+  ],
+  [
+    "Support",
+    "Tallafi",
+    "Àtìlẹ́yìn",
+    "Support",
+    "Nkwado"
+  ],
+  [
+    "Alumnae",
+    "Waɗanda suka kammala",
+    "Àwọn tó parí ẹ̀kọ́",
+    "Graduates",
+    "Ndị gụsịrị akwụkwọ"
+  ],
+  [
+    "Alumna",
+    "Wadda ta kammala",
+    "Ẹni tó parí ẹ̀kọ́",
+    "Graduate",
+    "Onye gụsịrị akwụkwọ"
+  ],
+  [
+    "allies · sponsors",
+    "abokan goyon baya · masu tallafi",
+    "alátìlẹ́yìn · olùgbọ́wọ́",
+    "allies · sponsors",
+    "ndị enyi · ndị nkwado"
+  ],
+  [
+    "Active streaks (7d+)",
+    "Kwanaki a jere (7 ko fiye)",
+    "Ọjọ́ tẹ̀léra (7 sí òkè)",
+    "Active streaks (7+ days)",
+    "Ụbọchị n’usoro (7 ma ọ bụ karịa)"
+  ],
+  [
+    "Avg. streak length",
+    "Matsakaicin kwanaki a jere",
+    "Àpapọ̀ ọjọ́ tẹ̀léra",
+    "Average streak length",
+    "Ogologo ụbọchị n’usoro n’ozuzu"
+  ],
+  [
+    "Tailoring & Fashion",
+    "Ɗinki da kwalliya",
+    "Rírán aṣọ àti ìmúra",
+    "Tailoring and fashion",
+    "Ịkwa akwa na ejiji"
+  ],
+  [
+    "Catering & Baking",
+    "Dafa abinci da gasa",
+    "Sísè àti ṣíṣe búrẹ́dì",
+    "Catering and baking",
+    "Isi nri na ime achịcha"
+  ],
+  [
+    "Soap & Bead Making",
+    "Yin sabulu da ƙwallaye",
+    "Ṣíṣe ọṣẹ àti ìlẹ̀kẹ̀",
+    "Soap and bead making",
+    "Ime ncha na chaplet"
+  ],
+  [
+    "Digital Marketing",
+    "Tallan dijital",
+    "Ìpolówó ẹ̀rọ",
+    "Digital marketing",
+    "Ịzụ ahịa dijitalụ"
+  ],
+  [
+    "Content Creation",
+    "Ƙirƙirar abun ciki",
+    "Ṣíṣe àkóónú",
+    "Content creation",
+    "Ịmepụta ọdịnaya"
+  ],
+  [
+    "Reach & Retention Summary",
+    "Takaitaccen isa da riƙewa",
+    "Àkótán ìdé àti ìdúró",
+    "Reach and retention summary",
+    "Nchịkọta iru ndị mmadụ na njigide"
+  ],
+  [
+    "Total participants, active streaks, LGA coverage.",
+    "Jimillar mahalarta, kwanaki a jere da yankunan ƙananan hukumomi.",
+    "Àpapọ̀ olùkópa, ọjọ́ tẹ̀léra àti ìjọba ìbílẹ̀.",
+    "Total participants, active streaks and LGAs covered.",
+    "Mkpokọta ndị sonyere, ụbọchị n’usoro na ọchịchị ime obodo."
+  ],
+  [
+    "First Income Report",
+    "Rahoton kuɗin shiga na farko",
+    "Ìròyìn owó àkọ́kọ́",
+    "First income report",
+    "Akụkọ ego mbata mbụ"
+  ],
+  [
+    "All verified first-income milestones and amounts.",
+    "Dukkan nasarorin kuɗin farko da aka tabbatar da adadinsu.",
+    "Gbogbo àṣeyọrí owó àkọ́kọ́ tí a jẹ́rìí sí àti iye wọn.",
+    "All verified first income milestones and amounts.",
+    "Ihe niile a kwadoro banyere ego mbata mbụ na ọnụ ego."
+  ],
+  [
+    "Referral Funnel Report",
+    "Rahoton matakan gabatarwa",
+    "Ìròyìn ìpele ìtọ́kasí",
+    "Referral stages report",
+    "Akụkọ usoro ịkpọbata"
+  ],
+  [
+    "Referred → Screened → Eligible → Enrolled with drop-off reasons.",
+    "An gabatar → An tantance → Ta cancanta → An yi rajista, tare da dalilan ficewa.",
+    "Ìtọ́kasí → Àyẹ̀wò → Ìyẹ → Ìforúkọsílẹ̀ pẹ̀lú ìdí ìjáwọ́.",
+    "Referred → Screened → Eligible → Enrolled, with why people drop off.",
+    "Akpọbatara → Enyochara → Ruru eru → Edebanyere aha, na ihe mere nkwụsị."
+  ],
+  [
+    "Community Perception Summary",
+    "Takaitaccen ra'ayin al'umma",
+    "Àkótán èrò àwùjọ",
+    "Community perception summary",
+    "Nchịkọta echiche obodo"
+  ],
+  [
+    "Stigma, acceptance, and readiness findings by LGA.",
+    "Sakamakon ƙyama, karɓuwa da shiri bisa ƙaramar hukuma.",
+    "Ìwádìí àbùkù, ìtẹ́wọ́gbà àti ìmúrasílẹ̀ ní ìjọba ìbílẹ̀.",
+    "Stigma, acceptance and readiness findings by LGA.",
+    "Nchọpụta mkparị, nnabata na ịdị njikere dịka ọchịchị ime obodo."
+  ],
+  [
+    "Training Completion Report",
+    "Rahoton kammala horo",
+    "Ìròyìn ìparí ìdánilẹ́kọ̀ọ́",
+    "Training completion report",
+    "Akụkọ mmezu ọzụzụ"
+  ],
+  [
+    "Pathway and lesson completion rates by cohort.",
+    "Adadin kammala hanya da darasi bisa rukuni.",
+    "Ìwọ̀n ìparí ọ̀nà àti ẹ̀kọ́ ní ẹgbẹ́ kọ̀ọ̀kan.",
+    "Pathway and lesson completion rates by group.",
+    "Ọnụego mmezu ụzọ na ihe ọmụmụ dịka otu."
+  ],
+  [
+    "high",
+    "Babba",
+    "Gíga",
+    "High",
+    "Dị elu"
+  ],
+  [
+    "medium",
+    "Matsakaici",
+    "Àárín",
+    "Medium",
+    "Etiti"
+  ],
+  [
+    "low",
+    "Ƙarami",
+    "Kéré",
+    "Low",
+    "Dị ala"
+  ],
+  [
+    "Remove {name} and their account data? This cannot be undone.",
+    "Cire {name} da bayanan asusunta? Ba za a iya juyar da wannan ba.",
+    "Yọ {name} àti dátà àkọọ́lẹ̀ rẹ̀ kúrò? A kò lè dá èyí padà.",
+    "Remove {name} and their account data? You no fit undo am.",
+    "Wepụ {name} na data akaụntụ ya? Enweghị ike ịweghachi nke a."
+  ],
+  [
+    "Remove “{title}” from your library?",
+    "Cire “{title}” daga ma’ajiyarki?",
+    "Yọ “{title}” kúrò nínú àkójọpọ̀ rẹ?",
+    "Remove “{title}” from your library?",
+    "Wepụ “{title}” n’ọba gị?"
+  ],
+  [
+    "Remove “{title}”? Its lessons and learner progress will also be removed.",
+    "Cire “{title}”? Za a cire darussansa da ci gaban masu koyo.",
+    "Yọ “{title}” kúrò? A ó tún yọ ẹ̀kọ́ rẹ̀ àti ìlọsíwájú akẹ́kọ̀ọ́ kúrò.",
+    "Remove “{title}”? Its lessons and learner progress go also remove.",
+    "Wepụ “{title}”? A ga-ewepụkwa ihe ọmụmụ ya na ọganihu ndị na-amụ."
+  ],
+  [
+    "A sponsorship offer is ready. Review the terms and accept or decline.",
+    "An shirya tayin tallafi. Duba sharuɗɗan ki karɓa ko ki ƙi.",
+    "Ìfilọ́lẹ̀ ìgbọ́wọ́ ti ṣetán. Ṣàyẹ̀wò àwọn ìlànà kí o gbà tàbí kọ̀.",
+    "Sponsorship offer ready. Review terms and accept or decline.",
+    "Nkwado a tụrụ aro dị njikere. Nyochaa ọnọdụ ya ma nabata ma ọ bụ jụ."
+  ],
+  [
+    "A graduation nomination needs review.",
+    "Zaɓen kammala horo yana buƙatar dubawa.",
+    "Àbá ìparí ẹ̀kọ́ nílò àyẹ̀wò.",
+    "Graduation nomination need review.",
+    "Nhọpụta ngụsị akwụkwọ chọrọ nyocha."
+  ],
+  [
+    "Your trainer nominated you for graduation. An administrator will review it.",
+    "Mai koyarwarki ta zaɓe ki don kammala horo. Mai kula zai duba.",
+    "Olùkọ́ rẹ dábàá rẹ fún ìparí ẹ̀kọ́. Alábòójútó yóò ṣàyẹ̀wò rẹ̀.",
+    "Your trainer nominate you for graduation. Admin go review am.",
+    "Onye nkuzi gị họpụtara gị maka ngụsị akwụkwọ. Onye nchịkwa ga-enyocha ya."
+  ],
+  [
+    "Congratulations! Your graduation has been approved.",
+    "Taya murna! An amince da kammala horonki.",
+    "A kú oríire! A ti fọwọ́sí ìparí ẹ̀kọ́ rẹ.",
+    "Congratulations! Your graduation don approved.",
+    "Ekele! A kwadoro ngụsị akwụkwọ gị."
+  ],
+  [
+    "Your graduation review needs further work. See the review note.",
+    "Dubawar kammala horonki na buƙatar ƙarin aiki. Duba bayanin bita.",
+    "Àyẹ̀wò ìparí ẹ̀kọ́ rẹ nílò iṣẹ́ sí i. Wo àkọsílẹ̀ àyẹ̀wò.",
+    "Your graduation review need more work. Check review note.",
+    "Nyocha ngụsị akwụkwọ gị chọrọ ọrụ ọzọ. Lelee ndetu nyocha."
+  ],
+  [
+    "Graduation nomination approved.",
+    "An amince da zaɓen kammala horo.",
+    "A fọwọ́sí àbá ìparí ẹ̀kọ́.",
+    "Graduation nomination don approved.",
+    "A kwadoro nhọpụta ngụsị akwụkwọ."
+  ],
+  [
+    "Graduation nomination returned for further work.",
+    "An mayar da zaɓen kammala horo don ƙarin aiki.",
+    "A dá àbá ìparí ẹ̀kọ́ padà fún iṣẹ́ sí i.",
+    "Graduation nomination return for more work.",
+    "E weghachitere nhọpụta ngụsị akwụkwọ maka ọrụ ọzọ."
+  ],
+  [
+    "A participant submitted work for review.",
+    "Wata mahalarta ta miƙa aiki don dubawa.",
+    "Olùkópa kan fi iṣẹ́ sílẹ̀ fún àyẹ̀wò.",
+    "Participant don submit work for review.",
+    "Onye sonyere zigara ọrụ maka nyocha."
+  ],
+  [
+    "Your assignment has been reviewed.",
+    "An duba aikinki.",
+    "A ti ṣàyẹ̀wò iṣẹ́ rẹ.",
+    "Your assignment don reviewed.",
+    "E nyochara ọrụ ụlọ gị."
+  ],
+  [
+    "{name} nominated a participant for sponsorship.",
+    "{name} ta zaɓi mahalarta don tallafi.",
+    "{name} dábàá olùkópa fún ìgbọ́wọ́.",
+    "{name} nominate participant for sponsorship.",
+    "{name} họpụtara onye sonyere maka nkwado."
+  ],
+  [
+    "{count} participants registered. They can sign in immediately without OTP.",
+    "An yi rajistar mahalarta {count}. Za su shiga nan take ba tare da OTP ba.",
+    "A forúkọsílẹ̀ olùkópa {count}. Wọ́n lè wọlé lẹ́sẹ̀kẹsẹ̀ láìsí OTP.",
+    "{count} participants don register. They fit sign in now without OTP.",
+    "E debanyere ndị sonyere {count}. Ha nwere ike ịbanye ozugbo na-enweghị OTP."
+  ],
+  [
+    "fees",
+    "Kuɗin horo",
+    "Owó ìdánilẹ́kọ̀ọ́",
+    "Training fees",
+    "Ego ọzụzụ"
+  ],
+  [
+    "once",
+    "Sau ɗaya",
+    "Ẹ̀ẹ̀kan",
+    "One time",
+    "Otu ugboro"
+  ],
+  [
+    "other",
+    "Sauran tallafi",
+    "Àtìlẹ́yìn mìíràn",
+    "Other support",
+    "Nkwado ọzọ"
+  ],
+  [
+    "learning",
+    "Ana koyo",
+    "Ń kọ́ ẹ̀kọ́",
+    "Learning",
+    "Na-amụ"
+  ],
+  [
+    "completed",
+    "An kammala",
+    "A ti parí",
+    "Don complete",
+    "E mezuru"
+  ],
+  [
+    "Sponsorship request invited.",
+    "Buƙatar tallafi: An gayyaci mahalarta.",
+    "Ìbéèrè ìgbọ́wọ́: A ti pe olùkópa.",
+    "Sponsorship request: Participant don invited.",
+    "Arịrịọ nkwado: A kpọrọ onye sonyere oku."
+  ],
+  [
+    "Sponsorship request accepted.",
+    "Buƙatar tallafi: An karɓa.",
+    "Ìbéèrè ìgbọ́wọ́: A ti gbà.",
+    "Sponsorship request: Don accept.",
+    "Arịrịọ nkwado: A nabatara."
+  ],
+  [
+    "Sponsorship request declined.",
+    "Buƙatar tallafi: An ƙi karɓa.",
+    "Ìbéèrè ìgbọ́wọ́: A kọ̀.",
+    "Sponsorship request: Don decline.",
+    "Arịrịọ nkwado: A jụrụ."
+  ],
+  [
+    "Sponsorship request rejected.",
+    "Buƙatar tallafi: An ƙi amincewa.",
+    "Ìbéèrè ìgbọ́wọ́: A kò fọwọ́sí.",
+    "Sponsorship request: Don reject.",
+    "Arịrịọ nkwado: A jụrụ."
+  ],
+  [
+    "Sponsorship request withdrawn.",
+    "Buƙatar tallafi: An janye.",
+    "Ìbéèrè ìgbọ́wọ́: A ti fà padà.",
+    "Sponsorship request: Don withdraw.",
+    "Arịrịọ nkwado: E weghachitere."
+  ],
+  [
+    "A participant accepted a sponsorship offer.",
+    "Mahalarta ta karɓi tayin tallafi.",
+    "Olùkópa gba ìfilọ́lẹ̀ ìgbọ́wọ́.",
+    "Participant don accept sponsorship offer.",
+    "Onye sonyere nabatara nkwado a tụrụ aro."
+  ],
+  [
+    "A participant declined a sponsorship offer.",
+    "Mahalarta ta ƙi tayin tallafi.",
+    "Olùkópa kọ ìfilọ́lẹ̀ ìgbọ́wọ́.",
+    "Participant don decline sponsorship offer.",
+    "Onye sonyere jụrụ nkwado a tụrụ aro."
+  ]
+]

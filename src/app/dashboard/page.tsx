@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 import Link from "next/link";
 
 import { useCallback, useEffect, useState } from "react";
@@ -17,6 +19,7 @@ import type {
 } from "@/lib/dashboard-types";
 
 export default function DashboardPage() {
+  const { tr } = useLanguage();
   const router = useRouter();
   const { user, loading } = useSessionUser();
   const notifications = useNotifications(!!user);
@@ -84,15 +87,17 @@ export default function DashboardPage() {
     router.push(item.href);
   }
   if (loading || !user)
-    return <LoadingState label="Loading your dashboard..." />;
+    return <LoadingState label={tr("Loading your dashboard...")} />;
   if (error) return <ErrorState message={error} onRetry={load} />;
-  if (!progress) return <LoadingState label="Loading your activity..." />;
+  if (!progress) return <LoadingState label={tr("Loading your activity...")} />;
   return (
     <>
       <nav className="sr-programme-actions sr-programme-dashboard-links">
-        <Link href="/programme">My profile & programme</Link>
-        <Link href="/community-survey">Community experience survey</Link>
-        <Link href="/learning-materials">Course materials</Link>
+        <Link href="/programme">{tr("My profile & programme")}</Link>
+        <Link href="/community-survey">
+          {tr("Community experience survey")}
+        </Link>
+        <Link href="/learning-materials">{tr("Course materials")}</Link>
       </nav>
       <ParticipantDashboard
         name={user.first_name}

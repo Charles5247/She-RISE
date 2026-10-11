@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useSessionUser } from "@/lib/useSessionUser";
 import { getJson, postJson, patchJson, deleteJson } from "@/lib/apiClient";
@@ -52,6 +54,7 @@ function upload(
 }
 
 export default function TrainerMaterialsPage() {
+  const { tr } = useLanguage();
   const { user, loading } = useSessionUser({
     loginPath: "/trainer/login",
     expectedRole: "trainer",
@@ -133,7 +136,9 @@ export default function TrainerMaterialsPage() {
   ) {
     if (
       action === "delete" &&
-      !window.confirm(`Remove “${item.title}” from your library?`)
+      !window.confirm(
+        tr("Remove “{title}” from your library?", { title: item.title }),
+      )
     )
       return;
     setActionId(item.id);
@@ -164,43 +169,51 @@ export default function TrainerMaterialsPage() {
     setActionId("");
   }
   if (loading || !user)
-    return <LoadingState label="Loading trainer portal..." />;
+    return <LoadingState label={tr("Loading trainer portal...")} />;
   return (
     <StaffPortal
       role="Trainer"
       name={user.first_name}
-      title="Your course materials"
-      subtitle="Keep videos, presentations, and PDF modules organised by course."
+      title={tr("Your course materials")}
+      subtitle={tr(
+        "Keep videos, presentations, and PDF modules organised by course.",
+      )}
     >
       {loadError && <ErrorState message={loadError} onRetry={load} />}
-      {!data && !loadError && <LoadingState label="Loading your library..." />}
+      {!data && !loadError && (
+        <LoadingState label={tr("Loading your library...")} />
+      )}
       {error && (
         <p role="alert" className="sr-portal-error">
-          {error}
+          {tr(error)}
         </p>
       )}
       {message && (
         <p role="status" className="mb-4">
-          {message}
+          {tr(message)}
         </p>
       )}
       {data && (
         <div className="sr-material-layout">
           <PortalCard>
-            <h2>Upload a module</h2>
+            <h2>{tr("Upload a module")}</h2>
             <p>
-              Uploads begin as drafts. Publish a ready module to make it
-              available to participants in its training track.
+              {tr(
+                "Uploads begin as drafts. Publish a ready module to make it available to participants in its training track.",
+              )}
             </p>
             {!data.storageReady && (
               <p role="status" className="sr-portal-error">
-                Uploads are awaiting storage setup by your administrator.
+                {tr(
+                  "Uploads are awaiting storage setup by your administrator.",
+                )}
               </p>
             )}
             {!data.courses.length && (
               <p role="status">
-                No courses are available yet. Ask an administrator to create a
-                course.
+                {tr(
+                  "No courses are available yet. Ask an administrator to create a course.",
+                )}
               </p>
             )}
             <form className="sr-portal-form" onSubmit={submit} aria-busy={busy}>
@@ -210,10 +223,10 @@ export default function TrainerMaterialsPage() {
                 style={{ marginTop: 0 }}
               >
                 <label>
-                  Course
+                  {tr("Course")}
                   <select name="courseId" defaultValue="" required>
                     <option value="" disabled>
-                      Select a course
+                      {tr("Select a course")}
                     </option>
                     {data.courses.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -223,16 +236,16 @@ export default function TrainerMaterialsPage() {
                   </select>
                 </label>
                 <label>
-                  Module title
+                  {tr("Module title")}
                   <input
                     name="title"
                     maxLength={150}
                     required
-                    placeholder="e.g. Module 1: Getting started"
+                    placeholder={tr("e.g. Module 1: Getting started")}
                   />
                 </label>
                 <label>
-                  Material file
+                  {tr("Material file")}
                   <input
                     name="file"
                     type="file"
@@ -242,8 +255,9 @@ export default function TrainerMaterialsPage() {
                   />
                 </label>
                 <p id="file-help">
-                  Video (MP4, WebM, MOV), PowerPoint (PPT, PPTX), or PDF.
-                  Maximum 50 MB per file.
+                  {tr(
+                    "Video (MP4, WebM, MOV), PowerPoint (PPT, PPTX), or PDF. Maximum 50 MB per file.",
+                  )}
                 </p>
                 <PButton
                   type="submit"
@@ -263,24 +277,25 @@ export default function TrainerMaterialsPage() {
                     className="sr-upload-progress"
                     max={100}
                     value={progress}
-                    aria-label="File upload progress"
+                    aria-label={tr("File upload progress")}
                   />
-                  <p>Keep this page open until the upload finishes.</p>
+                  <p>{tr("Keep this page open until the upload finishes.")}</p>
                 </div>
               )}
             </form>
           </PortalCard>
           <PortalCard>
             <h2>
-              Material library{" "}
+              {tr("Material library")}{" "}
               <span className="text-sm">
                 ({data.materials.filter((m) => m.status === "ready").length})
               </span>
             </h2>
             {!data.materials.length && (
               <p>
-                Your first module starts here. Select a course and upload a file
-                to build your library.
+                {tr(
+                  "Your first module starts here. Select a course and upload a file to build your library.",
+                )}
               </p>
             )}
             {data.materials.map((item) => (
@@ -289,11 +304,14 @@ export default function TrainerMaterialsPage() {
                 <h3>{item.title}</h3>
                 <p>
                   {item.filename} ·{" "}
-                  {(Number(item.size_bytes) / 1024 / 1024).toFixed(1)} MB
+                  {(Number(item.size_bytes) / 1024 / 1024).toFixed(1)}{" "}
+                  {tr(" MB")}
                 </p>
                 <p>
-                  {item.status === "ready" ? "Ready" : "Upload incomplete"} ·{" "}
-                  {new Date(item.created_at).toLocaleDateString()}
+                  {item.status === "ready"
+                    ? tr("Ready")
+                    : tr("Upload incomplete")}{" "}
+                  · {new Date(item.created_at).toLocaleDateString()}
                 </p>
                 <div className="sr-portal-actions">
                   {item.status === "ready" && (
@@ -303,7 +321,9 @@ export default function TrainerMaterialsPage() {
                         void act(item, item.published ? "unpublish" : "publish")
                       }
                     >
-                      {item.published ? "Unpublish" : "Publish to track"}
+                      {item.published
+                        ? tr("Unpublish")
+                        : tr("Publish to track")}
                     </button>
                   )}
                   <PButton
@@ -326,7 +346,7 @@ export default function TrainerMaterialsPage() {
                     disabled={!!actionId || busy || !data.storageReady}
                     onClick={() => void act(item, "delete")}
                   >
-                    Remove
+                    {tr("Remove")}
                   </button>
                 </div>
               </article>

@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { AssignmentForm } from "@/components/AssignmentForm";
@@ -37,6 +39,7 @@ function NoteForm({
   id: string;
   onSaved: () => Promise<void>;
 }) {
+  const { tr } = useLanguage();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function save(e: FormEvent<HTMLFormElement>) {
@@ -57,13 +60,13 @@ function NoteForm({
   return (
     <form className="sr-portal-form" onSubmit={save}>
       <label>
-        New participant note
+        {tr("New participant note")}
         <textarea name="body" required maxLength={5000} />
       </label>
-      <p>Visible to this participant and authorised staff.</p>
+      <p>{tr("Visible to this participant and authorised staff.")}</p>
       {error && (
         <p role="alert" className="sr-portal-error">
-          {error}
+          {tr(error)}
         </p>
       )}
       <PButton
@@ -76,6 +79,7 @@ function NoteForm({
   );
 }
 export default function TrainerDashboardPage() {
+  const { tr } = useLanguage();
   const { user, loading } = useSessionUser({
     loginPath: "/trainer/login",
     expectedRole: "trainer",
@@ -97,31 +101,37 @@ export default function TrainerDashboardPage() {
     }
   }, [user, load]);
   if (loading || !user)
-    return <LoadingState label="Loading trainer portal..." />;
+    return <LoadingState label={tr("Loading trainer portal...")} />;
   return (
     <StaffPortal
       role="Trainer"
       name={user.first_name}
-      title="Your teaching, their next chapter."
+      title={tr("Your teaching, their next chapter.")}
       subtitle={
         data?.specialty ??
         "Support your assigned participants, one step at a time."
       }
     >
       {error && <ErrorState message={error} onRetry={load} />}{" "}
-      {!data && !error && <LoadingState label="Loading your participants..." />}
+      {!data && !error && (
+        <LoadingState label={tr("Loading your participants...")} />
+      )}
       {data && (
         <>
           <div className="sr-portal-grid">
-            <PortalStat label="Assigned participants" value={data.learners} />
-            <PortalStat label="Notes recorded" value={data.notes} />
+            <PortalStat
+              label={tr("Assigned participants")}
+              value={data.learners}
+            />
+            <PortalStat label={tr("Notes recorded")} value={data.notes} />
           </div>
           <PortalCard>
-            <h2 id="participants">Your participants</h2>
+            <h2 id="participants">{tr("Your participants")}</h2>
             {!data.participants.length && (
               <p>
-                No participants assigned yet. An administrator can add
-                participants to your roster.
+                {tr(
+                  "No participants assigned yet. An administrator can add participants to your roster.",
+                )}
               </p>
             )}
             {data.participants.map((p) => (
@@ -143,11 +153,14 @@ export default function TrainerDashboardPage() {
                       encodeURIComponent(p.id)
                     }
                   >
-                    Open conversation with {p.first_name}
+                    {tr("Open conversation with ")}
+                    {p.first_name}
                   </Link>
                 </div>
-                <h3>Recent notes</h3>
-                {!p.recent_notes.length && <p>No notes recorded yet.</p>}
+                <h3>{tr("Recent notes")}</h3>
+                {!p.recent_notes.length && (
+                  <p>{tr("No notes recorded yet.")}</p>
+                )}
                 {p.recent_notes.map((n) => (
                   <div className="sr-portal-note" key={n.id}>
                     <p>{n.body}</p>
@@ -157,7 +170,10 @@ export default function TrainerDashboardPage() {
                   </div>
                 ))}
                 <NoteForm id={p.id} onSaved={load} />
-                <AssignmentForm participantId={p.id} participantName={p.first_name} />
+                <AssignmentForm
+                  participantId={p.id}
+                  participantName={p.first_name}
+                />
               </article>
             ))}
           </PortalCard>

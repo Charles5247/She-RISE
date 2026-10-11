@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 // Screen — Community perception (M&E Section 8 dataset). Not in the static
 // design reference (added after the core 9-screen admin set was drafted), so
 // this follows the same visual language as the other admin screens: plum
@@ -54,6 +56,7 @@ function Bars({
   rows: TallyRow[];
   tone?: string;
 }) {
+  const { tr } = useLanguage();
   const max = Math.max(...rows.map((r) => r.count), 1);
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -67,7 +70,7 @@ function Bars({
             }}
           >
             <span style={{ textTransform: "capitalize" }}>
-              {r.label.replace(/_/g, " ")}
+              {tr(r.label.replace(/_/g, " "))}
             </span>
             <span style={{ fontFamily: "var(--font-mono)", color: tone }}>
               {r.percent}%
@@ -94,13 +97,16 @@ function Bars({
         </div>
       ))}
       {rows.length === 0 && (
-        <div style={{ fontSize: 12, color: soft }}>No responses yet.</div>
+        <div style={{ fontSize: 12, color: soft }}>
+          {tr("No responses yet.")}
+        </div>
       )}
     </div>
   );
 }
 
 export default function AdminPerceptionPage() {
+  const { tr } = useLanguage();
   const { user, loading: userLoading } = useSessionUser({
     loginPath: "/admin/login",
   });
@@ -130,25 +136,25 @@ export default function AdminPerceptionPage() {
     load();
   }, [user, load]);
 
-  if (userLoading) return <LoadingState label="Loading…" />;
+  if (userLoading) return <LoadingState label={tr("Loading…")} />;
 
   return (
     <AdminShell
       activeNav="perception"
-      title="Community perception"
+      title={tr("Community perception")}
       subtitle={`${wave.toUpperCase()} wave`}
       userName={user?.first_name ?? "Admin"}
       onExport={() => window.print()}
       right={
         <div style={{ display: "flex", gap: 8 }}>
           <select
-            aria-label="Response source"
+            aria-label={tr("Response source")}
             value={respondentType}
             onChange={(e) => setRespondentType(e.target.value)}
           >
-            <option value="community">Community responses</option>
-            <option value="participant">Participant experiences</option>
-            <option value="all">All responses</option>
+            <option value="community">{tr("Community responses")}</option>
+            <option value="participant">{tr("Participant experiences")}</option>
+            <option value="all">{tr("All responses")}</option>
           </select>
           <select
             value={wave}
@@ -160,8 +166,8 @@ export default function AdminPerceptionPage() {
               fontSize: 12,
             }}
           >
-            <option value="baseline">Baseline</option>
-            <option value="midline">Midline</option>
+            <option value="baseline">{tr("Baseline")}</option>
+            <option value="midline">{tr("Midline")}</option>
           </select>
           <select
             value={lga}
@@ -173,7 +179,7 @@ export default function AdminPerceptionPage() {
               fontSize: 12,
             }}
           >
-            <option value="">All LGAs</option>
+            <option value="">{tr("All LGAs")}</option>
             {ALL_LGAS.map((l, i) => (
               // Index included in the key: a handful of LGA names legitimately
               // repeat across different states (e.g. "Nasarawa", "Obi"), so the
@@ -187,7 +193,7 @@ export default function AdminPerceptionPage() {
       }
     >
       {error && !data && <ErrorState message={error} onRetry={load} />}
-      {!data && !error && <LoadingState label="Loading survey data…" />}
+      {!data && !error && <LoadingState label={tr("Loading survey data…")} />}
 
       {data && (
         <div
@@ -238,7 +244,7 @@ export default function AdminPerceptionPage() {
                 }}
               >
                 <div className="sr-label" style={{ fontSize: 10, color: soft }}>
-                  {k.l}
+                  {tr(k.l)}
                 </div>
                 <div
                   style={{
@@ -274,7 +280,7 @@ export default function AdminPerceptionPage() {
                   fontSize: 18,
                 }}
               >
-                Community acceptance
+                {tr("Community acceptance")}
               </div>
               <div
                 style={{
@@ -284,7 +290,7 @@ export default function AdminPerceptionPage() {
                   marginBottom: 14,
                 }}
               >
-                Self-reported by respondents
+                {tr("Self-reported by respondents")}
               </div>
               <Bars
                 rows={data.communityPerceptionStigma.acceptanceLevels}
@@ -307,7 +313,7 @@ export default function AdminPerceptionPage() {
                   fontSize: 18,
                 }}
               >
-                Top challenges
+                {tr("Top challenges")}
               </div>
               <div
                 style={{
@@ -317,7 +323,7 @@ export default function AdminPerceptionPage() {
                   marginBottom: 14,
                 }}
               >
-                Main challenge cited
+                {tr("Main challenge cited")}
               </div>
               <Bars rows={data.challenges} tone="var(--c-magenta)" />
             </div>
@@ -337,7 +343,7 @@ export default function AdminPerceptionPage() {
                   fontSize: 18,
                 }}
               >
-                Discrimination types reported
+                {tr("Discrimination types reported")}
               </div>
               <div
                 style={{
@@ -347,7 +353,7 @@ export default function AdminPerceptionPage() {
                   marginBottom: 14,
                 }}
               >
-                Among those reporting stigma
+                {tr("Among those reporting stigma")}
               </div>
               <Bars
                 rows={data.communityPerceptionStigma.discriminationTypes}
@@ -370,7 +376,7 @@ export default function AdminPerceptionPage() {
                   fontSize: 18,
                 }}
               >
-                Digital skills demand
+                {tr("Digital skills demand")}
               </div>
               <div
                 style={{
@@ -380,7 +386,7 @@ export default function AdminPerceptionPage() {
                   marginBottom: 14,
                 }}
               >
-                What women want to learn next
+                {tr("What women want to learn next")}
               </div>
               <Bars rows={data.digitalSkillsDemand} tone="var(--c-gold)" />
             </div>
@@ -402,7 +408,7 @@ export default function AdminPerceptionPage() {
                 fontSize: 18,
               }}
             >
-              Respondents by LGA
+              {tr("Respondents by LGA")}
             </div>
             <div
               style={{
@@ -442,7 +448,7 @@ export default function AdminPerceptionPage() {
               ))}
               {Object.keys(data.geographicCoverage.byLga).length === 0 && (
                 <div style={{ fontSize: 12, color: soft }}>
-                  No LGA data yet.
+                  {tr("No LGA data yet.")}
                 </div>
               )}
             </div>
@@ -466,7 +472,7 @@ export default function AdminPerceptionPage() {
                   fontWeight: 700,
                 }}
               >
-                DATA QUALITY · ADMIN ONLY
+                {tr("DATA QUALITY · ADMIN ONLY")}
               </div>
               <div
                 style={{
@@ -481,7 +487,7 @@ export default function AdminPerceptionPage() {
                     className="sr-label"
                     style={{ fontSize: 9, color: soft }}
                   >
-                    DUPLICATE SUBMISSIONS
+                    {tr("DUPLICATE SUBMISSIONS")}
                   </div>
                   <div
                     style={{
@@ -498,7 +504,7 @@ export default function AdminPerceptionPage() {
                     className="sr-label"
                     style={{ fontSize: 9, color: soft }}
                   >
-                    AVG. INTERVIEW LENGTH
+                    {tr("AVG. INTERVIEW LENGTH")}
                   </div>
                   <div
                     style={{
@@ -507,7 +513,8 @@ export default function AdminPerceptionPage() {
                       fontSize: 20,
                     }}
                   >
-                    {Math.round(data.dataQuality.avgDurationSeconds / 60)} min
+                    {Math.round(data.dataQuality.avgDurationSeconds / 60)}{" "}
+                    {tr(" min")}
                   </div>
                 </div>
                 <div>
@@ -515,7 +522,7 @@ export default function AdminPerceptionPage() {
                     className="sr-label"
                     style={{ fontSize: 9, color: soft }}
                   >
-                    ENUMERATORS ACTIVE
+                    {tr("ENUMERATORS ACTIVE")}
                   </div>
                   <div
                     style={{

@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 // Pathway detail — full module list for one pathway (screen-inventory's
 // "#/training-home" concept expanded to a per-pathway drill-down).
 import { use, useCallback, useEffect, useState } from "react";
@@ -26,8 +28,16 @@ interface PathwayRow {
 }
 
 function statusDot(status: string) {
-  if (status === "done") return { bg: "var(--c-success)", icon: <CheckIcon size={13} style={{ color: "#fff" }} /> };
-  if (status === "current") return { bg: "var(--c-gold)", icon: <PlayIcon size={12} style={{ color: "var(--c-plum)" }} /> };
+  if (status === "done")
+    return {
+      bg: "var(--c-success)",
+      icon: <CheckIcon size={13} style={{ color: "#fff" }} />,
+    };
+  if (status === "current")
+    return {
+      bg: "var(--c-gold)",
+      icon: <PlayIcon size={12} style={{ color: "var(--c-plum)" }} />,
+    };
   return { bg: "var(--c-line)", icon: null };
 }
 
@@ -36,7 +46,12 @@ function fmtDuration(seconds: number) {
   return `${m} min`;
 }
 
-export default function PathwayDetailPage({ params }: { params: Promise<{ id: string }> }) {
+export default function PathwayDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { tr } = useLanguage();
   const { id } = use(params);
   const router = useRouter();
   const [pathway, setPathway] = useState<PathwayRow | null>(null);
@@ -45,7 +60,9 @@ export default function PathwayDetailPage({ params }: { params: Promise<{ id: st
 
   const load = useCallback(async () => {
     setError(null);
-    const res = await getJson<{ pathway: PathwayRow; lessons: LessonRow[] }>(`/api/pathways/${id}`);
+    const res = await getJson<{ pathway: PathwayRow; lessons: LessonRow[] }>(
+      `/api/pathways/${id}`,
+    );
     if (!res.ok || !res.data) {
       setError(res.message);
       return;
@@ -60,10 +77,17 @@ export default function PathwayDetailPage({ params }: { params: Promise<{ id: st
   }, [load]);
 
   if (error && !pathway) return <ErrorState message={error} onRetry={load} />;
-  if (!pathway || !lessons) return <LoadingState label="Loading pathway…" />;
+  if (!pathway || !lessons)
+    return <LoadingState label={tr("Loading pathway…")} />;
 
   return (
-    <main style={{ minHeight: "100vh", background: "var(--c-off)", paddingBottom: 32 }}>
+    <main
+      style={{
+        minHeight: "100vh",
+        background: "var(--c-off)",
+        paddingBottom: 32,
+      }}
+    >
       <header
         style={{
           display: "flex",
@@ -77,14 +101,30 @@ export default function PathwayDetailPage({ params }: { params: Promise<{ id: st
           zIndex: 10,
         }}
       >
-        <button onClick={() => router.back()} aria-label="Back" style={{ color: "var(--c-ink)", width: 44, height: 44 }}>
+        <button
+          onClick={() => router.back()}
+          aria-label={tr("Back")}
+          style={{ color: "var(--c-ink)", width: 44, height: 44 }}
+        >
           <ChevronLeftIcon size={22} />
         </button>
-        <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 16 }}>{pathway.title}</div>
+        <div
+          style={{
+            fontFamily: "var(--font-display)",
+            fontWeight: 800,
+            fontSize: 16,
+          }}
+        >
+          {pathway.title}
+        </div>
       </header>
 
       <div style={{ padding: 16 }}>
-        <p style={{ fontSize: 13, color: "var(--c-ink-soft)", marginBottom: 16 }}>{pathway.description}</p>
+        <p
+          style={{ fontSize: 13, color: "var(--c-ink-soft)", marginBottom: 16 }}
+        >
+          {pathway.description}
+        </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {lessons.map((l) => {
             const dot = statusDot(l.status);
@@ -105,13 +145,34 @@ export default function PathwayDetailPage({ params }: { params: Promise<{ id: st
                   opacity: locked ? 0.55 : 1,
                 }}
               >
-                <div style={{ width: 30, height: 30, borderRadius: "50%", background: dot.bg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <div
+                  style={{
+                    width: 30,
+                    height: 30,
+                    borderRadius: "50%",
+                    background: dot.bg,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
                   {dot.icon}
                 </div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 14, fontWeight: 700 }}>{l.title}</div>
-                  <div style={{ fontSize: 11, color: "var(--c-ink-soft)", marginTop: 2, display: "flex", alignItems: "center", gap: 8 }}>
-                    <ClockIcon size={12} /> {fmtDuration(l.durationSeconds)} · {l.xpValue} XP
+                  <div
+                    style={{
+                      fontSize: 11,
+                      color: "var(--c-ink-soft)",
+                      marginTop: 2,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 8,
+                    }}
+                  >
+                    <ClockIcon size={12} /> {fmtDuration(l.durationSeconds)} ·{" "}
+                    {l.xpValue} {tr(" XP")}
                   </div>
                 </div>
               </Link>

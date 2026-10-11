@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 // Screen 01 — Preloader. First frame while the app boots; brand impression
 // only. Matches the design reference (SheRISE Bold - Design Reference.html,
 // C2Preloader, lines 2624-2653) exactly: gold "SR" mark, "SHE." wordmark,
@@ -22,6 +24,7 @@ import { getJson } from "@/lib/apiClient";
 import type { SessionUserView } from "@/lib/useSessionUser";
 
 export default function PreloaderPage() {
+  const { tr } = useLanguage();
   const router = useRouter();
   const [progress, setProgress] = useState(20);
 
@@ -40,7 +43,11 @@ export default function PreloaderPage() {
 
       const next = () => {
         if (res.ok && res.data?.user) {
-          router.replace(res.data.user.onboarding_complete ? "/dashboard" : "/onboarding/profile");
+          router.replace(
+            res.data.user.onboarding_complete
+              ? "/dashboard"
+              : "/onboarding/profile",
+          );
           return;
         }
         router.replace("/login");
@@ -60,7 +67,8 @@ export default function PreloaderPage() {
     <main
       style={{
         minHeight: "100vh",
-        background: "linear-gradient(180deg, var(--c-plum) 0%, var(--c-plum-mid) 100%)",
+        background:
+          "linear-gradient(180deg, var(--c-plum) 0%, var(--c-plum-mid) 100%)",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -78,12 +86,21 @@ export default function PreloaderPage() {
           width: 300,
           height: 300,
           borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(232,184,74,0.2), transparent 70%)",
+          background:
+            "radial-gradient(circle, rgba(232,184,74,0.2), transparent 70%)",
           filter: "blur(20px)",
         }}
       />
 
-      <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
+      <div
+        style={{
+          position: "relative",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: 20,
+        }}
+      >
         <div
           style={{
             width: 88,
@@ -124,7 +141,7 @@ export default function PreloaderPage() {
             fontWeight: 700,
           }}
         >
-          A movement.
+          {tr("A movement.")}
         </div>
       </div>
 
@@ -140,7 +157,14 @@ export default function PreloaderPage() {
           gap: 10,
         }}
       >
-        <div style={{ width: 160, height: 3, background: "rgba(232,184,74,0.15)", overflow: "hidden" }}>
+        <div
+          style={{
+            width: 160,
+            height: 3,
+            background: "rgba(232,184,74,0.15)",
+            overflow: "hidden",
+          }}
+        >
           <div
             style={{
               width: `${progress}%`,
@@ -159,7 +183,7 @@ export default function PreloaderPage() {
             textTransform: "uppercase",
           }}
         >
-          Loading your rise…
+          {tr("Loading your rise…")}
         </div>
       </div>
     </main>

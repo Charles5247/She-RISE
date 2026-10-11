@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getJson, patchJson } from "@/lib/apiClient";
@@ -10,6 +12,7 @@ interface Note {
   createdAt: string;
 }
 export default function Page() {
+  const { tr } = useLanguage();
   const [notes, setNotes] = useState<Note[]>([]),
     [message, setMessage] = useState("");
   useEffect(() => {
@@ -22,20 +25,20 @@ export default function Page() {
   }, []);
   return (
     <main className="sr-programme-page sr-programme">
-      <Link href="/">SheRISE home</Link>
-      <h1>Your inbox</h1>
-      {message && <p role="alert">{message}</p>}
-      {!notes.length && <p>No messages yet.</p>}
+      <Link href="/">{tr("SheRISE home")}</Link>
+      <h1>{tr("Your inbox")}</h1>
+      {message && <p role="alert">{tr(message)}</p>}
+      {!notes.length && <p>{tr("No messages yet.")}</p>}
       {notes.map((n) => (
         <article key={n.id} className="sr-programme-card">
-          <p>{n.body}</p>
+          <p>{tr(n.body)}</p>
           <small>{new Date(n.createdAt).toLocaleString()}</small>
           <div className="sr-programme-actions">
             {n.href &&
               n.href !== "/inbox" &&
               n.href.startsWith("/") &&
               !n.href.startsWith("//") && (
-                <Link href={n.href}>View details</Link>
+                <Link href={n.href}>{tr("View details")}</Link>
               )}
             {!n.read && (
               <button
@@ -50,7 +53,7 @@ export default function Page() {
                   else setMessage(r.message);
                 }}
               >
-                Mark read
+                {tr("Mark read")}
               </button>
             )}
           </div>

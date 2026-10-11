@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 import { ParticipantProfileCard } from "@/components/ParticipantProfileCard";
 
 // Screen 27 — Participant detail. Left: identity card + private trainer notes.
@@ -56,6 +58,7 @@ export default function AdminParticipantDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const { tr } = useLanguage();
   const { id } = use(params);
   const router = useRouter();
   const { user, loading: userLoading } = useSessionUser({
@@ -80,7 +83,7 @@ export default function AdminParticipantDetailPage({
     load();
   }, [user, load]);
 
-  if (userLoading) return <LoadingState label="Loading…" />;
+  if (userLoading) return <LoadingState label={tr("Loading…")} />;
 
   const fullName = data
     ? `${data.participant.firstName}${data.participant.lastName ? ` ${data.participant.lastName}` : ""}`
@@ -89,7 +92,7 @@ export default function AdminParticipantDetailPage({
   return (
     <AdminShell
       activeNav="participants"
-      subtitle="Sep 2026"
+      subtitle={tr("Profile")}
       userName={user?.first_name ?? "Admin"}
       onExport={() => window.print()}
     >
@@ -105,11 +108,11 @@ export default function AdminParticipantDetailPage({
           marginBottom: 14,
         }}
       >
-        ← Back to participants
+        {tr("← Back to participants")}
       </button>
 
       {error && !data && <ErrorState message={error} onRetry={load} />}
-      {!data && !error && <LoadingState label="Loading participant…" />}
+      {!data && !error && <LoadingState label={tr("Loading participant…")} />}
       {data && (
         <AssignmentForm
           participantId={id}
@@ -147,7 +150,7 @@ export default function AdminParticipantDetailPage({
                   className="sr-label"
                   style={{ fontSize: 10, color: "var(--c-gold)" }}
                 >
-                  PARTICIPANT
+                  {tr("PARTICIPANT")}
                 </div>
                 <div
                   style={{
@@ -215,7 +218,7 @@ export default function AdminParticipantDetailPage({
                         className="sr-label"
                         style={{ fontSize: 9, color: "var(--c-gold)" }}
                       >
-                        {s.l}
+                        {tr(s.l)}
                       </div>
                       <div
                         style={{
@@ -244,11 +247,11 @@ export default function AdminParticipantDetailPage({
                   className="sr-label"
                   style={{ fontSize: 10, color: "var(--c-gold)" }}
                 >
-                  TRAINER NOTES · PRIVATE
+                  {tr("TRAINER NOTES · PRIVATE")}
                 </div>
                 {data.trainerNotes.length === 0 && (
                   <div style={{ marginTop: 12, fontSize: 13, color: soft }}>
-                    No notes recorded yet.
+                    {tr("No notes recorded yet.")}
                   </div>
                 )}
                 {data.trainerNotes.map((n) => (
@@ -325,7 +328,7 @@ export default function AdminParticipantDetailPage({
                       className="sr-label"
                       style={{ fontSize: 9, color: "var(--c-gold)" }}
                     >
-                      {k.l}
+                      {tr(k.l)}
                     </div>
                     <div
                       style={{
@@ -367,10 +370,10 @@ export default function AdminParticipantDetailPage({
                         fontSize: 20,
                       }}
                     >
-                      Income
+                      {tr("Income")}
                     </div>
                     <div style={{ fontSize: 11, color: soft, marginTop: 2 }}>
-                      Self-reported, trainer-verified
+                      {tr("Self-reported, trainer-verified")}
                     </div>
                   </div>
                 </div>
@@ -384,7 +387,7 @@ export default function AdminParticipantDetailPage({
                     />
                   ) : (
                     <div style={{ fontSize: 12, color: soft }}>
-                      No income reported yet.
+                      {tr("No income reported yet.")}
                     </div>
                   )}
                 </div>
@@ -405,7 +408,7 @@ export default function AdminParticipantDetailPage({
                     fontSize: 20,
                   }}
                 >
-                  Timeline
+                  {tr("Timeline")}
                 </div>
                 <div
                   style={{
@@ -426,7 +429,7 @@ export default function AdminParticipantDetailPage({
                   />
                   {data.timeline.length === 0 && (
                     <div style={{ fontSize: 12, color: soft }}>
-                      No activity yet.
+                      {tr("No activity yet.")}
                     </div>
                   )}
                   {data.timeline.map((r, i) => (
@@ -464,8 +467,8 @@ export default function AdminParticipantDetailPage({
                           }}
                         >
                           {r.kind === "post"
-                            ? "Community post shared"
-                            : "Lesson completed"}
+                            ? tr("Community post shared")
+                            : tr("Lesson completed")}
                         </div>
                         <div
                           style={{

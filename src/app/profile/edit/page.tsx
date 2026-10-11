@@ -1,6 +1,5 @@
 "use client";
-import { T } from "@/i18n/LanguageProvider";
-
+import { useLanguage, T } from "@/i18n/LanguageProvider";
 // Screen 20 - Edit profile. Avatar, state/LGA, and profile fields.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -32,6 +31,7 @@ interface Profile {
 }
 
 export default function EditProfilePage() {
+  const { tr } = useLanguage();
   const router = useRouter();
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -124,7 +124,7 @@ export default function EditProfilePage() {
   }
 
   if (error && !loaded) return <ErrorState message={error} onRetry={load} />;
-  if (!loaded) return <LoadingState label="Loading profile..." />;
+  if (!loaded) return <LoadingState label={tr("Loading profile...")} />;
 
   return (
     <main
@@ -145,7 +145,7 @@ export default function EditProfilePage() {
       >
         <button
           onClick={() => router.back()}
-          aria-label="Back"
+          aria-label={tr("Back")}
           style={{ color: "var(--c-ink)", width: 44, height: 44 }}
         >
           <ChevronLeftIcon size={22} />
@@ -175,13 +175,13 @@ export default function EditProfilePage() {
           onChange={setAvatarUrl}
         />
         <FormField
-          label="First name (public)"
+          label={tr("First name (public)")}
           value={firstName}
           onChange={setFirstName}
           required
         />
         <FormField
-          label="Family name (private)"
+          label={tr("Family name (private)")}
           value={lastName}
           onChange={setLastName}
         />
@@ -190,9 +190,9 @@ export default function EditProfilePage() {
           email: "Email address",
           address: "Home address",
           business: "Your business / occupation",
-          nextOfKinName: "Next of kin ? full name",
-          nextOfKinRelationship: "Next of kin ? relationship",
-          nextOfKinPhone: "Next of kin ? phone",
+          nextOfKinName: "Next of kin — full name",
+          nextOfKinRelationship: "Next of kin — relationship",
+          nextOfKinPhone: "Next of kin — phone",
         }).map(([key, label]) => (
           <FormField
             key={key}
@@ -205,12 +205,12 @@ export default function EditProfilePage() {
           />
         ))}
         <p>
-          Contact details, address and next of kin are visible only to you and
-          authorised staff. Sponsors can see your bio, business, photo, location
-          and progress.
+          {tr(
+            "Contact details, address and next of kin are visible only to you and authorised staff. Sponsors can see your bio, business, photo, location and progress.",
+          )}
         </p>
         <label>
-          Training track
+          {tr("Training track")}
           <select
             className="w-full rounded-lg border px-4 py-3 text-sm"
             value={details.skillCategory || ""}
@@ -218,14 +218,16 @@ export default function EditProfilePage() {
               setDetails({ ...details, skillCategory: e.target.value })
             }
           >
-            <option value="">Select your training track</option>
+            <option value="">{tr("Select your training track")}</option>
             {tracks.map((t) => (
-              <option key={t}>{t}</option>
+              <option key={t} value={t}>
+                {tr(t)}
+              </option>
             ))}
           </select>
         </label>
         <FormField
-          label="Bio"
+          label={tr("Bio")}
           value={bio}
           onChange={setBio}
           multiline
@@ -287,7 +289,7 @@ export default function EditProfilePage() {
             required
           >
             <option value="">
-              {selectedState ? "Select LGA" : "Select a state first"}
+              {selectedState ? tr("Select LGA") : tr("Select a state first")}
             </option>
             {selectedState?.lgas.map((localGovernment) => (
               <option
@@ -301,7 +303,7 @@ export default function EditProfilePage() {
         </div>
         {error && (
           <p className="text-xs" style={{ color: "var(--c-danger)" }}>
-            {error}
+            {tr(error)}
           </p>
         )}
         <PButton

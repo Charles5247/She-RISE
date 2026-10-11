@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
 // Screen 25 — Admin dashboard home. KPI row + Priorities (top challenges) +
 // Momentum (streaks) + "Where we're rising" LGA map-substitute. Wired to the
 // existing GET /api/admin/overview (built in PR #1, untouched since).
@@ -32,6 +34,7 @@ const border = "1px solid var(--c-dark-border)";
 const soft = "var(--c-dark-text-soft)";
 
 export default function AdminOverviewPage() {
+  const { tr } = useLanguage();
   const { user, loading: userLoading } = useSessionUser({
     loginPath: "/admin/login",
   });
@@ -54,7 +57,7 @@ export default function AdminOverviewPage() {
     load();
   }, [user, load]);
 
-  if (userLoading) return <LoadingState label="Loading…" />;
+  if (userLoading) return <LoadingState label={tr("Loading…")} />;
 
   const maxChallenge = data
     ? Math.max(...data.topChallenges.map((c) => c.count), 1)
@@ -65,14 +68,18 @@ export default function AdminOverviewPage() {
   return (
     <AdminShell
       activeNav="overview"
-      title="Overview"
-      subtitle="MOVEMENT MODE"
+      title={tr("Overview")}
+      subtitle={tr("MOVEMENT MODE")}
       userName={user?.first_name ?? "Admin"}
       onExport={() => window.print()}
-      right={<Link href="/demo/dashboard" className="sr-portal-link">Preview participant dashboard</Link>}
+      right={
+        <Link href="/demo/dashboard" className="sr-portal-link">
+          {tr("Preview participant dashboard")}
+        </Link>
+      }
     >
       {error && !data && <ErrorState message={error} onRetry={load} />}
-      {!data && !error && <LoadingState label="Loading dashboard…" />}
+      {!data && !error && <LoadingState label={tr("Loading dashboard…")} />}
       {data && (
         <div
           className="sr-admin-overview"
@@ -142,7 +149,7 @@ export default function AdminOverviewPage() {
                       className="sr-label"
                       style={{ fontSize: 10, color: soft }}
                     >
-                      {k.label}
+                      {tr(k.label)}
                     </div>
                     <div
                       style={{
@@ -166,7 +173,7 @@ export default function AdminOverviewPage() {
                           marginTop: 4,
                         }}
                       >
-                        {k.hint}
+                        {tr(k.hint)}
                       </div>
                     )}
                   </div>
@@ -205,10 +212,10 @@ export default function AdminOverviewPage() {
                           fontSize: 20,
                         }}
                       >
-                        Priorities
+                        {tr("Priorities")}
                       </div>
                       <div style={{ fontSize: 12, color: soft, marginTop: 2 }}>
-                        Top challenges reported
+                        {tr("Top challenges reported")}
                       </div>
                     </div>
                     <div
@@ -253,7 +260,7 @@ export default function AdminOverviewPage() {
                           </div>
                           <div>
                             <div style={{ fontSize: 13, fontWeight: 600 }}>
-                              {row.label}
+                              {tr(row.label)}
                             </div>
                             <div
                               style={{
@@ -290,7 +297,7 @@ export default function AdminOverviewPage() {
                     })}
                     {data.topChallenges.length === 0 && (
                       <div style={{ fontSize: 12, color: soft }}>
-                        No challenge data yet.
+                        {tr("No challenge data yet.")}
                       </div>
                     )}
                   </div>
@@ -311,10 +318,10 @@ export default function AdminOverviewPage() {
                       fontSize: 20,
                     }}
                   >
-                    Momentum
+                    {tr("Momentum")}
                   </div>
                   <div style={{ fontSize: 12, color: soft, marginTop: 2 }}>
-                    Practice streaks
+                    {tr("Practice streaks")}
                   </div>
                   <div
                     style={{
@@ -367,7 +374,7 @@ export default function AdminOverviewPage() {
                           <div
                             style={{ fontSize: 11, color: soft, marginTop: 2 }}
                           >
-                            {s.l}
+                            {tr(s.l)}
                           </div>
                         </div>
                       </div>
@@ -395,13 +402,13 @@ export default function AdminOverviewPage() {
                           fontWeight: 700,
                         }}
                       >
-                        <FlameIcon size={12} /> Signal
+                        <FlameIcon size={12} /> {tr(" Signal")}
                       </div>
                       <div
                         style={{ marginTop: 4, fontSize: 12, lineHeight: 1.4 }}
                       >
-                        {topLga.lga} leads with {topLga.c} respondents. Consider
-                        a case study.
+                        {topLga.lga} {tr(" leads with ")}
+                        {topLga.c} {tr(" respondents. Consider a case study.")}
                       </div>
                     </div>
                   )}
@@ -428,10 +435,10 @@ export default function AdminOverviewPage() {
                     fontSize: 20,
                   }}
                 >
-                  Where we&apos;re rising
+                  {tr("Where we're rising")}
                 </div>
                 <div style={{ fontSize: 12, color: soft, marginTop: 2 }}>
-                  Respondents by LGA
+                  {tr("Respondents by LGA")}
                 </div>
               </div>
               <div
@@ -490,7 +497,7 @@ export default function AdminOverviewPage() {
                   })}
                 {data.map.length === 0 && (
                   <div style={{ fontSize: 12, color: soft }}>
-                    No LGA data yet.
+                    {tr("No LGA data yet.")}
                   </div>
                 )}
               </div>

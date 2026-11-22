@@ -6,6 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
  * NEXT_PUBLIC_APP_SURFACE=participant, a second serves admins at
  * sherise-admin.com with NEXT_PUBLIC_APP_SURFACE=admin. Locally/preview
  * (surface="both") everything is reachable so you can demo both sides.
+ * Both deployments serve the public landing page at /.
  */
 export function proxy(req: NextRequest) {
   const surface = process.env.NEXT_PUBLIC_APP_SURFACE;
@@ -42,13 +43,9 @@ export function proxy(req: NextRequest) {
     pathname !== "/refer" &&
     pathname !== "/community"
   ) {
-    // Admin-only deployment: any non-admin app route bounces to admin login.
+    // Staff deployment: protected participant app routes bounce to admin login.
     return NextResponse.redirect(new URL("/admin/login", req.url));
   }
-  if (surface === "admin" && pathname === "/") {
-    return NextResponse.redirect(new URL("/admin/login", req.url));
-  }
-
   return NextResponse.next();
 }
 

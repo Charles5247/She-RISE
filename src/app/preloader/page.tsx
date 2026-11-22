@@ -9,15 +9,10 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 // here is CSS/text, so nothing can fail to load and strand a user on this
 // screen.
 //
-// Routing (the actual app entry point, see src/app/page.tsx which redirects
-// here): checks /api/auth/me once, then decides where to go next —
-//   - signed in + onboarding complete   -> /feed
+// Routing for the optional preloader route: checks /api/auth/me, then goes to
+//   - signed in + onboarding complete   -> /dashboard
 //   - signed in + onboarding incomplete -> /onboarding/profile
-//   - not signed in + carousel not seen -> /welcome
-//   - not signed in + carousel seen     -> /signup
-// The carousel "seen" flag lives in sessionStorage under the same
-// `sherise_`-prefixed key convention already used by signup/verify/
-// forgot-password (see src/app/welcome/page.tsx).
+//   - not signed in                    -> / (public landing page)
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getJson } from "@/lib/apiClient";
@@ -50,7 +45,7 @@ export default function PreloaderPage() {
           );
           return;
         }
-        router.replace("/login");
+        router.replace("/");
       };
       // Small delay so the brand frame is actually visible rather than
       // flashing past instantly on a warm cache / fast API response.

@@ -108,8 +108,9 @@ app and the staff/admin dashboard — split at request time by
 - Deploy once with `NEXT_PUBLIC_APP_SURFACE=participant` → bind to
   `sherise.com`. Staff portals and `/api/admin/*` routes 404 on this deployment.
 - Deploy again with `NEXT_PUBLIC_APP_SURFACE=admin` → bind to
-  `sherise-admin.com`. Participant routes redirect to `/admin/login`; admin,
-  trainer, and sponsor portals are available on this deployment.
+  `sherise-admin.com`. The public `/` landing page remains available;
+  protected participant routes redirect to `/admin/login`. Admin, trainer,
+  and sponsor portals are available on this deployment.
 - Leave `NEXT_PUBLIC_APP_SURFACE` unset for local dev to reach both surfaces
   from one running instance.
 
@@ -117,6 +118,27 @@ Both deployments share the same `DATABASE_URL` — the split is purely at the
 routing layer, not the data layer. On Vercel, create two projects from the
 same Git repository (or deploy the same project twice) and set a different
 surface value in each project's Production environment before deploying.
+Set `NEXT_PUBLIC_PARTICIPANT_PORTAL_URL` and `NEXT_PUBLIC_STAFF_PORTAL_URL`
+to the actual public origins of those projects on both deployments. The
+landing page uses them to send each role to the correct sign-in page. When
+unset, the links use the example `https://sherise.com` and
+`https://sherise-admin.com` domains from this guide.
+
+### Visitor flow
+
+- Opening either deployment at `/` shows the public landing page and role
+  choices. The installed participant app also opens `/`.
+- Participants select **Enter participant portal** → `/login` on the
+  participant deployment → sign in → `/dashboard`.
+- Trainers and staff select their portal → the staff deployment's sign-in
+  page → their role-specific dashboard. Trainer and sponsor accounts use the
+  staff sign-in flow.
+- A direct sign-in link such as `/login` still opens sign-in immediately.
+  Protected routes still ask unauthenticated visitors to sign in.
+  Update any shared participant entry link ending in `/login` or `/feed` to
+  the domain root if visitors should see the landing page first. An already
+  installed app may need to refresh its manifest or be reinstalled to pick up
+  the new `/` start URL.
 
 ## Deploy to Vercel
 
@@ -126,7 +148,8 @@ surface value in each project's Production environment before deploying.
 2. Create a hosted PostgreSQL database (Supabase is supported) and copy its
    connection URI. Use the transaction pooler URI for serverless hosting.
 3. In **Settings → Environment Variables**, add `DATABASE_URL` and
-   `NEXT_PUBLIC_APP_SURFACE` (`participant` or `admin`). Add
+   `NEXT_PUBLIC_APP_SURFACE` (`participant` or `admin`),
+   `NEXT_PUBLIC_PARTICIPANT_PORTAL_URL`, and `NEXT_PUBLIC_STAFF_PORTAL_URL`. Add
    `SEED_DEMO_PASSWORD` with a unique value if demo accounts should be seeded;
    never use the documented demo password on a public deployment. Keep
    database credentials and any service-role key server-only, without the
@@ -146,8 +169,9 @@ surface value in each project's Production environment before deploying.
 2. Set **Build Command** to `npm install && npm run build` and **Start Command**
    to `npm run start`. Do not deploy this app as a static site; its API routes
    and database access require a running Node server.
-3. In **Environment**, add `DATABASE_URL` from a hosted PostgreSQL provider
-   and `NEXT_PUBLIC_APP_SURFACE` (`participant` or `admin`). Add a unique
+3. In **Environment**, add `DATABASE_URL` from a hosted PostgreSQL provider,
+   `NEXT_PUBLIC_APP_SURFACE` (`participant` or `admin`),
+   `NEXT_PUBLIC_PARTICIPANT_PORTAL_URL`, and `NEXT_PUBLIC_STAFF_PORTAL_URL`. Add a unique
    `SEED_DEMO_PASSWORD` if seeding demo users. Do not put secrets in variables
    prefixed with `NEXT_PUBLIC_`.
 4. Create a second Web Service from the same repository for the other surface

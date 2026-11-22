@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { AppPreferences } from "@/components/AppPreferences";
 
+const surface = process.env.NEXT_PUBLIC_APP_SURFACE;
+const participantBase = process.env.NEXT_PUBLIC_PARTICIPANT_PORTAL_URL?.replace(/\/$/, "");
+const staffBase = process.env.NEXT_PUBLIC_STAFF_PORTAL_URL?.replace(/\/$/, "");
+
 const portals = [
-  { number: "01", title: "Participants", description: "Continue your learning, connect with your community, and track your progress.", href: "/login", action: "Enter participant portal" },
-  { number: "02", title: "Trainers", description: "Guide learning, share feedback, and support each participant's next step.", href: "/trainer/login", action: "Enter trainer portal" },
-  { number: "03", title: "Staff & partners", description: "Coordinate referrals, programme delivery, and participant support.", href: "/admin/login", action: "Enter staff portal" },
+  { number: "01", title: "Participants", description: "Continue your learning, connect with your community, and track your progress.", href: surface === "admin" ? `${participantBase || "https://sherise.com"}/login` : "/login", action: "Enter participant portal" },
+  { number: "02", title: "Trainers", description: "Guide learning, share feedback, and support each participant's next step.", href: surface === "participant" ? `${staffBase || "https://sherise-admin.com"}/trainer/login` : "/trainer/login", action: "Enter trainer portal" },
+  { number: "03", title: "Staff & partners", description: "Coordinate referrals, programme delivery, and participant support.", href: surface === "participant" ? `${staffBase || "https://sherise-admin.com"}/admin/login` : "/admin/login", action: "Enter staff portal" },
 ];
 
 export default function Home() {

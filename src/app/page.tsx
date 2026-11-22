@@ -1,91 +1,37 @@
-import { T } from "@/i18n/LanguageProvider";
+import Image from "next/image";
 import Link from "next/link";
+
+const portals = [
+  { number: "01", title: "Participants", description: "Continue your learning, connect with your community, and track your progress.", href: "/login", action: "Enter participant portal" },
+  { number: "02", title: "Trainers", description: "Guide learning, share feedback, and support each participant's next step.", href: "/trainer/login", action: "Enter trainer portal" },
+  { number: "03", title: "Staff & partners", description: "Coordinate referrals, programme delivery, and participant support.", href: "/admin/login", action: "Enter staff portal" },
+];
+
 export default function Home() {
   return (
-    <main className="sr-landing">
-      <nav>
-        <Link href="/">
-          SheRISE<span>.</span>
-        </Link>
-        <div>
-          <Link href="/login">{<T text="Participant sign in" />}</Link>
-          <Link href="/admin/login">{<T text="Staff & partners" />}</Link>
+    <main className="sr-home">
+      <div className="sr-home-sponsors" aria-label="Programme partners and supporters">
+        <Image src="/sponsor-board.png" alt="In partnership with Canada, Blue Sapphire Hub, Renewed Women's Voice and Leadership Nigeria Project, and ActionAid" width={2876} height={382} priority />
+      </div>
+      <header className="sr-home-header">
+        <Link className="sr-home-brand" href="/" aria-label="SheRISE home">She<span>RISE</span><b>.</b></Link>
+        <nav aria-label="Main navigation"><a href="#about">About the programme</a><a href="#pathway">Our approach</a><a href="#portals">Portals</a></nav>
+        <Link className="sr-home-header-cta" href="/refer">Make a referral <span aria-hidden="true">↗</span></Link>
+      </header>
+      <section className="sr-home-hero" aria-labelledby="hero-title">
+        <div className="sr-home-hero-content">
+          <p className="sr-home-eyebrow"><span /> Reintegration · Innovation · Skills · Entrepreneurship</p>
+          <h1 id="hero-title">A place to rise.<br /><em>A path forward.</em></h1>
+          <p className="sr-home-intro">SheRISE brings healing, practical skills, and opportunity together for women rebuilding their lives and livelihoods.</p>
+          <div className="sr-home-hero-actions"><a className="sr-home-button sr-home-button-light" href="#portals">Find your portal <span aria-hidden="true">↗</span></a><Link className="sr-home-text-link" href="/refer">Refer someone <span aria-hidden="true">→</span></Link></div>
         </div>
-      </nav>
-      <section className="sr-landing-hero">
-        <p className="sr-label">
-          {<T text="Skills · Community · Opportunity" />}
-        </p>
-        <h1>
-          {<T text="Every woman deserves" />}
-          <br />
-          <em>{<T text="her next chapter." />}</em>
-        </h1>
-        <p>
-          {
-            <T text="Practical training, supportive communities and partnerships that help women build lasting livelihoods." />
-          }
-        </p>
-        <div className="sr-programme-actions">
-          <Link href="/refer">{<T text="Make a referral" />}</Link>
-          <Link href="/community">
-            {<T text="Share your community’s voice" />}
-          </Link>
-        </div>
+        <div className="sr-home-hero-art" aria-hidden="true"><div className="sr-home-orbit sr-home-orbit-one" /><div className="sr-home-orbit sr-home-orbit-two" /><span>RISE</span><i>Room to grow.<br />Support to go further.</i></div>
+        <div className="sr-home-hero-foot"><span>Built for women. Rooted in community.</span><span>Explore the programme ↓</span></div>
       </section>
-      <section className="sr-landing-steps">
-        <h2>
-          {<T text="A supported journey, from introduction to independence." />}
-        </h2>
-        <div className="sr-programme-grid">
-          {[
-            [
-              "01",
-              "Refer",
-              "Introduce yourself or someone who could benefit, with their permission.",
-            ],
-            [
-              "02",
-              "Meet the team",
-              "Our team screens referrals, discusses goals and confirms programme eligibility.",
-            ],
-            [
-              "03",
-              "Learn and grow",
-              "Participants work with trainers, complete practical exercises and receive feedback.",
-            ],
-            [
-              "04",
-              "Build what comes next",
-              "Sponsorship is offered with participant consent. Graduation follows a trainer assessment and administrator review.",
-            ],
-          ].map(([n, title, body]) => (
-            <article key={n}>
-              <span>{n}</span>
-              <h3>
-                <T text={title} />
-              </h3>
-              <p>
-                <T text={body} />
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="sr-landing-community">
-        <h2>{<T text="Your experience shapes our work." />}</h2>
-        <p>
-          {
-            <T text="Help us understand acceptance, barriers and opportunities in your community. Participants can also share their experiences from their programme portal." />
-          }
-        </p>
-        <Link href="/community">
-          {<T text="Complete the community survey" />}
-        </Link>
-      </section>
-      <footer>
-        {<T text="SheRISE · Skills and opportunity, with dignity." />}
-      </footer>
+      <section className="sr-home-about" id="about"><div><p className="sr-home-section-label">THE PROGRAMME / 01</p><h2>Opportunity begins<br />with <em>belonging.</em></h2></div><div className="sr-home-about-copy"><p>For women leaving correctional or rehabilitation settings, and for women facing economic exclusion, the next chapter can be difficult to begin alone.</p><p>SheRISE connects trauma-informed support with market-relevant learning, mentorship, enterprise development, and community engagement.</p><Link href="/community">Share your community’s voice <span aria-hidden="true">↗</span></Link></div></section>
+      <section className="sr-home-pathway" id="pathway"><div className="sr-home-section-heading"><p className="sr-home-section-label">OUR APPROACH / 02</p><h2>Support for every step forward.</h2><p>A connected journey from wellbeing to economic independence.</p></div><div className="sr-home-pathway-grid"><article><span>01 / HEAL</span><h3>Find your footing</h3><p>Healing circles, peer connection, and guided reflection create space for confidence and wellbeing.</p></article><article><span>02 / LEARN</span><h3>Build practical skills</h3><p>Digital, creative, and enterprise training connects learning to real opportunities.</p></article><article><span>03 / GROW</span><h3>Shape what comes next</h3><p>Mentorship, cooperative enterprise, and market links help turn skills into livelihoods.</p></article></div></section>
+      <section className="sr-home-portals" id="portals"><div className="sr-home-section-heading"><p className="sr-home-section-label">YOUR SPACE / 03</p><h2>Where would you like to go?</h2><p>Choose the space that matches your role.</p></div><div className="sr-home-portal-grid">{portals.map((portal) => <Link href={portal.href} className="sr-home-portal" key={portal.number}><span>{portal.number} / PORTAL</span><h3>{portal.title}</h3><p>{portal.description}</p><strong>{portal.action} <span aria-hidden="true">↗</span></strong></Link>)}</div></section>
+      <footer className="sr-home-footer"><div><span className="sr-home-brand">She<span>RISE</span><b>.</b></span><p>Reintegration, innovation, skills and entrepreneurship.</p></div><div><Link href="/refer">Make a referral</Link><Link href="/community">Community survey</Link></div><small>© {new Date().getFullYear()} SheRISE · Blue Sapphire Hub Foundation</small></footer>
     </main>
   );
 }

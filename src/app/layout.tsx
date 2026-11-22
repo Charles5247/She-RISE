@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { bricolage, inter, plexMono } from "@/lib/fonts";
-import { AppPreferences } from "@/components/AppPreferences";
+import { PortalPreferences } from "@/components/PortalPreferences";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
+import { SponsorBoard } from "@/components/SponsorBoard";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -28,8 +29,9 @@ export default function RootLayout({
       className={`${bricolage.variable} ${inter.variable} ${plexMono.variable} h-full`}
     >
       <body className="min-h-full">
+        <SponsorBoard />
         <LanguageProvider>
-          <AppPreferences />
+          <PortalPreferences />
           {children}
         </LanguageProvider>
       </body>

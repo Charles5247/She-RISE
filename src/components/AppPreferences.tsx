@@ -8,12 +8,12 @@ import {
   useLanguage,
 } from "@/i18n/LanguageProvider";
 import { patchJson } from "@/lib/apiClient";
-export function AppPreferences() {
+export function AppPreferences({ compact = false }: { compact?: boolean }) {
   const { locale, tr } = useLanguage();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   return (
-    <div className="sr-app-preferences">
+    <div className={`sr-app-preferences${compact ? " sr-app-preferences--nav" : ""}`}>
       <label>
         <Globe size={17} aria-hidden="true" />
         <span>{tr("Language")}</span>

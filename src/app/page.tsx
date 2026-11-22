@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { AppPreferences } from "@/components/AppPreferences";
 
 const portals = [
   { number: "01", title: "Participants", description: "Continue your learning, connect with your community, and track your progress.", href: "/login", action: "Enter participant portal" },
@@ -10,13 +10,13 @@ const portals = [
 export default function Home() {
   return (
     <main className="sr-home">
-      <div className="sr-home-sponsors" aria-label="Programme partners and supporters">
-        <Image src="/sponsor-board.png" alt="In partnership with Canada, Blue Sapphire Hub, Renewed Women's Voice and Leadership Nigeria Project, and ActionAid" width={2876} height={382} priority />
-      </div>
       <header className="sr-home-header">
         <Link className="sr-home-brand" href="/" aria-label="SheRISE home">She<span>RISE</span><b>.</b></Link>
         <nav aria-label="Main navigation"><a href="#about">About the programme</a><a href="#pathway">Our approach</a><a href="#portals">Portals</a></nav>
-        <Link className="sr-home-header-cta" href="/refer">Make a referral <span aria-hidden="true">↗</span></Link>
+        <div className="sr-home-header-actions">
+          <AppPreferences compact />
+          <Link className="sr-home-header-cta" href="/refer">Make a referral <span aria-hidden="true">↗</span></Link>
+        </div>
       </header>
       <section className="sr-home-hero" aria-labelledby="hero-title">
         <div className="sr-home-hero-content">

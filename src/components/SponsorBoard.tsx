@@ -9,6 +9,7 @@ export function SponsorBoard() {
         width={2876}
         height={382}
         priority
+        unoptimized
       />
     </div>
   );

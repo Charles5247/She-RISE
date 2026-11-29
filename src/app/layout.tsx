@@ -6,9 +6,33 @@ import { SponsorBoard } from "@/components/SponsorBoard";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SheRISE",
+  metadataBase: new URL("https://sherisetracka.com"),
+  title: {
+    default: "SheRISE | A place to rise. A path forward.",
+    template: "%s | SheRISE",
+  },
   description:
-    "A community, skill-training, and reintegration platform for women rising after correctional and rehabilitation centres in Nigeria.",
+    "SheRISE connects women in Nigeria with trauma-informed support, practical skills, mentorship, and opportunities to rebuild their lives and livelihoods.",
+  applicationName: "SheRISE",
+  openGraph: {
+    type: "website",
+    locale: "en_NG",
+    siteName: "SheRISE",
+    title: "SheRISE | A place to rise. A path forward.",
+    description: "Healing, practical skills, and opportunity for women rebuilding their lives and livelihoods in Nigeria.",
+    url: "/",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SheRISE — A place to rise. A path forward." }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SheRISE | A place to rise. A path forward.",
+    description: "Healing, practical skills, and opportunity for women rebuilding their lives and livelihoods in Nigeria.",
+    images: ["/opengraph-image"],
+  },
+  icons: {
+    icon: "/icons/icon.svg",
+    apple: "/apple-icon",
+  },
   manifest: "/manifest.json",
 };
 

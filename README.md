@@ -99,46 +99,15 @@ accounts under **Accounts**. Courses (pathways) can be added, edited, or
 removed from **Content**. Removing a course also removes its lessons and
 learner progress.
 
-## Deploying the two surfaces separately
+## Deploying all portals on one domain
 
-This is one Next.js codebase serving two logical products — the participant
-app and the staff/admin dashboard — split at request time by
-`src/proxy.ts` reading `NEXT_PUBLIC_APP_SURFACE`:
-
-- Deploy once with `NEXT_PUBLIC_APP_SURFACE=participant` → bind to
-  `sherise.com`. Staff portals and `/api/admin/*` routes 404 on this deployment.
-- Deploy again with `NEXT_PUBLIC_APP_SURFACE=admin` → bind to
-  `sherise-admin.com`. The public `/` landing page remains available;
-  protected participant routes redirect to `/admin/login`. Admin, trainer,
-  and sponsor portals are available on this deployment.
-- Leave `NEXT_PUBLIC_APP_SURFACE` unset for local dev to reach both surfaces
-  from one running instance.
-
-Both deployments share the same `DATABASE_URL` — the split is purely at the
-routing layer, not the data layer. On Vercel, create two projects from the
-same Git repository (or deploy the same project twice) and set a different
-surface value in each project's Production environment before deploying.
-Set `NEXT_PUBLIC_PARTICIPANT_PORTAL_URL` and `NEXT_PUBLIC_STAFF_PORTAL_URL`
-to the actual public origins of those projects on both deployments. The
-landing page uses them to send each role to the correct sign-in page. When
-unset, the links use the example `https://sherise.com` and
-`https://sherise-admin.com` domains from this guide.
+Deploy this Next.js app once at `https://www.sherisetracka.com`. The landing page links to `/login` for participants, `/trainer/login` for trainers, and `/admin/login` for staff and partners. Each login uses the same deployment and database; server-side session and role checks protect the portal pages and APIs. No second domain or `NEXT_PUBLIC_APP_SURFACE` setting is needed.
 
 ### Visitor flow
 
-- Opening either deployment at `/` shows the public landing page and role
-  choices. The installed participant app also opens `/`.
-- Participants select **Enter participant portal** → `/login` on the
-  participant deployment → sign in → `/dashboard`.
-- Trainers and staff select their portal → the staff deployment's sign-in
-  page → their role-specific dashboard. Trainer and sponsor accounts use the
-  staff sign-in flow.
-- A direct sign-in link such as `/login` still opens sign-in immediately.
-  Protected routes still ask unauthenticated visitors to sign in.
-  Update any shared participant entry link ending in `/login` or `/feed` to
-  the domain root if visitors should see the landing page first. An already
-  installed app may need to refresh its manifest or be reinstalled to pick up
-  the new `/` start URL.
+- Participants choose **Enter participant portal**, sign in at `/login`, and continue to `/dashboard`.
+- Trainers choose **Enter trainer portal** and sign in at `/trainer/login`.
+- Staff and partners choose **Enter staff portal** and sign in at `/admin/login`.
 
 ## Deploy to Vercel
 
@@ -147,17 +116,9 @@ unset, the links use the example `https://sherise.com` and
    project uses `npm run build`; Vercel runs the production server for you.
 2. Create a hosted PostgreSQL database (Supabase is supported) and copy its
    connection URI. Use the transaction pooler URI for serverless hosting.
-3. In **Settings → Environment Variables**, add `DATABASE_URL` and
-   `NEXT_PUBLIC_APP_SURFACE` (`participant` or `admin`),
-   `NEXT_PUBLIC_PARTICIPANT_PORTAL_URL`, and `NEXT_PUBLIC_STAFF_PORTAL_URL`. Add
-   `SEED_DEMO_PASSWORD` with a unique value if demo accounts should be seeded;
-   never use the documented demo password on a public deployment. Keep
-   database credentials and any service-role key server-only, without the
-   `NEXT_PUBLIC_` prefix.
-4. Deploy. Repeat with a second Vercel project for the other surface if you
-   want separate participant and admin domains. Set the custom domains under
-   **Settings → Domains** and configure DNS as Vercel instructs.
-5. Visit the site and check the relevant login page. The database schema is
+3. In **Settings -> Environment Variables**, add `DATABASE_URL` and other required server-side credentials. Do not set the legacy `NEXT_PUBLIC_APP_SURFACE` or portal URL variables.
+4. Deploy the single project and attach `www.sherisetracka.com` under **Settings -> Domains**. Configure DNS as Vercel instructs.
+5. Visit the site and check all three login pages. The database schema is
    created automatically on the first database request. New environments
    should use a dedicated database, since the app seeds demo records into an
    empty database.
@@ -169,15 +130,8 @@ unset, the links use the example `https://sherise.com` and
 2. Set **Build Command** to `npm install && npm run build` and **Start Command**
    to `npm run start`. Do not deploy this app as a static site; its API routes
    and database access require a running Node server.
-3. In **Environment**, add `DATABASE_URL` from a hosted PostgreSQL provider,
-   `NEXT_PUBLIC_APP_SURFACE` (`participant` or `admin`),
-   `NEXT_PUBLIC_PARTICIPANT_PORTAL_URL`, and `NEXT_PUBLIC_STAFF_PORTAL_URL`. Add a unique
-   `SEED_DEMO_PASSWORD` if seeding demo users. Do not put secrets in variables
-   prefixed with `NEXT_PUBLIC_`.
-4. Create a second Web Service from the same repository for the other surface
-   if you want separate participant and admin domains. Set the opposite
-   `NEXT_PUBLIC_APP_SURFACE` value on it, then attach custom domains in
-   Render's service settings and configure the DNS records Render provides.
+3. In **Environment**, add `DATABASE_URL` and other required server-side credentials. Do not set the legacy surface or portal URL variables.
+4. Attach `www.sherisetracka.com` to this one Web Service and configure the DNS records Render provides.
 5. Wait for the deploy to become live, then open `/login` for participants or
    `/admin/login` for staff. The app creates its schema on the first database
    request; use a dedicated database for each environment.
@@ -190,10 +144,8 @@ variables.
 
 ## Stack
 
-- Next.js App Router (TypeScript, Tailwind v4) — one codebase for both the
-  participant app and the admin dashboard, split by the
-  `NEXT_PUBLIC_APP_SURFACE` env var + `src/proxy.ts` for separate
-  deployment to `sherise.com` / `sherise-admin.com`.
+- Next.js App Router (TypeScript, Tailwind v4) — one deployment for the
+  landing page and all participant, trainer, sponsor, and admin portals.
 - PostgreSQL via the `postgres` npm package (postgres.js — pure-JS, zero
   native dependencies) for the data layer. See `src/lib/schema.sql` and
   `BUILD_STATUS.md` for migration history (this replaced an earlier

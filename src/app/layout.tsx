@@ -6,7 +6,7 @@ import { SponsorBoard } from "@/components/SponsorBoard";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sherisetracka.com"),
+  metadataBase: new URL("https://www.sherisetracka.com"),
   title: {
     default: "SheRISE | A place to rise. A path forward.",
     template: "%s | SheRISE",
